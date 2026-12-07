@@ -1,0 +1,22 @@
+241,251c241,249
+<             else if (!error) {
+<                 /* No '=' or ':' found on name[=:]value line */
+< #if INI_ALLOW_NO_VALUE
+<                 *end = '\0';
+<                 name = ini_rstrip(start);
+<                 if (!HANDLER(user, section, name, NULL) && !error)
+<                     error = lineno;
+< #else
+<                 error = lineno;
+< #endif
+<             }
+---
+>             else //prophet generated patch
+> {
+>     if ((!error) || (__is_neg(12, &(error), sizeof (error), &(lineno), sizeof (lineno), &(handler), sizeof (handler), &(user), sizeof (user), &(end), sizeof (end), &(name), sizeof (name), &(value), sizeof (value), &(start), sizeof (start), &(reader), sizeof (reader), &(stream), sizeof (stream), &(max_line), sizeof (max_line), &(offset), sizeof (offset)))) {
+>         *end = '\x00';
+>         name = ini_rstrip(start);
+>         if (!handler(user, section, name, ((void *)0)) && !error)
+>             error = lineno;
+>     }
+> }

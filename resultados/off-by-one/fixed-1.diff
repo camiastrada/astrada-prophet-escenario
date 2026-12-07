@@ -1,0 +1,4 @@
+14a15,17
+>         //prophet generated patch
+>         if ((__is_neg(5, &(i), sizeof (i), &(c), sizeof (c), &(fin), sizeof (fin), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+>             break;

@@ -1,0 +1,7 @@
+; configuracion normal
+[servidor]
+host = localhost
+puerto: 8080 ; comentario inline
+
+[usuario]
+nombre = camila

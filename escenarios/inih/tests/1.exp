@@ -1,0 +1,4 @@
+[servidor] host=localhost
+[servidor] puerto=8080
+[usuario] nombre=camila
+error=0

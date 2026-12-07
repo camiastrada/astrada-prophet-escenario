@@ -1,0 +1,1709 @@
+Initialize the program!
+Verify Test Cases
+All passed!
+Done Verification
+Neg Processing: 3
+Processing: 0 : 1
+Processing: 1 : 2
+Generating repair candidates!
+Processing prog.c
+going to directory /prophet-gpl/examples/engagement1/off-by-one/__tmpnwlrb/src
+prog.c:13:25: warning: equality comparison result unused [-Wunused-comparison]
+            filename[i] == '\0';
+            ~~~~~~~~~~~~^~~~~~~
+prog.c:13:25: note: use '=' to turn this equality comparison into an assignment
+            filename[i] == '\0';
+                        ^~
+                        =
+Total 136 different repair schemas!!!!
+Total 334 different repair candidate templates for scoring!!!
+Total 249 different partial repair candidate templates!!
+Trying different candidates!
+BasicTester pointer: 0x2d100070
+StringConstTester pointer: 0x2d0e6670
+CondTester pointer: 0x2d013190
+Counter: 1
+Batcher Size:0
+[2] Preprocess the following candidate with StringConstTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+printf((__abst_hole()), i);
+
+
+[2] StringConstTester, a patch instance with id 0:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+printf(("%d##uni*##"), i);
+
+Spawn 1 instances, dump(0) now Total 1
+Counter: 2
+Batcher Size:1
+[2] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location prog.c:12
+--Src File: prog.c
+Fragment 0:
+if ((c == (-1)) && !(__abst_hole(c, fin, i, argv, argc))) {
+    filename[i] == '\x00';
+    break;
+}
+
+
+[2] CondTester, a patch instance with id 0:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((c == (-1)) && !(__is_neg(5, &(c), sizeof (c), &(fin), sizeof (fin), &(i), sizeof (i), &(argv), sizeof (argv), &(argc), sizeof (argc)))) {
+    filename[i] == '\x00';
+    break;
+}
+
+Spawn 1 instances, dump(0) now Total 2
+Counter: 3
+Batcher Size:2
+[2] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location prog.c:12
+--Src File: prog.c
+Fragment 0:
+if ((c == (-1)) || (__abst_hole(c, fin, i, argv, argc))) {
+    filename[i] == '\x00';
+    break;
+}
+
+
+[2] CondTester, a patch instance with id 1:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((c == (-1)) || (__is_neg(5, &(c), sizeof (c), &(fin), sizeof (fin), &(i), sizeof (i), &(argv), sizeof (argv), &(argc), sizeof (argc)))) {
+    filename[i] == '\x00';
+    break;
+}
+
+Spawn 1 instances, dump(0) now Total 3
+Counter: 4
+Batcher Size:3
+[2] Preprocess the following candidate with CondTester:
+Priority -3.99283
+At location prog.c:12
+--Src File: prog.c
+Fragment 0:
+if (!(__abst_hole(c, fin, i, argv, argc)))
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+
+
+[2] CondTester, a patch instance with id 2:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if (!(__is_neg(5, &(c), sizeof (c), &(fin), sizeof (fin), &(i), sizeof (i), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+
+Spawn 1 instances, dump(0) now Total 4
+Counter: 5
+Batcher Size:4
+[2] Preprocess the following candidate with CondTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+if (!(__abst_hole(fin, i, argv, argc)))
+    fclose(fin);
+
+
+[2] CondTester, a patch instance with id 3:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if (!(__is_neg(4, &(fin), sizeof (fin), &(i), sizeof (i), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    fclose(fin);
+
+Spawn 1 instances, dump(0) now Total 5
+Counter: 6
+Batcher Size:5
+[2] Preprocess the following candidate with CondTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+if (!(__abst_hole(i, fin, argv, argc)))
+    printf("%d\n", i);
+
+
+[2] CondTester, a patch instance with id 4:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if (!(__is_neg(4, &(i), sizeof (i), &(fin), sizeof (fin), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    printf("%d\n", i);
+
+Spawn 1 instances, dump(0) now Total 6
+Counter: 7
+Batcher Size:6
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+fclose((fin));
+
+
+[2] BasicTester, a patch instance with id 0:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fclose((fin));
+
+Spawn 1 instances, dump(0) now Total 7
+Counter: 8
+Batcher Size:7
+[2] Preprocess the following candidate with CondTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+if (!(__abst_hole(i, c, fin, argv, argc)))
+    filename[i] = c;
+
+
+[2] CondTester, a patch instance with id 5:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if (!(__is_neg(5, &(i), sizeof (i), &(c), sizeof (c), &(fin), sizeof (fin), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    filename[i] = c;
+
+Spawn 1 instances, dump(0) now Total 8
+Counter: 9
+Batcher Size:8
+[2] Preprocess the following candidate with CondTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, fin, argv, argc)))
+    return 0;
+printf("%d\n", i);
+
+
+[2] CondTester, a patch instance with id 6:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((__is_neg(4, &(i), sizeof (i), &(fin), sizeof (fin), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    return 0;
+printf("%d\n", i);
+
+Spawn 1 instances, dump(0) now Total 9
+Counter: 10
+Batcher Size:9
+[2] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location prog.c:20
+--Src File: prog.c
+Fragment 0:
+if (!(__abst_hole(i, fin, argv, argc)))
+    return 0;
+
+
+[2] CondTester, a patch instance with id 7:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if (!(__is_neg(4, &(i), sizeof (i), &(fin), sizeof (fin), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    return 0;
+
+Spawn 1 instances, dump(0) now Total 10
+Counter: 11
+Batcher Size:10
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location prog.c:10
+--Src File: prog.c
+Fragment 0:
+fclose((fin));
+for (i = 0; i <= 60; i++) {
+    char c = _IO_getc(fin);
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+    filename[i] = c;
+}
+
+
+[2] BasicTester, a patch instance with id 1:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fclose((fin));
+for (i = 0; i <= 60; i++) {
+    char c = _IO_getc(fin);
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+    filename[i] = c;
+}
+
+Spawn 1 instances, dump(0) now Total 11
+Counter: 12
+Batcher Size:11
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location prog.c:10
+--Src File: prog.c
+Fragment 0:
+fclose(fin);
+for (i = 0; i <= 60; i++) {
+    char c = _IO_getc(fin);
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+    filename[i] = c;
+}
+
+
+[2] BasicTester, a patch instance with id 2:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fclose(fin);
+for (i = 0; i <= 60; i++) {
+    char c = _IO_getc(fin);
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+    filename[i] = c;
+}
+
+Spawn 1 instances, dump(0) now Total 12
+Counter: 13
+Batcher Size:12
+[2] Preprocess the following candidate with CondTester:
+Priority -4.03324
+At location prog.c:10
+--Src File: prog.c
+Fragment 0:
+if (!(__abst_hole(i, fin, argv, argc)))
+    for (i = 0; i <= 60; i++) {
+        char c = _IO_getc(fin);
+        if (c == (-1)) {
+            filename[i] == '\x00';
+            break;
+        }
+        filename[i] = c;
+    }
+
+
+[2] CondTester, a patch instance with id 8:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if (!(__is_neg(4, &(i), sizeof (i), &(fin), sizeof (fin), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    for (i = 0; i <= 60; i++) {
+        char c = _IO_getc(fin);
+        if (c == (-1)) {
+            filename[i] == '\x00';
+            break;
+        }
+        filename[i] = c;
+    }
+
+Spawn 1 instances, dump(0) now Total 13
+Counter: 14
+Batcher Size:13
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location prog.c:20
+--Src File: prog.c
+Fragment 0:
+fclose((fin));
+return 0;
+
+
+[2] BasicTester, a patch instance with id 3:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fclose((fin));
+return 0;
+
+Spawn 1 instances, dump(0) now Total 14
+Counter: 15
+Batcher Size:14
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location prog.c:20
+--Src File: prog.c
+Fragment 0:
+fclose(fin);
+return 0;
+
+
+[2] BasicTester, a patch instance with id 4:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fclose(fin);
+return 0;
+
+Spawn 1 instances, dump(0) now Total 15
+Counter: 16
+Batcher Size:15
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+_IO_getc(fin);
+
+
+[2] BasicTester, a patch instance with id 5:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+_IO_getc(fin);
+
+Spawn 1 instances, dump(0) now Total 16
+Counter: 17
+Batcher Size:16
+[2] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location prog.c:20
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, fin, argv, argc)))
+    return 0;
+return 0;
+
+
+[2] CondTester, a patch instance with id 9:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((__is_neg(4, &(i), sizeof (i), &(fin), sizeof (fin), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    return 0;
+return 0;
+
+Spawn 1 instances, dump(0) now Total 17
+Counter: 18
+Batcher Size:17
+[2] Preprocess the following candidate with CondTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, c, fin, argv, argc)))
+    break;
+filename[i] = c;
+
+
+[2] CondTester, a patch instance with id 10:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((__is_neg(5, &(i), sizeof (i), &(c), sizeof (c), &(fin), sizeof (fin), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    break;
+filename[i] = c;
+
+Spawn 1 instances, dump(0) now Total 18
+Counter: 19
+Batcher Size:18
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location prog.c:20
+--Src File: prog.c
+Fragment 0:
+filename[i] = (0);
+return 0;
+
+
+[2] BasicTester, a patch instance with id 6:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+filename[i] = (0);
+return 0;
+
+Spawn 1 instances, dump(0) now Total 19
+Counter: 20
+Batcher Size:19
+[2] Preprocess the following candidate with CondTester:
+Priority -4.03324
+At location prog.c:10
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, fin, argv, argc)))
+    return 0;
+for (i = 0; i <= 60; i++) {
+    char c = _IO_getc(fin);
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+    filename[i] = c;
+}
+
+
+[2] CondTester, a patch instance with id 11:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((__is_neg(4, &(i), sizeof (i), &(fin), sizeof (fin), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    return 0;
+for (i = 0; i <= 60; i++) {
+    char c = _IO_getc(fin);
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+    filename[i] = c;
+}
+
+Spawn 1 instances, dump(0) now Total 20
+Counter: 21
+Batcher Size:20
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+fclose((fin));
+fclose(fin);
+
+
+[2] BasicTester, a patch instance with id 7:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fclose((fin));
+fclose(fin);
+
+Spawn 1 instances, dump(0) now Total 21
+Counter: 22
+Batcher Size:21
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+fclose(fin);
+fclose(fin);
+
+
+[2] BasicTester, a patch instance with id 8:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fclose(fin);
+fclose(fin);
+
+Spawn 1 instances, dump(0) now Total 22
+Counter: 23
+Batcher Size:22
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+filename[i] = (c);
+
+
+[2] BasicTester, a patch instance with id 9:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+filename[i] = (c);
+
+Spawn 1 instances, dump(0) now Total 23
+Counter: 24
+Batcher Size:23
+[2] Preprocess the following candidate with CondTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, c, fin, argv, argc)))
+    return 0;
+filename[i] = c;
+
+
+[2] CondTester, a patch instance with id 12:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((__is_neg(5, &(i), sizeof (i), &(c), sizeof (c), &(fin), sizeof (fin), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    return 0;
+filename[i] = c;
+
+Spawn 1 instances, dump(0) now Total 24
+Counter: 25
+Batcher Size:24
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+_IO_feof(fin);
+
+
+[2] BasicTester, a patch instance with id 10:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+_IO_feof(fin);
+
+Spawn 1 instances, dump(0) now Total 25
+Counter: 26
+Batcher Size:25
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+fgetc(fin);
+
+
+[2] BasicTester, a patch instance with id 11:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fgetc(fin);
+
+Spawn 1 instances, dump(0) now Total 26
+Counter: 27
+Batcher Size:26
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+clearerr(fin);
+
+
+[2] BasicTester, a patch instance with id 12:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+clearerr(fin);
+
+Spawn 1 instances, dump(0) now Total 27
+Counter: 28
+Batcher Size:27
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+ferror(fin);
+
+
+[2] BasicTester, a patch instance with id 13:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+ferror(fin);
+
+Spawn 1 instances, dump(0) now Total 28
+Counter: 29
+Batcher Size:28
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+feof(fin);
+
+
+[2] BasicTester, a patch instance with id 14:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+feof(fin);
+
+Spawn 1 instances, dump(0) now Total 29
+a batched test job starts!
+The number of explored templates: 5
+The number of explored templates: 6
+The number of explored templates: 7
+The number of explored templates: 8
+The number of explored templates: 9
+The number of explored templates: 10
+The number of explored templates: 11
+The number of explored templates: 12
+The number of explored templates: 13
+The number of explored templates: 14
+build time: 0
+Merged code building succ, going to invoke tester!
+[2] CondTester, Testing instance id 3:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if (!(__is_neg(4, &(fin), sizeof (fin), &(i), sizeof (i), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    fclose(fin);
+
+Testing negative cases!
+[3] BasicTester, Testing instance id 0:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fclose((fin));
+
+Testing negative cases!
+[3] BasicTester, Testing instance id 5:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+_IO_getc(fin);
+
+Testing negative cases!
+[3] BasicTester, Testing instance id 7:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fclose((fin));
+fclose(fin);
+
+Testing negative cases!
+Aborted (core dumped)
+[3] BasicTester, Testing instance id 8:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fclose(fin);
+fclose(fin);
+
+Testing negative cases!
+Aborted (core dumped)
+[4] BasicTester, Testing instance id 10:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+_IO_feof(fin);
+
+Testing negative cases!
+[4] BasicTester, Testing instance id 11:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fgetc(fin);
+
+Testing negative cases!
+[4] BasicTester, Testing instance id 12:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+clearerr(fin);
+
+Testing negative cases!
+[4] BasicTester, Testing instance id 13:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+ferror(fin);
+
+Testing negative cases!
+[4] BasicTester, Testing instance id 14:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+feof(fin);
+
+Testing negative cases!
+Counter: 30
+Batcher Size:19
+[4] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+getc(fin);
+
+
+[4] BasicTester, a patch instance with id 15:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+getc(fin);
+
+Spawn 1 instances, dump(0) now Total 30
+Counter: 31
+Batcher Size:20
+[4] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+ftell(fin);
+
+
+[4] BasicTester, a patch instance with id 16:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+ftell(fin);
+
+Spawn 1 instances, dump(0) now Total 31
+Counter: 32
+Batcher Size:21
+[4] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+rewind(fin);
+
+
+[4] BasicTester, a patch instance with id 17:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+rewind(fin);
+
+Spawn 1 instances, dump(0) now Total 32
+Counter: 33
+Batcher Size:22
+[4] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+_IO_ferror(fin);
+
+
+[4] BasicTester, a patch instance with id 18:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+_IO_ferror(fin);
+
+Spawn 1 instances, dump(0) now Total 33
+Counter: 34
+Batcher Size:23
+[4] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+_IO_funlockfile(fin);
+
+
+[4] BasicTester, a patch instance with id 19:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+_IO_funlockfile(fin);
+
+Spawn 1 instances, dump(0) now Total 34
+Counter: 35
+Batcher Size:24
+[4] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+_IO_free_backup_area(fin);
+
+
+[4] BasicTester, a patch instance with id 20:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+_IO_free_backup_area(fin);
+
+Spawn 1 instances, dump(0) now Total 35
+Counter: 36
+Batcher Size:25
+[4] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+fflush(fin);
+
+
+[4] BasicTester, a patch instance with id 21:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fflush(fin);
+
+Spawn 1 instances, dump(0) now Total 36
+Counter: 37
+Batcher Size:26
+[4] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+_IO_ftrylockfile(fin);
+
+
+[4] BasicTester, a patch instance with id 22:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+_IO_ftrylockfile(fin);
+
+Spawn 1 instances, dump(0) now Total 37
+Counter: 38
+Batcher Size:27
+[4] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+_IO_peekc_locked(fin);
+
+
+[4] BasicTester, a patch instance with id 23:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+_IO_peekc_locked(fin);
+
+Spawn 1 instances, dump(0) now Total 38
+Counter: 39
+Batcher Size:28
+[4] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+_IO_flockfile(fin);
+
+
+[4] BasicTester, a patch instance with id 24:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+_IO_flockfile(fin);
+
+Spawn 1 instances, dump(0) now Total 39
+a batched test job starts!
+The number of explored templates: 15
+The number of explored templates: 16
+The number of explored templates: 17
+The number of explored templates: 18
+The number of explored templates: 19
+The number of explored templates: 20
+The number of explored templates: 21
+The number of explored templates: 22
+The number of explored templates: 23
+The number of explored templates: 24
+build time: 1
+Merged code building succ, going to invoke tester!
+[5] BasicTester, Testing instance id 15:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+getc(fin);
+
+Testing negative cases!
+[5] BasicTester, Testing instance id 16:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+ftell(fin);
+
+Testing negative cases!
+[5] BasicTester, Testing instance id 17:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+rewind(fin);
+
+Testing negative cases!
+[5] BasicTester, Testing instance id 18:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+_IO_ferror(fin);
+
+Testing negative cases!
+[5] BasicTester, Testing instance id 19:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+_IO_funlockfile(fin);
+
+Testing negative cases!
+[5] BasicTester, Testing instance id 20:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+_IO_free_backup_area(fin);
+
+Testing negative cases!
+[5] BasicTester, Testing instance id 21:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fflush(fin);
+
+Testing negative cases!
+[5] BasicTester, Testing instance id 22:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+_IO_ftrylockfile(fin);
+
+Testing negative cases!
+[5] BasicTester, Testing instance id 23:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+_IO_peekc_locked(fin);
+
+Testing negative cases!
+[5] BasicTester, Testing instance id 24:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+_IO_flockfile(fin);
+
+Testing negative cases!
+Counter: 40
+Batcher Size:19
+[5] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+__uflow(fin);
+
+
+[5] BasicTester, a patch instance with id 25:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+__uflow(fin);
+
+Spawn 1 instances, dump(0) now Total 40
+Counter: 41
+Batcher Size:20
+[5] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+__underflow(fin);
+
+
+[5] BasicTester, a patch instance with id 26:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+__underflow(fin);
+
+Spawn 1 instances, dump(0) now Total 41
+Counter: 42
+Batcher Size:21
+[5] Preprocess the following candidate with CondTester:
+Priority -4.07364
+At location prog.c:7
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(argv, argc)))
+    return 0;
+FILE *fin = fopen(argv[1], "r");
+
+
+[5] CondTester, a patch instance with id 13:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((__is_neg(2, &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    return 0;
+FILE *fin = fopen(argv[1], "r");
+
+Spawn 1 instances, dump(0) now Total 42
+Counter: 43
+Batcher Size:22
+[5] Preprocess the following candidate with CondTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(fin, i, argv, argc)))
+    return 0;
+fclose(fin);
+
+
+[5] CondTester, a patch instance with id 14:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((__is_neg(4, &(fin), sizeof (fin), &(i), sizeof (i), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    return 0;
+fclose(fin);
+
+Spawn 1 instances, dump(0) now Total 43
+Counter: 44
+Batcher Size:23
+[5] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+printf("%d\n", i);
+
+
+[5] BasicTester, a patch instance with id 27:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+printf("%d\n", i);
+
+Spawn 1 instances, dump(0) now Total 44
+Counter: 45
+Batcher Size:24
+[5] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+printf("%d\n", i);
+printf("%d\n", i);
+
+
+[5] BasicTester, a patch instance with id 28:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+printf("%d\n", i);
+printf("%d\n", i);
+
+Spawn 1 instances, dump(0) now Total 45
+Counter: 46
+Batcher Size:25
+[5] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+fclose((fin));
+printf("%d\n", i);
+
+
+[5] BasicTester, a patch instance with id 29:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fclose((fin));
+printf("%d\n", i);
+
+Spawn 1 instances, dump(0) now Total 46
+Counter: 47
+Batcher Size:26
+[5] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+fclose(fin);
+printf("%d\n", i);
+
+
+[5] BasicTester, a patch instance with id 30:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fclose(fin);
+printf("%d\n", i);
+
+Spawn 1 instances, dump(0) now Total 47
+Counter: 48
+Batcher Size:27
+[5] Preprocess the following candidate with CondTester:
+Priority -4.09385
+At location prog.c:6
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(argv, argc)))
+    return 0;
+char filename[60];
+
+
+[5] CondTester, a patch instance with id 15:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((__is_neg(2, &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    return 0;
+char filename[60];
+
+Spawn 1 instances, dump(0) now Total 48
+The number of explored templates: 27
+build time: 1
+[6] CondTester, Testing instance id 15:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((__is_neg(2, &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    return 0;
+char filename[60];
+
+Testing negative cases!
+Counter: 49
+Batcher Size:27
+[6] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+filename[i] = (0);
+printf("%d\n", i);
+
+
+[6] BasicTester, a patch instance with id 31:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+filename[i] = (0);
+printf("%d\n", i);
+
+Spawn 1 instances, dump(0) now Total 49
+Counter: 50
+Batcher Size:28
+[6] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+scanf("%d\n", i);
+
+
+[6] BasicTester, a patch instance with id 32:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+scanf("%d\n", i);
+
+Spawn 1 instances, dump(0) now Total 50
+Counter: 51
+Batcher Size:29
+[6] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+scanf("%d\n", i);
+
+
+[6] BasicTester, a patch instance with id 33:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+scanf("%d\n", i);
+
+Spawn 1 instances, dump(0) now Total 51
+a batched test job starts!
+The number of explored templates: 28
+The number of explored templates: 33
+The number of explored templates: 38
+The number of explored templates: 39
+The number of explored templates: 40
+The number of explored templates: 41
+The number of explored templates: 42
+The number of explored templates: 43
+The number of explored templates: 44
+The number of explored templates: 45
+build time: 0
+Merged code building succ, going to invoke tester!
+[6] StringConstTester, Testing instance id 0:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+printf(("%d##uni*##"), i);
+
+Testing negative cases!
+[6] CondTester, Testing instance id 4:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if (!(__is_neg(4, &(i), sizeof (i), &(fin), sizeof (fin), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    printf("%d\n", i);
+
+Testing negative cases!
+[7] CondTester, Testing instance id 6:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((__is_neg(4, &(i), sizeof (i), &(fin), sizeof (fin), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    return 0;
+printf("%d\n", i);
+
+Testing negative cases!
+[7] BasicTester, Testing instance id 27:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+printf("%d\n", i);
+
+Testing negative cases!
+[7] BasicTester, Testing instance id 28:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+printf("%d\n", i);
+printf("%d\n", i);
+
+Testing negative cases!
+[7] BasicTester, Testing instance id 29:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fclose((fin));
+printf("%d\n", i);
+
+Testing negative cases!
+Aborted (core dumped)
+[8] BasicTester, Testing instance id 30:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fclose(fin);
+printf("%d\n", i);
+
+Testing negative cases!
+Aborted (core dumped)
+[8] BasicTester, Testing instance id 31:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+filename[i] = (0);
+printf("%d\n", i);
+
+Testing negative cases!
+[8] BasicTester, Testing instance id 32:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+scanf("%d\n", i);
+
+Testing negative cases!
+[9] BasicTester, Testing instance id 33:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+scanf("%d\n", i);
+
+Testing negative cases!
+Counter: 52
+Batcher Size:20
+[10] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+scanf("%d\n", i);
+
+
+[10] BasicTester, a patch instance with id 34:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+scanf("%d\n", i);
+
+Spawn 1 instances, dump(0) now Total 52
+Counter: 53
+Batcher Size:21
+[10] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+__overflow("%d\n", i);
+
+
+[10] BasicTester, a patch instance with id 35:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+__overflow("%d\n", i);
+
+Spawn 1 instances, dump(0) now Total 53
+Counter: 54
+Batcher Size:22
+[10] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+filename[i] = (0);
+fclose(fin);
+
+
+[10] BasicTester, a patch instance with id 36:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+filename[i] = (0);
+fclose(fin);
+
+Spawn 1 instances, dump(0) now Total 54
+Counter: 55
+Batcher Size:23
+[10] Preprocess the following candidate with CondTester:
+Priority -4.01304
+At location prog.c:11
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(fin, i, argv, argc)))
+    break;
+char c = _IO_getc(fin);
+
+
+[10] CondTester, a patch instance with id 16:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((__is_neg(4, &(fin), sizeof (fin), &(i), sizeof (i), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    break;
+char c = _IO_getc(fin);
+
+Spawn 1 instances, dump(0) now Total 55
+The number of explored templates: 50
+build time: 1
+[11] CondTester, Testing instance id 16:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((__is_neg(4, &(fin), sizeof (fin), &(i), sizeof (i), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    break;
+char c = _IO_getc(fin);
+
+Testing negative cases!
+Passed Negative Cases wiht CondTestder!
+Testing positive cases!
+Passed Positive Cases
+Collect values for post processing!
+[11] Passed!
+Update best score -6.293823
+a batched test job starts!
+The number of explored templates: 53
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 1
+[12] CondTester, Testing instance id 13:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((__is_neg(2, &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    return 0;
+FILE *fin = fopen(argv[1], "r");
+
+Testing negative cases!
+a batched test job starts!
+The number of explored templates: 54
+The number of explored templates: 55
+The number of explored templates: 60
+The number of explored templates: 65
+build time: 0
+Merged code building succ, going to invoke tester!
+[12] BasicTester, Testing instance id 1:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fclose((fin));
+for (i = 0; i <= 60; i++) {
+    char c = _IO_getc(fin);
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+    filename[i] = c;
+}
+
+Testing negative cases!
+Aborted (core dumped)
+[13] BasicTester, Testing instance id 2:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fclose(fin);
+for (i = 0; i <= 60; i++) {
+    char c = _IO_getc(fin);
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+    filename[i] = c;
+}
+
+Testing negative cases!
+Aborted (core dumped)
+[13] CondTester, Testing instance id 8:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if (!(__is_neg(4, &(i), sizeof (i), &(fin), sizeof (fin), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    for (i = 0; i <= 60; i++) {
+        char c = _IO_getc(fin);
+        if (c == (-1)) {
+            filename[i] == '\x00';
+            break;
+        }
+        filename[i] = c;
+    }
+
+Testing negative cases!
+[14] CondTester, Testing instance id 11:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((__is_neg(4, &(i), sizeof (i), &(fin), sizeof (fin), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    return 0;
+for (i = 0; i <= 60; i++) {
+    char c = _IO_getc(fin);
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+    filename[i] = c;
+}
+
+Testing negative cases!
+a batched test job starts!
+The number of explored templates: 71
+The number of explored templates: 77
+The number of explored templates: 83
+build time: 0
+Merged code building succ, going to invoke tester!
+[14] CondTester, Testing instance id 0:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((c == (-1)) && !(__is_neg(5, &(c), sizeof (c), &(fin), sizeof (fin), &(i), sizeof (i), &(argv), sizeof (argv), &(argc), sizeof (argc)))) {
+    filename[i] == '\x00';
+    break;
+}
+
+Testing negative cases!
+Not caught by the negative case, give up!
+[15] CondTester, Testing instance id 1:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((c == (-1)) || (__is_neg(5, &(c), sizeof (c), &(fin), sizeof (fin), &(i), sizeof (i), &(argv), sizeof (argv), &(argc), sizeof (argc)))) {
+    filename[i] == '\x00';
+    break;
+}
+
+Testing negative cases!
+Passed Negative Cases wiht CondTestder!
+Testing positive cases!
+Passed Positive Cases
+Collect values for post processing!
+[15] Passed!
+[15] CondTester, Testing instance id 2:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if (!(__is_neg(5, &(c), sizeof (c), &(fin), sizeof (fin), &(i), sizeof (i), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+
+Testing negative cases!
+Update best score -3.537341
+a batched test job starts!
+The number of explored templates: 89
+The number of explored templates: 95
+The number of explored templates: 96
+The number of explored templates: 102
+build time: 1
+Merged code building succ, going to invoke tester!
+[17] CondTester, Testing instance id 5:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if (!(__is_neg(5, &(i), sizeof (i), &(c), sizeof (c), &(fin), sizeof (fin), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    filename[i] = c;
+
+Testing negative cases!
+[17] CondTester, Testing instance id 10:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((__is_neg(5, &(i), sizeof (i), &(c), sizeof (c), &(fin), sizeof (fin), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    break;
+filename[i] = c;
+
+Testing negative cases!
+Passed Negative Cases wiht CondTestder!
+Testing positive cases!
+Passed Positive Cases
+Collect values for post processing!
+[18] Passed!
+[18] BasicTester, Testing instance id 9:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+filename[i] = (c);
+
+Testing negative cases!
+[18] CondTester, Testing instance id 12:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((__is_neg(5, &(i), sizeof (i), &(c), sizeof (c), &(fin), sizeof (fin), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    return 0;
+filename[i] = c;
+
+Testing negative cases!
+a batched test job starts!
+The number of explored templates: 103
+The number of explored templates: 104
+The number of explored templates: 109
+The number of explored templates: 110
+build time: 0
+Merged code building succ, going to invoke tester!
+[19] BasicTester, Testing instance id 25:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+__uflow(fin);
+
+Testing negative cases!
+[19] BasicTester, Testing instance id 26:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+__underflow(fin);
+
+Testing negative cases!
+[19] CondTester, Testing instance id 14:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((__is_neg(4, &(fin), sizeof (fin), &(i), sizeof (i), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    return 0;
+fclose(fin);
+
+Testing negative cases!
+[19] BasicTester, Testing instance id 36:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+filename[i] = (0);
+fclose(fin);
+
+Testing negative cases!
+a batched test job starts!
+The number of explored templates: 111
+The number of explored templates: 112
+build time: 1
+Merged code building succ, going to invoke tester!
+[20] BasicTester, Testing instance id 34:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+scanf("%d\n", i);
+
+Testing negative cases!
+[21] BasicTester, Testing instance id 35:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+__overflow("%d\n", i);
+
+Testing negative cases!
+Segmentation fault (core dumped)
+a batched test job starts!
+The number of explored templates: 117
+The number of explored templates: 118
+The number of explored templates: 119
+The number of explored templates: 124
+The number of explored templates: 125
+build time: 1
+Merged code building succ, going to invoke tester!
+[22] CondTester, Testing instance id 7:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if (!(__is_neg(4, &(i), sizeof (i), &(fin), sizeof (fin), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    return 0;
+
+Testing negative cases!
+[22] BasicTester, Testing instance id 3:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fclose((fin));
+return 0;
+
+Testing negative cases!
+[22] BasicTester, Testing instance id 4:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+fclose(fin);
+return 0;
+
+Testing negative cases!
+[22] CondTester, Testing instance id 9:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+if ((__is_neg(4, &(i), sizeof (i), &(fin), sizeof (fin), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+    return 0;
+return 0;
+
+Testing negative cases!
+[22] BasicTester, Testing instance id 6:
+//src_file:prog.c
+//Total frags: 1
+//Patch 0:
+filename[i] = (0);
+return 0;
+
+Testing negative cases!
+Generate a candidate with schema id: 55
+Generate a candidate with schema id: 3
+Generate a candidate with schema id: 18
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 17
+Counter: 56
+Batcher Size:0
+The found score -3.537341 is greater than current score -4.984935!
+Terminate current session!
+Generate a candidate with schema id: 55
+Generate a candidate with schema id: 3
+Generate a candidate with schema id: 18
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 17
+The first schema id that generates patch: 3
+The total number of synthesis runs: 0
+The total number of concrete conds: 0
+The total number of explored concrete patches: 125
+Found a fix! Store to: /tmp/fixed-0
+diff: missing operand after '/prophet-gpl/examples/engagement1/off-by-one/__tmpnwlrb/src/'
+diff: Try 'diff --help' for more information.
+Found a fix! Store to: /tmp/fixed-1
+diff: missing operand after '/prophet-gpl/examples/engagement1/off-by-one/__tmpnwlrb/src/'
+diff: Try 'diff --help' for more information.
+Found a fix! Store to: /tmp/fixed-2
+diff: missing operand after '/prophet-gpl/examples/engagement1/off-by-one/__tmpnwlrb/src/'
+diff: Try 'diff --help' for more information.
+Repair process ends successfully!
+Total 136 different repair schemas!!!!
+Total 334 different repair candidate templates for scoring!!!
+Total 249 different partial repair candidate templates!!
+Total number of compiles: 13
+Total number of test eval: 127

@@ -1,0 +1,4737 @@
+Initialize the program!
+Verify Test Cases
+All passed!
+Done Verification
+Neg Processing: 3
+Processing: 0 : 1
+Processing: 1 : 2
+Processing: 2 : 4
+Processing: 3 : 5
+Generating repair candidates!
+Processing ini.c
+going to directory /prophet-gpl/examples/engagement1/inih/__tmpnwlrb/src
+Processing prog.c
+going to directory /prophet-gpl/examples/engagement1/inih/__tmpnwlrb/src
+Total 3676 different repair schemas!!!!
+Total 7865 different repair candidate templates for scoring!!!
+Total 4638 different partial repair candidate templates!!
+Trying different candidates!
+BasicTester pointer: 0x3a69d1b0
+StringConstTester pointer: 0x3aa7d1f0
+CondTester pointer: 0x3aa58230
+Counter: 1
+Batcher Size:0
+[3] Preprocess the following candidate with StringConstTester:
+Priority -3.99283
+At location prog.c:28
+--Src File: prog.c
+Fragment 0:
+printf((__abst_hole()), error);
+
+
+[3] StringConstTester, a patch instance with id 0:
+Spawn 1 instances, dump(0) now Total 1
+Counter: 2
+Batcher Size:1
+[3] Preprocess the following candidate with StringConstTester:
+Priority -4.88175
+At location ini.c:280
+--Src File: ini.c
+Fragment 0:
+file = fopen(filename, (__abst_hole()));
+
+
+[3] StringConstTester, a patch instance with id 1:
+Spawn 1 instances, dump(0) now Total 2
+Counter: 3
+Batcher Size:2
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:188
+--Src File: ini.c
+Fragment 0:
+{
+    if ((*prev_name && *start && start > line) && !(__abst_hole(start, end, handler, user, error, lineno, reader, stream, max_line, offset, name, value))) {
+        end = ini_find_chars_or_comment(start, ((void *)0));
+        if (*end)
+            *end = '\x00';
+        ini_rstrip(start);
+        if (!handler(user, section, prev_name, start) && !error)
+            error = lineno;
+    } else if (*start == '[') {
+        end = ini_find_chars_or_comment(start + 1, "]");
+        if (*end == ']') {
+            *end = '\x00';
+            ini_strncpy0(section, start + 1, sizeof (section));
+            *prev_name = '\x00';
+        } else if (!error) {
+            error = lineno;
+        }
+    } else if (*start) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[3] CondTester, a patch instance with id 0:
+Spawn 1 instances, dump(0) now Total 3
+Counter: 4
+Batcher Size:3
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:188
+--Src File: ini.c
+Fragment 0:
+{
+    if ((*prev_name && *start && start > line) || (__abst_hole(start, end, handler, user, error, lineno, reader, stream, max_line, offset, name, value))) {
+        end = ini_find_chars_or_comment(start, ((void *)0));
+        if (*end)
+            *end = '\x00';
+        ini_rstrip(start);
+        if (!handler(user, section, prev_name, start) && !error)
+            error = lineno;
+    } else if (*start == '[') {
+        end = ini_find_chars_or_comment(start + 1, "]");
+        if (*end == ']') {
+            *end = '\x00';
+            ini_strncpy0(section, start + 1, sizeof (section));
+            *prev_name = '\x00';
+        } else if (!error) {
+            error = lineno;
+        }
+    } else if (*start) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[3] CondTester, a patch instance with id 1:
+Spawn 1 instances, dump(0) now Total 4
+Counter: 5
+Batcher Size:4
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:188
+--Src File: ini.c
+Fragment 0:
+{
+    if (((*prev_name && *start) || (__abst_hole(start, end, handler, user, error, lineno, reader, stream, max_line, offset, name, value))) && start > line) {
+        end = ini_find_chars_or_comment(start, ((void *)0));
+        if (*end)
+            *end = '\x00';
+        ini_rstrip(start);
+        if (!handler(user, section, prev_name, start) && !error)
+            error = lineno;
+    } else if (*start == '[') {
+        end = ini_find_chars_or_comment(start + 1, "]");
+        if (*end == ']') {
+            *end = '\x00';
+            ini_strncpy0(section, start + 1, sizeof (section));
+            *prev_name = '\x00';
+        } else if (!error) {
+            error = lineno;
+        }
+    } else if (*start) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[3] CondTester, a patch instance with id 2:
+Spawn 1 instances, dump(0) now Total 5
+Counter: 6
+Batcher Size:5
+[3] Preprocess the following candidate with StringConstTester:
+Priority -4.53831
+At location ini.c:203
+--Src File: ini.c
+Fragment 0:
+end = ini_find_chars_or_comment(start + 1, (__abst_hole()));
+
+
+[3] StringConstTester, a patch instance with id 2:
+Spawn 1 instances, dump(0) now Total 6
+Counter: 7
+Batcher Size:6
+[3] Preprocess the following candidate with StringConstTester:
+Priority -4.19486
+At location ini.c:222
+--Src File: ini.c
+Fragment 0:
+end = ini_find_chars_or_comment(start, (__abst_hole()));
+
+
+[3] StringConstTester, a patch instance with id 3:
+Spawn 1 instances, dump(0) now Total 7
+Counter: 8
+Batcher Size:7
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:201
+--Src File: ini.c
+Fragment 0:
+{
+    if ((*start == '[') && !(__abst_hole(start, end, lineno, error, handler, user, name, value, reader, stream, max_line, offset))) {
+        end = ini_find_chars_or_comment(start + 1, "]");
+        if (*end == ']') {
+            *end = '\x00';
+            ini_strncpy0(section, start + 1, sizeof (section));
+            *prev_name = '\x00';
+        } else if (!error) {
+            error = lineno;
+        }
+    } else if (*start) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[3] CondTester, a patch instance with id 3:
+Spawn 1 instances, dump(0) now Total 8
+Counter: 9
+Batcher Size:8
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:201
+--Src File: ini.c
+Fragment 0:
+{
+    if ((*start == '[') || (__abst_hole(start, end, lineno, error, handler, user, name, value, reader, stream, max_line, offset))) {
+        end = ini_find_chars_or_comment(start + 1, "]");
+        if (*end == ']') {
+            *end = '\x00';
+            ini_strncpy0(section, start + 1, sizeof (section));
+            *prev_name = '\x00';
+        } else if (!error) {
+            error = lineno;
+        }
+    } else if (*start) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[3] CondTester, a patch instance with id 4:
+Spawn 1 instances, dump(0) now Total 9
+Counter: 10
+Batcher Size:9
+[3] Preprocess the following candidate with CondTester:
+Priority -4.25547
+At location ini.c:188
+--Src File: ini.c
+Fragment 0:
+{
+    if (!(__abst_hole(start, end, handler, user, error, lineno, reader, stream, max_line, offset, name, value)) && (*prev_name && *start && start > line)) {
+        end = ini_find_chars_or_comment(start, ((void *)0));
+        if (*end)
+            *end = '\x00';
+        ini_rstrip(start);
+        if (!handler(user, section, prev_name, start) && !error)
+            error = lineno;
+    } else if (*start == '[') {
+        end = ini_find_chars_or_comment(start + 1, "]");
+        if (*end == ']') {
+            *end = '\x00';
+            ini_strncpy0(section, start + 1, sizeof (section));
+            *prev_name = '\x00';
+        } else if (!error) {
+            error = lineno;
+        }
+    } else if (*start) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[3] CondTester, a patch instance with id 5:
+Spawn 1 instances, dump(0) now Total 10
+Counter: 11
+Batcher Size:10
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:184
+--Src File: ini.c
+Fragment 0:
+if ((strchr(";#", *start)) || (__abst_hole(start, end, lineno, handler, user, error, reader, stream, max_line, offset, name, value))) {
+} else if (*prev_name && *start && start > line) {
+    end = ini_find_chars_or_comment(start, ((void *)0));
+    if (*end)
+        *end = '\x00';
+    ini_rstrip(start);
+    if (!handler(user, section, prev_name, start) && !error)
+        error = lineno;
+} else if (*start == '[') {
+    end = ini_find_chars_or_comment(start + 1, "]");
+    if (*end == ']') {
+        *end = '\x00';
+        ini_strncpy0(section, start + 1, sizeof (section));
+        *prev_name = '\x00';
+    } else if (!error) {
+        error = lineno;
+    }
+} else if (*start) {
+    end = ini_find_chars_or_comment(start, "=:");
+    if (*end == '=' || *end == ':') {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        value = end + 1;
+        end = ini_find_chars_or_comment(value, ((void *)0));
+        if (*end)
+            *end = '\x00';
+        value = ini_lskip(value);
+        ini_rstrip(value);
+        ini_strncpy0(prev_name, name, sizeof (prev_name));
+        if (!handler(user, section, name, value) && !error)
+            error = lineno;
+    } else if (!error) {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        if (!handler(user, section, name, ((void *)0)) && !error)
+            error = lineno;
+    }
+}
+
+
+[3] CondTester, a patch instance with id 6:
+Spawn 1 instances, dump(0) now Total 11
+Counter: 12
+Batcher Size:11
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:184
+--Src File: ini.c
+Fragment 0:
+if ((strchr(";#", *start)) && !(__abst_hole(start, end, lineno, handler, user, error, reader, stream, max_line, offset, name, value))) {
+} else if (*prev_name && *start && start > line) {
+    end = ini_find_chars_or_comment(start, ((void *)0));
+    if (*end)
+        *end = '\x00';
+    ini_rstrip(start);
+    if (!handler(user, section, prev_name, start) && !error)
+        error = lineno;
+} else if (*start == '[') {
+    end = ini_find_chars_or_comment(start + 1, "]");
+    if (*end == ']') {
+        *end = '\x00';
+        ini_strncpy0(section, start + 1, sizeof (section));
+        *prev_name = '\x00';
+    } else if (!error) {
+        error = lineno;
+    }
+} else if (*start) {
+    end = ini_find_chars_or_comment(start, "=:");
+    if (*end == '=' || *end == ':') {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        value = end + 1;
+        end = ini_find_chars_or_comment(value, ((void *)0));
+        if (*end)
+            *end = '\x00';
+        value = ini_lskip(value);
+        ini_rstrip(value);
+        ini_strncpy0(prev_name, name, sizeof (prev_name));
+        if (!handler(user, section, name, value) && !error)
+            error = lineno;
+    } else if (!error) {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        if (!handler(user, section, name, ((void *)0)) && !error)
+            error = lineno;
+    }
+}
+
+
+[3] CondTester, a patch instance with id 7:
+Spawn 1 instances, dump(0) now Total 12
+Counter: 13
+Batcher Size:12
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:220
+--Src File: ini.c
+Fragment 0:
+{
+    if ((*start) && !(__abst_hole(start, end, lineno, error, name, value, handler, user, reader, stream, max_line, offset))) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[3] CondTester, a patch instance with id 8:
+Spawn 1 instances, dump(0) now Total 13
+Counter: 14
+Batcher Size:13
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:220
+--Src File: ini.c
+Fragment 0:
+{
+    if ((*start) || (__abst_hole(start, end, lineno, error, name, value, handler, user, reader, stream, max_line, offset))) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[3] CondTester, a patch instance with id 9:
+Spawn 1 instances, dump(0) now Total 14
+Counter: 15
+Batcher Size:14
+[3] Preprocess the following candidate with CondTester:
+Priority -4.55851
+At location ini.c:140
+--Src File: ini.c
+Fragment 0:
+if (!(__abst_hole(reader, stream, max_line, offset, lineno, error, start, end, handler, user, name, value)))
+    while (reader(line, (int)max_line, stream) != ((void *)0))
+        {
+            offset = strlen(line);
+            lineno++;
+            if (offset == max_line - 1 && line[offset - 1] != '\n') {
+                while (reader(abyss, sizeof (abyss), stream) != ((void *)0))
+                    {
+                        if (!error)
+                            error = lineno;
+                        if (abyss[strlen(abyss) - 1] == '\n')
+                            break;
+                    }
+            }
+            start = line;
+            if (lineno == 1 && (unsigned char)start[0] == 239 && (unsigned char)start[1] == 187 && (unsigned char)start[2] == 191) {
+                start += 3;
+            }
+            start = ini_rstrip(ini_lskip(start));
+            if (strchr(";#", *start)) {
+            } else if (*prev_name && *start && start > line) {
+                end = ini_find_chars_or_comment(start, ((void *)0));
+                if (*end)
+                    *end = '\x00';
+                ini_rstrip(start);
+                if (!handler(user, section, prev_name, start) && !error)
+                    error = lineno;
+            } else if (*start == '[') {
+                end = ini_find_chars_or_comment(start + 1, "]");
+                if (*end == ']') {
+                    *end = '\x00';
+                    ini_strncpy0(section, start + 1, sizeof (section));
+                    *prev_name = '\x00';
+                } else if (!error) {
+                    error = lineno;
+                }
+            } else if (*start) {
+                end = ini_find_chars_or_comment(start, "=:");
+                if (*end == '=' || *end == ':') {
+                    *end = '\x00';
+                    name = ini_rstrip(start);
+                    value = end + 1;
+                    end = ini_find_chars_or_comment(value, ((void *)0));
+                    if (*end)
+                        *end = '\x00';
+                    value = ini_lskip(value);
+                    ini_rstrip(value);
+                    ini_strncpy0(prev_name, name, sizeof (prev_name));
+                    if (!handler(user, section, name, value) && !error)
+                        error = lineno;
+                } else if (!error) {
+                    *end = '\x00';
+                    name = ini_rstrip(start);
+                    if (!handler(user, section, name, ((void *)0)) && !error)
+                        error = lineno;
+                }
+            }
+        }
+
+
+[3] CondTester, a patch instance with id 10:
+Spawn 1 instances, dump(0) now Total 15
+Counter: 16
+Batcher Size:15
+[3] Preprocess the following candidate with CondTester:
+Priority -4.4575
+At location ini.c:165
+--Src File: ini.c
+Fragment 0:
+if (!(__abst_hole(max_line, offset, reader, stream, error, lineno, start, end, handler, user, name, value)))
+    if (offset == max_line - 1 && line[offset - 1] != '\n') {
+        while (reader(abyss, sizeof (abyss), stream) != ((void *)0))
+            {
+                if (!error)
+                    error = lineno;
+                if (abyss[strlen(abyss) - 1] == '\n')
+                    break;
+            }
+    }
+
+
+[3] CondTester, a patch instance with id 11:
+Spawn 1 instances, dump(0) now Total 16
+Counter: 17
+Batcher Size:16
+[3] Preprocess the following candidate with CondTester:
+Priority -4.25547
+At location ini.c:188
+--Src File: ini.c
+Fragment 0:
+{
+    if (!(__abst_hole(start, end, handler, user, error, lineno, reader, stream, max_line, offset, name, value)))
+        if (*prev_name && *start && start > line) {
+            end = ini_find_chars_or_comment(start, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            ini_rstrip(start);
+            if (!handler(user, section, prev_name, start) && !error)
+                error = lineno;
+        } else if (*start == '[') {
+            end = ini_find_chars_or_comment(start + 1, "]");
+            if (*end == ']') {
+                *end = '\x00';
+                ini_strncpy0(section, start + 1, sizeof (section));
+                *prev_name = '\x00';
+            } else if (!error) {
+                error = lineno;
+            }
+        } else if (*start) {
+            end = ini_find_chars_or_comment(start, "=:");
+            if (*end == '=' || *end == ':') {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                value = end + 1;
+                end = ini_find_chars_or_comment(value, ((void *)0));
+                if (*end)
+                    *end = '\x00';
+                value = ini_lskip(value);
+                ini_rstrip(value);
+                ini_strncpy0(prev_name, name, sizeof (prev_name));
+                if (!handler(user, section, name, value) && !error)
+                    error = lineno;
+            } else if (!error) {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                if (!handler(user, section, name, ((void *)0)) && !error)
+                    error = lineno;
+            }
+        }
+}
+
+
+[3] CondTester, a patch instance with id 12:
+Spawn 1 instances, dump(0) now Total 17
+Counter: 18
+Batcher Size:17
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:165
+--Src File: ini.c
+Fragment 0:
+if ((offset == max_line - 1 && line[offset - 1] != '\n') && !(__abst_hole(max_line, offset, reader, stream, error, lineno, start, end, handler, user, name, value))) {
+    while (reader(abyss, sizeof (abyss), stream) != ((void *)0))
+        {
+            if (!error)
+                error = lineno;
+            if (abyss[strlen(abyss) - 1] == '\n')
+                break;
+        }
+}
+
+
+[3] CondTester, a patch instance with id 13:
+Spawn 1 instances, dump(0) now Total 18
+Counter: 19
+Batcher Size:18
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:165
+--Src File: ini.c
+Fragment 0:
+if ((offset == max_line - 1 && line[offset - 1] != '\n') || (__abst_hole(max_line, offset, reader, stream, error, lineno, start, end, handler, user, name, value))) {
+    while (reader(abyss, sizeof (abyss), stream) != ((void *)0))
+        {
+            if (!error)
+                error = lineno;
+            if (abyss[strlen(abyss) - 1] == '\n')
+                break;
+        }
+}
+
+
+[3] CondTester, a patch instance with id 14:
+Spawn 1 instances, dump(0) now Total 19
+Counter: 20
+Batcher Size:19
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:165
+--Src File: ini.c
+Fragment 0:
+if (((offset == max_line - 1) || (__abst_hole(max_line, offset, reader, stream, error, lineno, start, end, handler, user, name, value))) && line[offset - 1] != '\n') {
+    while (reader(abyss, sizeof (abyss), stream) != ((void *)0))
+        {
+            if (!error)
+                error = lineno;
+            if (abyss[strlen(abyss) - 1] == '\n')
+                break;
+        }
+}
+
+
+[3] CondTester, a patch instance with id 15:
+Spawn 1 instances, dump(0) now Total 20
+Counter: 21
+Batcher Size:20
+[3] Preprocess the following candidate with BasicTester:
+Priority -4.94236
+At location prog.c:27
+--Src File: prog.c
+Fragment 0:
+error = printf(argv[1], dumper, ((void *)0));
+
+
+[3] BasicTester, a patch instance with id 0:
+Spawn 1 instances, dump(0) now Total 21
+Counter: 22
+Batcher Size:21
+[3] Preprocess the following candidate with BasicTester:
+Priority -4.94236
+At location prog.c:27
+--Src File: prog.c
+Fragment 0:
+error = printf(argv[1], dumper, ((void *)0));
+
+
+[3] BasicTester, a patch instance with id 1:
+Spawn 1 instances, dump(0) now Total 22
+Counter: 23
+Batcher Size:22
+[3] Preprocess the following candidate with CondTester:
+Priority -4.31608
+At location ini.c:52
+--Src File: ini.c
+Fragment 0:
+if (!(__abst_hole(s, p)))
+    while (p > s && ((*__ctype_b_loc())[(int)(((unsigned char)(*--p)))] & (unsigned short)_ISspace))
+        *p = '\x00';
+
+
+[3] CondTester, a patch instance with id 16:
+Spawn 1 instances, dump(0) now Total 23
+Counter: 24
+Batcher Size:23
+[3] Preprocess the following candidate with CondTester:
+Priority -4.4575
+At location ini.c:165
+--Src File: ini.c
+Fragment 0:
+if (!(__abst_hole(max_line, offset, reader, stream, error, lineno, start, end, handler, user, name, value)) && (offset == max_line - 1 && line[offset - 1] != '\n')) {
+    while (reader(abyss, sizeof (abyss), stream) != ((void *)0))
+        {
+            if (!error)
+                error = lineno;
+            if (abyss[strlen(abyss) - 1] == '\n')
+                break;
+        }
+}
+
+
+[3] CondTester, a patch instance with id 17:
+Spawn 1 instances, dump(0) now Total 24
+Counter: 25
+Batcher Size:24
+[3] Preprocess the following candidate with CondTester:
+Priority -4.23527
+At location ini.c:201
+--Src File: ini.c
+Fragment 0:
+{
+    if (!(__abst_hole(start, end, lineno, error, handler, user, name, value, reader, stream, max_line, offset)) && (*start == '[')) {
+        end = ini_find_chars_or_comment(start + 1, "]");
+        if (*end == ']') {
+            *end = '\x00';
+            ini_strncpy0(section, start + 1, sizeof (section));
+            *prev_name = '\x00';
+        } else if (!error) {
+            error = lineno;
+        }
+    } else if (*start) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[3] CondTester, a patch instance with id 18:
+Spawn 1 instances, dump(0) now Total 25
+Counter: 26
+Batcher Size:25
+[3] Preprocess the following candidate with CondTester:
+Priority -4.27567
+At location ini.c:184
+--Src File: ini.c
+Fragment 0:
+if (!(__abst_hole(start, end, lineno, handler, user, error, reader, stream, max_line, offset, name, value)))
+    if (strchr(";#", *start)) {
+    } else if (*prev_name && *start && start > line) {
+        end = ini_find_chars_or_comment(start, ((void *)0));
+        if (*end)
+            *end = '\x00';
+        ini_rstrip(start);
+        if (!handler(user, section, prev_name, start) && !error)
+            error = lineno;
+    } else if (*start == '[') {
+        end = ini_find_chars_or_comment(start + 1, "]");
+        if (*end == ']') {
+            *end = '\x00';
+            ini_strncpy0(section, start + 1, sizeof (section));
+            *prev_name = '\x00';
+        } else if (!error) {
+            error = lineno;
+        }
+    } else if (*start) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+
+
+[3] CondTester, a patch instance with id 19:
+Spawn 1 instances, dump(0) now Total 26
+Counter: 27
+Batcher Size:26
+[3] Preprocess the following candidate with BasicTester:
+Priority -4.94236
+At location prog.c:27
+--Src File: prog.c
+Fragment 0:
+error = scanf(argv[1], dumper, ((void *)0));
+
+
+[3] BasicTester, a patch instance with id 2:
+Spawn 1 instances, dump(0) now Total 27
+Counter: 28
+Batcher Size:27
+[3] Preprocess the following candidate with BasicTester:
+Priority -4.94236
+At location prog.c:27
+--Src File: prog.c
+Fragment 0:
+error = scanf(argv[1], dumper, ((void *)0));
+
+
+[3] BasicTester, a patch instance with id 3:
+Spawn 1 instances, dump(0) now Total 28
+Counter: 29
+Batcher Size:28
+[3] Preprocess the following candidate with BasicTester:
+Priority -4.94236
+At location prog.c:27
+--Src File: prog.c
+Fragment 0:
+error = sscanf(argv[1], dumper, ((void *)0));
+
+
+[3] BasicTester, a patch instance with id 4:
+Spawn 1 instances, dump(0) now Total 29
+Counter: 30
+Batcher Size:29
+[3] Preprocess the following candidate with BasicTester:
+Priority -4.94236
+At location prog.c:27
+--Src File: prog.c
+Fragment 0:
+error = scanf(argv[1], dumper, ((void *)0));
+
+
+[3] BasicTester, a patch instance with id 5:
+Spawn 1 instances, dump(0) now Total 30
+Counter: 31
+Batcher Size:30
+[3] Preprocess the following candidate with BasicTester:
+Priority -4.94236
+At location prog.c:27
+--Src File: prog.c
+Fragment 0:
+error = sscanf(argv[1], dumper, ((void *)0));
+
+
+[3] BasicTester, a patch instance with id 6:
+Spawn 1 instances, dump(0) now Total 31
+Counter: 32
+Batcher Size:31
+[3] Preprocess the following candidate with BasicTester:
+Priority -4.94236
+At location prog.c:27
+--Src File: prog.c
+Fragment 0:
+error = sscanf(argv[1], dumper, ((void *)0));
+
+
+[3] BasicTester, a patch instance with id 7:
+Spawn 1 instances, dump(0) now Total 32
+Counter: 33
+Batcher Size:32
+[3] Preprocess the following candidate with BasicTester:
+Priority -4.05344
+At location ini.c:265
+--Src File: ini.c
+Fragment 0:
+ini_rstrip((end));
+return error;
+
+
+[3] BasicTester, a patch instance with id 8:
+Spawn 1 instances, dump(0) now Total 33
+Counter: 34
+Batcher Size:33
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:223
+--Src File: ini.c
+Fragment 0:
+if ((*end == '=' || *end == ':') && !(__abst_hole(end, start, name, value, lineno, error, handler, user, reader, stream, max_line, offset))) {
+    *end = '\x00';
+    name = ini_rstrip(start);
+    value = end + 1;
+    end = ini_find_chars_or_comment(value, ((void *)0));
+    if (*end)
+        *end = '\x00';
+    value = ini_lskip(value);
+    ini_rstrip(value);
+    ini_strncpy0(prev_name, name, sizeof (prev_name));
+    if (!handler(user, section, name, value) && !error)
+        error = lineno;
+} else if (!error) {
+    *end = '\x00';
+    name = ini_rstrip(start);
+    if (!handler(user, section, name, ((void *)0)) && !error)
+        error = lineno;
+}
+
+
+[3] CondTester, a patch instance with id 20:
+Spawn 1 instances, dump(0) now Total 34
+Counter: 35
+Batcher Size:34
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:223
+--Src File: ini.c
+Fragment 0:
+if ((*end == '=' || *end == ':') || (__abst_hole(end, start, name, value, lineno, error, handler, user, reader, stream, max_line, offset))) {
+    *end = '\x00';
+    name = ini_rstrip(start);
+    value = end + 1;
+    end = ini_find_chars_or_comment(value, ((void *)0));
+    if (*end)
+        *end = '\x00';
+    value = ini_lskip(value);
+    ini_rstrip(value);
+    ini_strncpy0(prev_name, name, sizeof (prev_name));
+    if (!handler(user, section, name, value) && !error)
+        error = lineno;
+} else if (!error) {
+    *end = '\x00';
+    name = ini_rstrip(start);
+    if (!handler(user, section, name, ((void *)0)) && !error)
+        error = lineno;
+}
+
+
+[3] CondTester, a patch instance with id 21:
+Spawn 1 instances, dump(0) now Total 35
+Counter: 36
+Batcher Size:35
+[3] Preprocess the following candidate with CondTester:
+Priority -4.4777
+At location ini.c:162
+--Src File: ini.c
+Fragment 0:
+if (!(__abst_hole(lineno, max_line, offset, reader, stream, error, start, end, handler, user, name, value)))
+    lineno++;
+
+
+[3] CondTester, a patch instance with id 22:
+Spawn 1 instances, dump(0) now Total 36
+Counter: 37
+Batcher Size:36
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:176
+--Src File: ini.c
+Fragment 0:
+if ((lineno == 1 && (unsigned char)start[0] == 239 && (unsigned char)start[1] == 187 && (unsigned char)start[2] == 191) && !(__abst_hole(start, lineno, error, reader, stream, end, max_line, offset, handler, user, name, value))) {
+    start += 3;
+}
+
+
+[3] CondTester, a patch instance with id 23:
+Spawn 1 instances, dump(0) now Total 37
+Counter: 38
+Batcher Size:37
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:176
+--Src File: ini.c
+Fragment 0:
+if ((lineno == 1 && (unsigned char)start[0] == 239 && (unsigned char)start[1] == 187 && (unsigned char)start[2] == 191) || (__abst_hole(start, lineno, error, reader, stream, end, max_line, offset, handler, user, name, value))) {
+    start += 3;
+}
+
+
+[3] CondTester, a patch instance with id 24:
+Spawn 1 instances, dump(0) now Total 38
+Counter: 39
+Batcher Size:38
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:176
+--Src File: ini.c
+Fragment 0:
+if (((lineno == 1 && (unsigned char)start[0] == 239 && (unsigned char)start[1] == 187) || (__abst_hole(start, lineno, error, reader, stream, end, max_line, offset, handler, user, name, value))) && (unsigned char)start[2] == 191) {
+    start += 3;
+}
+
+
+[3] CondTester, a patch instance with id 25:
+Spawn 1 instances, dump(0) now Total 39
+Counter: 40
+Batcher Size:39
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location prog.c:23
+--Src File: prog.c
+Fragment 0:
+if ((argc < 2) && !(__abst_hole(argc, argv, error))) {
+    printf("uso: prog archivo.ini\n");
+    return 0;
+}
+
+
+[3] CondTester, a patch instance with id 26:
+Spawn 1 instances, dump(0) now Total 40
+Counter: 41
+Batcher Size:40
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location prog.c:23
+--Src File: prog.c
+Fragment 0:
+if ((argc < 2) || (__abst_hole(argc, argv, error))) {
+    printf("uso: prog archivo.ini\n");
+    return 0;
+}
+
+
+[3] CondTester, a patch instance with id 27:
+Spawn 1 instances, dump(0) now Total 41
+Counter: 42
+Batcher Size:41
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:204
+--Src File: ini.c
+Fragment 0:
+if ((*end == ']') && !(__abst_hole(end, start, lineno, error, handler, user, name, value, reader, stream, max_line, offset))) {
+    *end = '\x00';
+    ini_strncpy0(section, start + 1, sizeof (section));
+    *prev_name = '\x00';
+} else if (!error) {
+    error = lineno;
+}
+
+
+[3] CondTester, a patch instance with id 28:
+Spawn 1 instances, dump(0) now Total 42
+Counter: 43
+Batcher Size:42
+[3] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:204
+--Src File: ini.c
+Fragment 0:
+if ((*end == ']') || (__abst_hole(end, start, lineno, error, handler, user, name, value, reader, stream, max_line, offset))) {
+    *end = '\x00';
+    ini_strncpy0(section, start + 1, sizeof (section));
+    *prev_name = '\x00';
+} else if (!error) {
+    error = lineno;
+}
+
+
+[3] CondTester, a patch instance with id 29:
+Spawn 1 instances, dump(0) now Total 43
+Counter: 44
+Batcher Size:43
+[3] Preprocess the following candidate with BasicTester:
+Priority -4.94236
+At location prog.c:27
+--Src File: prog.c
+Fragment 0:
+error = ini_parse((argv)[1], dumper, ((void *)0));
+
+
+[3] BasicTester, a patch instance with id 9:
+Spawn 1 instances, dump(0) now Total 44
+Counter: 45
+Batcher Size:44
+[3] Preprocess the following candidate with BasicTester:
+Priority -4.94236
+At location prog.c:27
+--Src File: prog.c
+Fragment 0:
+error = ini_parse_string(argv[1], dumper, ((void *)0));
+
+
+[3] BasicTester, a patch instance with id 10:
+Spawn 1 instances, dump(0) now Total 45
+a batched test job starts!
+The number of explored templates: 1
+The number of explored templates: 2
+The number of explored templates: 3
+The number of explored templates: 4
+The number of explored templates: 5
+The number of explored templates: 6
+The number of explored templates: 7
+The number of explored templates: 8
+The number of explored templates: 9
+The number of explored templates: 10
+build time: 1
+Merged code building succ, going to invoke tester!
+[4] BasicTester, Testing instance id 0:
+[4] BasicTester, Testing instance id 1:
+[4] BasicTester, Testing instance id 2:
+[5] BasicTester, Testing instance id 3:
+[6] BasicTester, Testing instance id 4:
+[6] BasicTester, Testing instance id 5:
+[7] BasicTester, Testing instance id 6:
+[7] BasicTester, Testing instance id 7:
+[7] BasicTester, Testing instance id 9:
+[7] BasicTester, Testing instance id 10:
+Counter: 46
+Batcher Size:35
+[7] Preprocess the following candidate with BasicTester:
+Priority -4.94236
+At location prog.c:27
+--Src File: prog.c
+Fragment 0:
+error = ini_parse_file(argv[1], dumper, ((void *)0));
+
+
+[7] BasicTester, a patch instance with id 11:
+Spawn 1 instances, dump(0) now Total 46
+Counter: 47
+Batcher Size:36
+[7] Preprocess the following candidate with CondTester:
+Priority -4.11405
+At location ini.c:75
+--Src File: ini.c
+Fragment 0:
+if ((__abst_hole(s, was_space, chars)))
+    break;
+s++;
+
+
+[7] CondTester, a patch instance with id 30:
+Spawn 1 instances, dump(0) now Total 47
+Counter: 48
+Batcher Size:37
+[7] Preprocess the following candidate with BasicTester:
+Priority -4.94236
+At location prog.c:27
+--Src File: prog.c
+Fragment 0:
+error = (argc);
+
+
+[7] BasicTester, a patch instance with id 12:
+Spawn 1 instances, dump(0) now Total 48
+Counter: 49
+Batcher Size:38
+[7] Preprocess the following candidate with BasicTester:
+Priority -4.29587
+At location ini.c:54
+--Src File: ini.c
+Fragment 0:
+ini_rstrip((p));
+return s;
+
+
+[7] BasicTester, a patch instance with id 13:
+Spawn 1 instances, dump(0) now Total 49
+Counter: 50
+Batcher Size:39
+[7] Preprocess the following candidate with CondTester:
+Priority -4.07364
+At location ini.c:223
+--Src File: ini.c
+Fragment 0:
+if ((__abst_hole(end, start, name, value, lineno, error, handler, user, reader, stream, max_line, offset)))
+    break;
+if (*end == '=' || *end == ':') {
+    *end = '\x00';
+    name = ini_rstrip(start);
+    value = end + 1;
+    end = ini_find_chars_or_comment(value, ((void *)0));
+    if (*end)
+        *end = '\x00';
+    value = ini_lskip(value);
+    ini_rstrip(value);
+    ini_strncpy0(prev_name, name, sizeof (prev_name));
+    if (!handler(user, section, name, value) && !error)
+        error = lineno;
+} else if (!error) {
+    *end = '\x00';
+    name = ini_rstrip(start);
+    if (!handler(user, section, name, ((void *)0)) && !error)
+        error = lineno;
+}
+
+
+[7] CondTester, a patch instance with id 31:
+Spawn 1 instances, dump(0) now Total 50
+Counter: 51
+Batcher Size:40
+[7] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location ini.c:242
+--Src File: ini.c
+Fragment 0:
+{
+    ini_strncpy0(prev_name, (start), sizeof (prev_name));
+    if (!error) {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        if (!handler(user, section, name, ((void *)0)) && !error)
+            error = lineno;
+    }
+}
+
+
+[7] BasicTester, a patch instance with id 14:
+Spawn 1 instances, dump(0) now Total 51
+Counter: 52
+Batcher Size:41
+[7] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:242
+--Src File: ini.c
+Fragment 0:
+{
+    if ((!error) && !(__abst_hole(error, lineno, handler, user, end, name, value, start, reader, stream, max_line, offset))) {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        if (!handler(user, section, name, ((void *)0)) && !error)
+            error = lineno;
+    }
+}
+
+
+[7] CondTester, a patch instance with id 32:
+Spawn 1 instances, dump(0) now Total 52
+Counter: 53
+Batcher Size:42
+[7] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:242
+--Src File: ini.c
+Fragment 0:
+{
+    if ((!error) || (__abst_hole(error, lineno, handler, user, end, name, value, start, reader, stream, max_line, offset))) {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        if (!handler(user, section, name, ((void *)0)) && !error)
+            error = lineno;
+    }
+}
+
+
+[7] CondTester, a patch instance with id 33:
+Spawn 1 instances, dump(0) now Total 53
+Counter: 54
+Batcher Size:43
+[7] Preprocess the following candidate with CondTester:
+Priority -4.09385
+At location ini.c:82
+--Src File: ini.c
+Fragment 0:
+if ((__abst_hole(s, was_space, chars)))
+    return 0;
+return (char *)s;
+
+
+[7] CondTester, a patch instance with id 34:
+Spawn 1 instances, dump(0) now Total 54
+Counter: 55
+Batcher Size:44
+[7] Preprocess the following candidate with CondTester:
+Priority -4.11405
+At location ini.c:75
+--Src File: ini.c
+Fragment 0:
+if ((__abst_hole(s, was_space, chars)))
+    return 0;
+s++;
+
+
+[7] CondTester, a patch instance with id 35:
+Spawn 1 instances, dump(0) now Total 55
+Counter: 56
+Batcher Size:45
+[7] Preprocess the following candidate with CondTester:
+Priority -4.55851
+At location ini.c:140
+--Src File: ini.c
+Fragment 0:
+if ((__abst_hole(reader, stream, max_line, offset, lineno, error, start, end, handler, user, name, value)))
+    return 0;
+while (reader(line, (int)max_line, stream) != ((void *)0))
+    {
+        offset = strlen(line);
+        lineno++;
+        if (offset == max_line - 1 && line[offset - 1] != '\n') {
+            while (reader(abyss, sizeof (abyss), stream) != ((void *)0))
+                {
+                    if (!error)
+                        error = lineno;
+                    if (abyss[strlen(abyss) - 1] == '\n')
+                        break;
+                }
+        }
+        start = line;
+        if (lineno == 1 && (unsigned char)start[0] == 239 && (unsigned char)start[1] == 187 && (unsigned char)start[2] == 191) {
+            start += 3;
+        }
+        start = ini_rstrip(ini_lskip(start));
+        if (strchr(";#", *start)) {
+        } else if (*prev_name && *start && start > line) {
+            end = ini_find_chars_or_comment(start, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            ini_rstrip(start);
+            if (!handler(user, section, prev_name, start) && !error)
+                error = lineno;
+        } else if (*start == '[') {
+            end = ini_find_chars_or_comment(start + 1, "]");
+            if (*end == ']') {
+                *end = '\x00';
+                ini_strncpy0(section, start + 1, sizeof (section));
+                *prev_name = '\x00';
+            } else if (!error) {
+                error = lineno;
+            }
+        } else if (*start) {
+            end = ini_find_chars_or_comment(start, "=:");
+            if (*end == '=' || *end == ':') {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                value = end + 1;
+                end = ini_find_chars_or_comment(value, ((void *)0));
+                if (*end)
+                    *end = '\x00';
+                value = ini_lskip(value);
+                ini_rstrip(value);
+                ini_strncpy0(prev_name, name, sizeof (prev_name));
+                if (!handler(user, section, name, value) && !error)
+                    error = lineno;
+            } else if (!error) {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                if (!handler(user, section, name, ((void *)0)) && !error)
+                    error = lineno;
+            }
+        }
+    }
+
+
+[7] CondTester, a patch instance with id 36:
+Spawn 1 instances, dump(0) now Total 56
+Counter: 57
+Batcher Size:46
+[7] Preprocess the following candidate with CondTester:
+Priority -4.21506
+At location ini.c:220
+--Src File: ini.c
+Fragment 0:
+{
+    if (!(__abst_hole(start, end, lineno, error, name, value, handler, user, reader, stream, max_line, offset)) && (*start)) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[7] CondTester, a patch instance with id 37:
+Spawn 1 instances, dump(0) now Total 57
+Counter: 58
+Batcher Size:47
+[7] Preprocess the following candidate with CondTester:
+Priority -4.23527
+At location ini.c:201
+--Src File: ini.c
+Fragment 0:
+{
+    if (!(__abst_hole(start, end, lineno, error, handler, user, name, value, reader, stream, max_line, offset)))
+        if (*start == '[') {
+            end = ini_find_chars_or_comment(start + 1, "]");
+            if (*end == ']') {
+                *end = '\x00';
+                ini_strncpy0(section, start + 1, sizeof (section));
+                *prev_name = '\x00';
+            } else if (!error) {
+                error = lineno;
+            }
+        } else if (*start) {
+            end = ini_find_chars_or_comment(start, "=:");
+            if (*end == '=' || *end == ':') {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                value = end + 1;
+                end = ini_find_chars_or_comment(value, ((void *)0));
+                if (*end)
+                    *end = '\x00';
+                value = ini_lskip(value);
+                ini_rstrip(value);
+                ini_strncpy0(prev_name, name, sizeof (prev_name));
+                if (!handler(user, section, name, value) && !error)
+                    error = lineno;
+            } else if (!error) {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                if (!handler(user, section, name, ((void *)0)) && !error)
+                    error = lineno;
+            }
+        }
+}
+
+
+[7] CondTester, a patch instance with id 38:
+Spawn 1 instances, dump(0) now Total 58
+Counter: 59
+Batcher Size:48
+[7] Preprocess the following candidate with CondTester:
+Priority -4.05344
+At location ini.c:265
+--Src File: ini.c
+Fragment 0:
+if ((__abst_hole(error, lineno, handler, user, name, start, end, value, reader, stream, max_line, offset)))
+    return 0;
+return error;
+
+
+[7] CondTester, a patch instance with id 39:
+Spawn 1 instances, dump(0) now Total 59
+Counter: 60
+Batcher Size:49
+[7] Preprocess the following candidate with CondTester:
+Priority -4.07364
+At location ini.c:223
+--Src File: ini.c
+Fragment 0:
+if ((__abst_hole(end, start, name, value, lineno, error, handler, user, reader, stream, max_line, offset)))
+    return 0;
+if (*end == '=' || *end == ':') {
+    *end = '\x00';
+    name = ini_rstrip(start);
+    value = end + 1;
+    end = ini_find_chars_or_comment(value, ((void *)0));
+    if (*end)
+        *end = '\x00';
+    value = ini_lskip(value);
+    ini_rstrip(value);
+    ini_strncpy0(prev_name, name, sizeof (prev_name));
+    if (!handler(user, section, name, value) && !error)
+        error = lineno;
+} else if (!error) {
+    *end = '\x00';
+    name = ini_rstrip(start);
+    if (!handler(user, section, name, ((void *)0)) && !error)
+        error = lineno;
+}
+
+
+[7] CondTester, a patch instance with id 40:
+Spawn 1 instances, dump(0) now Total 60
+Counter: 61
+Batcher Size:50
+[7] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:281
+--Src File: ini.c
+Fragment 0:
+if ((!file) && !(__abst_hole(file, filename, handler, user, error)))
+    return -1;
+
+
+[7] CondTester, a patch instance with id 41:
+Spawn 1 instances, dump(0) now Total 61
+Counter: 62
+Batcher Size:51
+[7] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:281
+--Src File: ini.c
+Fragment 0:
+if ((!file) || (__abst_hole(file, filename, handler, user, error)))
+    return -1;
+
+
+[7] CondTester, a patch instance with id 42:
+Spawn 1 instances, dump(0) now Total 62
+Counter: 63
+Batcher Size:52
+[7] Preprocess the following candidate with BasicTester:
+Priority -4.11405
+At location ini.c:75
+--Src File: ini.c
+Fragment 0:
+(s)++;
+
+
+[7] BasicTester, a patch instance with id 15:
+Spawn 1 instances, dump(0) now Total 63
+Counter: 64
+Batcher Size:53
+[7] Preprocess the following candidate with CondTester:
+Priority -4.23527
+At location ini.c:201
+--Src File: ini.c
+Fragment 0:
+{
+    if ((__abst_hole(start, end, lineno, error, handler, user, name, value, reader, stream, max_line, offset)))
+        break;
+    if (*start == '[') {
+        end = ini_find_chars_or_comment(start + 1, "]");
+        if (*end == ']') {
+            *end = '\x00';
+            ini_strncpy0(section, start + 1, sizeof (section));
+            *prev_name = '\x00';
+        } else if (!error) {
+            error = lineno;
+        }
+    } else if (*start) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[7] CondTester, a patch instance with id 43:
+Spawn 1 instances, dump(0) now Total 64
+Counter: 65
+Batcher Size:54
+[7] Preprocess the following candidate with CondTester:
+Priority -4.25547
+At location ini.c:188
+--Src File: ini.c
+Fragment 0:
+{
+    if ((__abst_hole(start, end, handler, user, error, lineno, reader, stream, max_line, offset, name, value)))
+        break;
+    if (*prev_name && *start && start > line) {
+        end = ini_find_chars_or_comment(start, ((void *)0));
+        if (*end)
+            *end = '\x00';
+        ini_rstrip(start);
+        if (!handler(user, section, prev_name, start) && !error)
+            error = lineno;
+    } else if (*start == '[') {
+        end = ini_find_chars_or_comment(start + 1, "]");
+        if (*end == ']') {
+            *end = '\x00';
+            ini_strncpy0(section, start + 1, sizeof (section));
+            *prev_name = '\x00';
+        } else if (!error) {
+            error = lineno;
+        }
+    } else if (*start) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[7] CondTester, a patch instance with id 44:
+Spawn 1 instances, dump(0) now Total 65
+Counter: 66
+Batcher Size:55
+[7] Preprocess the following candidate with CondTester:
+Priority -4.41709
+At location ini.c:176
+--Src File: ini.c
+Fragment 0:
+if (!(__abst_hole(start, lineno, error, reader, stream, max_line, offset, end, handler, user, name, value)))
+    if (lineno == 1 && (unsigned char)start[0] == 239 && (unsigned char)start[1] == 187 && (unsigned char)start[2] == 191) {
+        start += 3;
+    }
+
+
+[7] CondTester, a patch instance with id 45:
+Spawn 1 instances, dump(0) now Total 66
+Counter: 67
+Batcher Size:56
+[7] Preprocess the following candidate with CondTester:
+Priority -4.27567
+At location ini.c:184
+--Src File: ini.c
+Fragment 0:
+if ((__abst_hole(start, end, lineno, handler, user, error, reader, stream, max_line, offset, name, value)))
+    break;
+if (strchr(";#", *start)) {
+} else if (*prev_name && *start && start > line) {
+    end = ini_find_chars_or_comment(start, ((void *)0));
+    if (*end)
+        *end = '\x00';
+    ini_rstrip(start);
+    if (!handler(user, section, prev_name, start) && !error)
+        error = lineno;
+} else if (*start == '[') {
+    end = ini_find_chars_or_comment(start + 1, "]");
+    if (*end == ']') {
+        *end = '\x00';
+        ini_strncpy0(section, start + 1, sizeof (section));
+        *prev_name = '\x00';
+    } else if (!error) {
+        error = lineno;
+    }
+} else if (*start) {
+    end = ini_find_chars_or_comment(start, "=:");
+    if (*end == '=' || *end == ':') {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        value = end + 1;
+        end = ini_find_chars_or_comment(value, ((void *)0));
+        if (*end)
+            *end = '\x00';
+        value = ini_lskip(value);
+        ini_rstrip(value);
+        ini_strncpy0(prev_name, name, sizeof (prev_name));
+        if (!handler(user, section, name, value) && !error)
+            error = lineno;
+    } else if (!error) {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        if (!handler(user, section, name, ((void *)0)) && !error)
+            error = lineno;
+    }
+}
+
+
+[7] CondTester, a patch instance with id 46:
+Spawn 1 instances, dump(0) now Total 67
+Counter: 68
+Batcher Size:57
+[7] Preprocess the following candidate with CondTester:
+Priority -4.31608
+At location ini.c:52
+--Src File: ini.c
+Fragment 0:
+if ((__abst_hole(s, p)))
+    return 0;
+while (p > s && ((*__ctype_b_loc())[(int)(((unsigned char)(*--p)))] & (unsigned short)_ISspace))
+    *p = '\x00';
+
+
+[7] CondTester, a patch instance with id 47:
+Spawn 1 instances, dump(0) now Total 68
+Counter: 69
+Batcher Size:58
+[7] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:215
+--Src File: ini.c
+Fragment 0:
+{
+    if ((!error) && !(__abst_hole(error, lineno, start, end, name, value, handler, user, reader, stream, max_line, offset))) {
+        error = lineno;
+    }
+}
+
+
+[7] CondTester, a patch instance with id 48:
+Spawn 1 instances, dump(0) now Total 69
+Counter: 70
+Batcher Size:59
+[7] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:215
+--Src File: ini.c
+Fragment 0:
+{
+    if ((!error) || (__abst_hole(error, lineno, start, end, name, value, handler, user, reader, stream, max_line, offset))) {
+        error = lineno;
+    }
+}
+
+
+[7] CondTester, a patch instance with id 49:
+Spawn 1 instances, dump(0) now Total 70
+Counter: 71
+Batcher Size:60
+[7] Preprocess the following candidate with CondTester:
+Priority -4.5181
+At location ini.c:204
+--Src File: ini.c
+Fragment 0:
+if ((__abst_hole(end, start, lineno, error, handler, user, name, value, reader, stream, max_line, offset)))
+    break;
+if (*end == ']') {
+    *end = '\x00';
+    ini_strncpy0(section, start + 1, sizeof (section));
+    *prev_name = '\x00';
+} else if (!error) {
+    error = lineno;
+}
+
+
+[7] CondTester, a patch instance with id 50:
+Spawn 1 instances, dump(0) now Total 71
+Counter: 72
+Batcher Size:61
+[7] Preprocess the following candidate with CondTester:
+Priority -4.27567
+At location ini.c:184
+--Src File: ini.c
+Fragment 0:
+if (!(__abst_hole(start, end, lineno, handler, user, error, reader, stream, max_line, offset, name, value)) && (strchr(";#", *start))) {
+} else if (*prev_name && *start && start > line) {
+    end = ini_find_chars_or_comment(start, ((void *)0));
+    if (*end)
+        *end = '\x00';
+    ini_rstrip(start);
+    if (!handler(user, section, prev_name, start) && !error)
+        error = lineno;
+} else if (*start == '[') {
+    end = ini_find_chars_or_comment(start + 1, "]");
+    if (*end == ']') {
+        *end = '\x00';
+        ini_strncpy0(section, start + 1, sizeof (section));
+        *prev_name = '\x00';
+    } else if (!error) {
+        error = lineno;
+    }
+} else if (*start) {
+    end = ini_find_chars_or_comment(start, "=:");
+    if (*end == '=' || *end == ':') {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        value = end + 1;
+        end = ini_find_chars_or_comment(value, ((void *)0));
+        if (*end)
+            *end = '\x00';
+        value = ini_lskip(value);
+        ini_rstrip(value);
+        ini_strncpy0(prev_name, name, sizeof (prev_name));
+        if (!handler(user, section, name, value) && !error)
+            error = lineno;
+    } else if (!error) {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        if (!handler(user, section, name, ((void *)0)) && !error)
+            error = lineno;
+    }
+}
+
+
+[7] CondTester, a patch instance with id 51:
+Spawn 1 instances, dump(0) now Total 72
+Counter: 73
+Batcher Size:62
+[7] Preprocess the following candidate with CondTester:
+Priority -4.07364
+At location ini.c:223
+--Src File: ini.c
+Fragment 0:
+if (!(__abst_hole(end, start, name, value, lineno, error, handler, user, reader, stream, max_line, offset)) && (*end == '=' || *end == ':')) {
+    *end = '\x00';
+    name = ini_rstrip(start);
+    value = end + 1;
+    end = ini_find_chars_or_comment(value, ((void *)0));
+    if (*end)
+        *end = '\x00';
+    value = ini_lskip(value);
+    ini_rstrip(value);
+    ini_strncpy0(prev_name, name, sizeof (prev_name));
+    if (!handler(user, section, name, value) && !error)
+        error = lineno;
+} else if (!error) {
+    *end = '\x00';
+    name = ini_rstrip(start);
+    if (!handler(user, section, name, ((void *)0)) && !error)
+        error = lineno;
+}
+
+
+[7] CondTester, a patch instance with id 52:
+Spawn 1 instances, dump(0) now Total 73
+Counter: 74
+Batcher Size:63
+[7] Preprocess the following candidate with BasicTester:
+Priority -4.05344
+At location ini.c:265
+--Src File: ini.c
+Fragment 0:
+ini_strncpy0(prev_name, (end), sizeof (prev_name));
+return error;
+
+
+[7] BasicTester, a patch instance with id 16:
+Spawn 1 instances, dump(0) now Total 74
+Counter: 75
+Batcher Size:64
+[7] Preprocess the following candidate with BasicTester:
+Priority -4.05344
+At location ini.c:265
+--Src File: ini.c
+Fragment 0:
+ini_strncpy0(prev_name, (name), sizeof (prev_name));
+return error;
+
+
+[7] BasicTester, a patch instance with id 17:
+Spawn 1 instances, dump(0) now Total 75
+Counter: 76
+Batcher Size:65
+[7] Preprocess the following candidate with BasicTester:
+Priority -4.05344
+At location ini.c:265
+--Src File: ini.c
+Fragment 0:
+ini_strncpy0(prev_name, (value), sizeof (prev_name));
+return error;
+
+
+[7] BasicTester, a patch instance with id 18:
+Spawn 1 instances, dump(0) now Total 76
+Counter: 77
+Batcher Size:66
+[8] Preprocess the following candidate with BasicTester:
+Priority -4.05344
+At location ini.c:265
+--Src File: ini.c
+Fragment 0:
+ini_strncpy0(prev_name, name, sizeof (prev_name));
+return error;
+
+
+[8] BasicTester, a patch instance with id 19:
+Spawn 1 instances, dump(0) now Total 77
+Counter: 78
+Batcher Size:67
+[8] Preprocess the following candidate with BasicTester:
+Priority -4.05344
+At location ini.c:265
+--Src File: ini.c
+Fragment 0:
+ini_rstrip((name));
+return error;
+
+
+[8] BasicTester, a patch instance with id 20:
+Spawn 1 instances, dump(0) now Total 78
+Counter: 79
+Batcher Size:68
+[8] Preprocess the following candidate with BasicTester:
+Priority -4.05344
+At location ini.c:265
+--Src File: ini.c
+Fragment 0:
+ini_rstrip((value));
+return error;
+
+
+[8] BasicTester, a patch instance with id 21:
+Spawn 1 instances, dump(0) now Total 79
+Counter: 80
+Batcher Size:69
+[8] Preprocess the following candidate with BasicTester:
+Priority -4.05344
+At location ini.c:265
+--Src File: ini.c
+Fragment 0:
+ini_rstrip(value);
+return error;
+
+
+[8] BasicTester, a patch instance with id 22:
+Spawn 1 instances, dump(0) now Total 80
+Counter: 81
+Batcher Size:70
+[8] Preprocess the following candidate with BasicTester:
+Priority -4.05344
+At location ini.c:265
+--Src File: ini.c
+Fragment 0:
+ini_rstrip((start));
+return error;
+
+
+[8] BasicTester, a patch instance with id 23:
+Spawn 1 instances, dump(0) now Total 81
+a batched test job starts!
+The number of explored templates: 11
+The number of explored templates: 24
+The number of explored templates: 25
+The number of explored templates: 26
+The number of explored templates: 27
+The number of explored templates: 28
+The number of explored templates: 29
+The number of explored templates: 30
+The number of explored templates: 31
+The number of explored templates: 32
+build time: 1
+Merged code building succ, going to invoke tester!
+[9] BasicTester, Testing instance id 8:
+[9] CondTester, Testing instance id 39:
+[9] BasicTester, Testing instance id 16:
+[9] BasicTester, Testing instance id 17:
+Segmentation fault (core dumped)
+[9] BasicTester, Testing instance id 18:
+Segmentation fault (core dumped)
+[10] BasicTester, Testing instance id 19:
+Segmentation fault (core dumped)
+[10] BasicTester, Testing instance id 20:
+Segmentation fault (core dumped)
+[11] BasicTester, Testing instance id 21:
+Segmentation fault (core dumped)
+[11] BasicTester, Testing instance id 22:
+Segmentation fault (core dumped)
+[12] BasicTester, Testing instance id 23:
+Counter: 82
+Batcher Size:61
+[12] Preprocess the following candidate with BasicTester:
+Priority -4.05344
+At location ini.c:265
+--Src File: ini.c
+Fragment 0:
+ini_rstrip(start);
+return error;
+
+
+[12] BasicTester, a patch instance with id 24:
+Spawn 1 instances, dump(0) now Total 82
+Counter: 83
+Batcher Size:62
+[12] Preprocess the following candidate with BasicTester:
+Priority -4.05344
+At location ini.c:265
+--Src File: ini.c
+Fragment 0:
+ini_strncpy0(prev_name, (start), sizeof (prev_name));
+return error;
+
+
+[12] BasicTester, a patch instance with id 25:
+Spawn 1 instances, dump(0) now Total 83
+Counter: 84
+Batcher Size:63
+[12] Preprocess the following candidate with CondTester:
+Priority -4.4979
+At location ini.c:141
+--Src File: ini.c
+Fragment 0:
+if (!(__abst_hole(offset, reader, stream, max_line, lineno, error, start, end, handler, user, name, value)))
+    offset = strlen(line);
+
+
+[12] CondTester, a patch instance with id 53:
+Spawn 1 instances, dump(0) now Total 84
+Counter: 85
+Batcher Size:64
+[12] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location ini.c:242
+--Src File: ini.c
+Fragment 0:
+{
+    ini_strncpy0(prev_name, (name), sizeof (prev_name));
+    if (!error) {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        if (!handler(user, section, name, ((void *)0)) && !error)
+            error = lineno;
+    }
+}
+
+
+[12] BasicTester, a patch instance with id 26:
+Spawn 1 instances, dump(0) now Total 85
+Counter: 86
+Batcher Size:65
+[12] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location ini.c:242
+--Src File: ini.c
+Fragment 0:
+{
+    ini_strncpy0(prev_name, name, sizeof (prev_name));
+    if (!error) {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        if (!handler(user, section, name, ((void *)0)) && !error)
+            error = lineno;
+    }
+}
+
+
+[12] BasicTester, a patch instance with id 27:
+Spawn 1 instances, dump(0) now Total 86
+Counter: 87
+Batcher Size:66
+[12] Preprocess the following candidate with CondTester:
+Priority -4.23527
+At location ini.c:201
+--Src File: ini.c
+Fragment 0:
+{
+    if ((__abst_hole(start, end, lineno, error, handler, user, name, value, reader, stream, max_line, offset)))
+        return 0;
+    if (*start == '[') {
+        end = ini_find_chars_or_comment(start + 1, "]");
+        if (*end == ']') {
+            *end = '\x00';
+            ini_strncpy0(section, start + 1, sizeof (section));
+            *prev_name = '\x00';
+        } else if (!error) {
+            error = lineno;
+        }
+    } else if (*start) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[12] CondTester, a patch instance with id 54:
+Spawn 1 instances, dump(0) now Total 87
+Counter: 88
+Batcher Size:67
+[12] Preprocess the following candidate with CondTester:
+Priority -4.25547
+At location ini.c:188
+--Src File: ini.c
+Fragment 0:
+{
+    if ((__abst_hole(start, end, handler, user, error, lineno, reader, stream, max_line, offset, name, value)))
+        return 0;
+    if (*prev_name && *start && start > line) {
+        end = ini_find_chars_or_comment(start, ((void *)0));
+        if (*end)
+            *end = '\x00';
+        ini_rstrip(start);
+        if (!handler(user, section, prev_name, start) && !error)
+            error = lineno;
+    } else if (*start == '[') {
+        end = ini_find_chars_or_comment(start + 1, "]");
+        if (*end == ']') {
+            *end = '\x00';
+            ini_strncpy0(section, start + 1, sizeof (section));
+            *prev_name = '\x00';
+        } else if (!error) {
+            error = lineno;
+        }
+    } else if (*start) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[12] CondTester, a patch instance with id 55:
+Spawn 1 instances, dump(0) now Total 88
+Counter: 89
+Batcher Size:68
+[12] Preprocess the following candidate with CondTester:
+Priority -4.27567
+At location ini.c:184
+--Src File: ini.c
+Fragment 0:
+if ((__abst_hole(start, end, lineno, handler, user, error, reader, stream, max_line, offset, name, value)))
+    return 0;
+if (strchr(";#", *start)) {
+} else if (*prev_name && *start && start > line) {
+    end = ini_find_chars_or_comment(start, ((void *)0));
+    if (*end)
+        *end = '\x00';
+    ini_rstrip(start);
+    if (!handler(user, section, prev_name, start) && !error)
+        error = lineno;
+} else if (*start == '[') {
+    end = ini_find_chars_or_comment(start + 1, "]");
+    if (*end == ']') {
+        *end = '\x00';
+        ini_strncpy0(section, start + 1, sizeof (section));
+        *prev_name = '\x00';
+    } else if (!error) {
+        error = lineno;
+    }
+} else if (*start) {
+    end = ini_find_chars_or_comment(start, "=:");
+    if (*end == '=' || *end == ':') {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        value = end + 1;
+        end = ini_find_chars_or_comment(value, ((void *)0));
+        if (*end)
+            *end = '\x00';
+        value = ini_lskip(value);
+        ini_rstrip(value);
+        ini_strncpy0(prev_name, name, sizeof (prev_name));
+        if (!handler(user, section, name, value) && !error)
+            error = lineno;
+    } else if (!error) {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        if (!handler(user, section, name, ((void *)0)) && !error)
+            error = lineno;
+    }
+}
+
+
+[12] CondTester, a patch instance with id 56:
+Spawn 1 instances, dump(0) now Total 89
+Counter: 90
+Batcher Size:69
+[12] Preprocess the following candidate with CondTester:
+Priority -3.99283
+At location prog.c:28
+--Src File: prog.c
+Fragment 0:
+if (!(__abst_hole(error, argv, argc)))
+    printf("error=%d\n", error);
+
+
+[12] CondTester, a patch instance with id 57:
+Spawn 1 instances, dump(0) now Total 90
+Counter: 91
+Batcher Size:70
+[12] Preprocess the following candidate with CondTester:
+Priority -4.94236
+At location prog.c:27
+--Src File: prog.c
+Fragment 0:
+if (!(__abst_hole(argv, error, argc)))
+    error = ini_parse(argv[1], dumper, ((void *)0));
+
+
+[12] CondTester, a patch instance with id 58:
+Spawn 1 instances, dump(0) now Total 91
+Counter: 92
+Batcher Size:71
+[12] Preprocess the following candidate with CondTester:
+Priority -4.05344
+At location ini.c:265
+--Src File: ini.c
+Fragment 0:
+if (!(__abst_hole(error, lineno, handler, user, name, start, end, value, reader, stream, max_line, offset)))
+    return error;
+
+
+[12] CondTester, a patch instance with id 59:
+Spawn 1 instances, dump(0) now Total 92
+Counter: 93
+Batcher Size:72
+[12] Preprocess the following candidate with CondTester:
+Priority -4.07364
+At location ini.c:223
+--Src File: ini.c
+Fragment 0:
+if (!(__abst_hole(end, start, name, value, lineno, error, handler, user, reader, stream, max_line, offset)))
+    if (*end == '=' || *end == ':') {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        value = end + 1;
+        end = ini_find_chars_or_comment(value, ((void *)0));
+        if (*end)
+            *end = '\x00';
+        value = ini_lskip(value);
+        ini_rstrip(value);
+        ini_strncpy0(prev_name, name, sizeof (prev_name));
+        if (!handler(user, section, name, value) && !error)
+            error = lineno;
+    } else if (!error) {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        if (!handler(user, section, name, ((void *)0)) && !error)
+            error = lineno;
+    }
+
+
+[12] CondTester, a patch instance with id 60:
+Spawn 1 instances, dump(0) now Total 93
+Counter: 94
+Batcher Size:73
+[12] Preprocess the following candidate with CondTester:
+Priority -4.5181
+At location ini.c:204
+--Src File: ini.c
+Fragment 0:
+if ((__abst_hole(end, start, lineno, error, handler, user, name, value, reader, stream, max_line, offset)))
+    return 0;
+if (*end == ']') {
+    *end = '\x00';
+    ini_strncpy0(section, start + 1, sizeof (section));
+    *prev_name = '\x00';
+} else if (!error) {
+    error = lineno;
+}
+
+
+[12] CondTester, a patch instance with id 61:
+Spawn 1 instances, dump(0) now Total 94
+Counter: 95
+Batcher Size:74
+[12] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location ini.c:242
+--Src File: ini.c
+Fragment 0:
+{
+    ini_rstrip((start));
+    if (!error) {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        if (!handler(user, section, name, ((void *)0)) && !error)
+            error = lineno;
+    }
+}
+
+
+[12] BasicTester, a patch instance with id 28:
+Spawn 1 instances, dump(0) now Total 95
+Counter: 96
+Batcher Size:75
+[12] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location ini.c:242
+--Src File: ini.c
+Fragment 0:
+{
+    ini_rstrip(start);
+    if (!error) {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        if (!handler(user, section, name, ((void *)0)) && !error)
+            error = lineno;
+    }
+}
+
+
+[12] BasicTester, a patch instance with id 29:
+Spawn 1 instances, dump(0) now Total 96
+Counter: 97
+Batcher Size:76
+[12] Preprocess the following candidate with CondTester:
+Priority -3.93223
+At location ini.c:217
+--Src File: ini.c
+Fragment 0:
+if ((__abst_hole(lineno, error, start, end, name, value, handler, user, reader, stream, max_line, offset)))
+    break;
+error = lineno;
+
+
+[12] CondTester, a patch instance with id 62:
+Spawn 1 instances, dump(0) now Total 97
+Counter: 98
+Batcher Size:77
+[12] Preprocess the following candidate with CondTester:
+Priority -4.15446
+At location ini.c:72
+--Src File: ini.c
+Fragment 0:
+if (!(__abst_hole(s, chars, was_space)))
+    while (*s && (!chars || !strchr(chars, *s)) && !(was_space && strchr(";", *s)))
+        {
+            was_space = ((*__ctype_b_loc())[(int)(((unsigned char)(*s)))] & (unsigned short)_ISspace);
+            s++;
+        }
+
+
+[12] CondTester, a patch instance with id 63:
+Spawn 1 instances, dump(0) now Total 98
+Counter: 99
+Batcher Size:78
+[12] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location ini.c:140
+--Src File: ini.c
+Fragment 0:
+ini_rstrip(value);
+while (reader(line, (int)max_line, stream) != ((void *)0))
+    {
+        offset = strlen(line);
+        lineno++;
+        if (offset == max_line - 1 && line[offset - 1] != '\n') {
+            while (reader(abyss, sizeof (abyss), stream) != ((void *)0))
+                {
+                    if (!error)
+                        error = lineno;
+                    if (abyss[strlen(abyss) - 1] == '\n')
+                        break;
+                }
+        }
+        start = line;
+        if (lineno == 1 && (unsigned char)start[0] == 239 && (unsigned char)start[1] == 187 && (unsigned char)start[2] == 191) {
+            start += 3;
+        }
+        start = ini_rstrip(ini_lskip(start));
+        if (strchr(";#", *start)) {
+        } else if (*prev_name && *start && start > line) {
+            end = ini_find_chars_or_comment(start, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            ini_rstrip(start);
+            if (!handler(user, section, prev_name, start) && !error)
+                error = lineno;
+        } else if (*start == '[') {
+            end = ini_find_chars_or_comment(start + 1, "]");
+            if (*end == ']') {
+                *end = '\x00';
+                ini_strncpy0(section, start + 1, sizeof (section));
+                *prev_name = '\x00';
+            } else if (!error) {
+                error = lineno;
+            }
+        } else if (*start) {
+            end = ini_find_chars_or_comment(start, "=:");
+            if (*end == '=' || *end == ':') {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                value = end + 1;
+                end = ini_find_chars_or_comment(value, ((void *)0));
+                if (*end)
+                    *end = '\x00';
+                value = ini_lskip(value);
+                ini_rstrip(value);
+                ini_strncpy0(prev_name, name, sizeof (prev_name));
+                if (!handler(user, section, name, value) && !error)
+                    error = lineno;
+            } else if (!error) {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                if (!handler(user, section, name, ((void *)0)) && !error)
+                    error = lineno;
+            }
+        }
+    }
+
+
+[12] BasicTester, a patch instance with id 30:
+Spawn 1 instances, dump(0) now Total 99
+Counter: 100
+Batcher Size:79
+[12] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location ini.c:140
+--Src File: ini.c
+Fragment 0:
+ini_rstrip((value));
+while (reader(line, (int)max_line, stream) != ((void *)0))
+    {
+        offset = strlen(line);
+        lineno++;
+        if (offset == max_line - 1 && line[offset - 1] != '\n') {
+            while (reader(abyss, sizeof (abyss), stream) != ((void *)0))
+                {
+                    if (!error)
+                        error = lineno;
+                    if (abyss[strlen(abyss) - 1] == '\n')
+                        break;
+                }
+        }
+        start = line;
+        if (lineno == 1 && (unsigned char)start[0] == 239 && (unsigned char)start[1] == 187 && (unsigned char)start[2] == 191) {
+            start += 3;
+        }
+        start = ini_rstrip(ini_lskip(start));
+        if (strchr(";#", *start)) {
+        } else if (*prev_name && *start && start > line) {
+            end = ini_find_chars_or_comment(start, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            ini_rstrip(start);
+            if (!handler(user, section, prev_name, start) && !error)
+                error = lineno;
+        } else if (*start == '[') {
+            end = ini_find_chars_or_comment(start + 1, "]");
+            if (*end == ']') {
+                *end = '\x00';
+                ini_strncpy0(section, start + 1, sizeof (section));
+                *prev_name = '\x00';
+            } else if (!error) {
+                error = lineno;
+            }
+        } else if (*start) {
+            end = ini_find_chars_or_comment(start, "=:");
+            if (*end == '=' || *end == ':') {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                value = end + 1;
+                end = ini_find_chars_or_comment(value, ((void *)0));
+                if (*end)
+                    *end = '\x00';
+                value = ini_lskip(value);
+                ini_rstrip(value);
+                ini_strncpy0(prev_name, name, sizeof (prev_name));
+                if (!handler(user, section, name, value) && !error)
+                    error = lineno;
+            } else if (!error) {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                if (!handler(user, section, name, ((void *)0)) && !error)
+                    error = lineno;
+            }
+        }
+    }
+
+
+[12] BasicTester, a patch instance with id 31:
+Spawn 1 instances, dump(0) now Total 100
+Counter: 101
+Batcher Size:80
+[12] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location ini.c:140
+--Src File: ini.c
+Fragment 0:
+ini_rstrip((name));
+while (reader(line, (int)max_line, stream) != ((void *)0))
+    {
+        offset = strlen(line);
+        lineno++;
+        if (offset == max_line - 1 && line[offset - 1] != '\n') {
+            while (reader(abyss, sizeof (abyss), stream) != ((void *)0))
+                {
+                    if (!error)
+                        error = lineno;
+                    if (abyss[strlen(abyss) - 1] == '\n')
+                        break;
+                }
+        }
+        start = line;
+        if (lineno == 1 && (unsigned char)start[0] == 239 && (unsigned char)start[1] == 187 && (unsigned char)start[2] == 191) {
+            start += 3;
+        }
+        start = ini_rstrip(ini_lskip(start));
+        if (strchr(";#", *start)) {
+        } else if (*prev_name && *start && start > line) {
+            end = ini_find_chars_or_comment(start, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            ini_rstrip(start);
+            if (!handler(user, section, prev_name, start) && !error)
+                error = lineno;
+        } else if (*start == '[') {
+            end = ini_find_chars_or_comment(start + 1, "]");
+            if (*end == ']') {
+                *end = '\x00';
+                ini_strncpy0(section, start + 1, sizeof (section));
+                *prev_name = '\x00';
+            } else if (!error) {
+                error = lineno;
+            }
+        } else if (*start) {
+            end = ini_find_chars_or_comment(start, "=:");
+            if (*end == '=' || *end == ':') {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                value = end + 1;
+                end = ini_find_chars_or_comment(value, ((void *)0));
+                if (*end)
+                    *end = '\x00';
+                value = ini_lskip(value);
+                ini_rstrip(value);
+                ini_strncpy0(prev_name, name, sizeof (prev_name));
+                if (!handler(user, section, name, value) && !error)
+                    error = lineno;
+            } else if (!error) {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                if (!handler(user, section, name, ((void *)0)) && !error)
+                    error = lineno;
+            }
+        }
+    }
+
+
+[12] BasicTester, a patch instance with id 32:
+Spawn 1 instances, dump(0) now Total 101
+Counter: 102
+Batcher Size:81
+[12] Preprocess the following candidate with CondTester:
+Priority -4.09385
+At location ini.c:82
+--Src File: ini.c
+Fragment 0:
+if (!(__abst_hole(s, was_space, chars)))
+    return (char *)s;
+
+
+[12] CondTester, a patch instance with id 64:
+Spawn 1 instances, dump(0) now Total 102
+Counter: 103
+Batcher Size:82
+[12] Preprocess the following candidate with CondTester:
+Priority -3.93223
+At location ini.c:217
+--Src File: ini.c
+Fragment 0:
+if (!(__abst_hole(lineno, error, start, end, name, value, handler, user, reader, stream, max_line, offset)))
+    error = lineno;
+
+
+[12] CondTester, a patch instance with id 65:
+Spawn 1 instances, dump(0) now Total 103
+Counter: 104
+Batcher Size:83
+[12] Preprocess the following candidate with CondTester:
+Priority -4.21506
+At location ini.c:220
+--Src File: ini.c
+Fragment 0:
+{
+    if ((__abst_hole(start, end, lineno, error, name, value, handler, user, reader, stream, max_line, offset)))
+        break;
+    if (*start) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[12] CondTester, a patch instance with id 66:
+Spawn 1 instances, dump(0) now Total 104
+Counter: 105
+Batcher Size:84
+[12] Preprocess the following candidate with CondTester:
+Priority -4.11405
+At location ini.c:75
+--Src File: ini.c
+Fragment 0:
+if (!(__abst_hole(s, was_space, chars)))
+    s++;
+
+
+[12] CondTester, a patch instance with id 67:
+Spawn 1 instances, dump(0) now Total 105
+Counter: 106
+Batcher Size:85
+[12] Preprocess the following candidate with CondTester:
+Priority -4.21506
+At location ini.c:220
+--Src File: ini.c
+Fragment 0:
+{
+    if (!(__abst_hole(start, end, lineno, error, name, value, handler, user, reader, stream, max_line, offset)))
+        if (*start) {
+            end = ini_find_chars_or_comment(start, "=:");
+            if (*end == '=' || *end == ':') {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                value = end + 1;
+                end = ini_find_chars_or_comment(value, ((void *)0));
+                if (*end)
+                    *end = '\x00';
+                value = ini_lskip(value);
+                ini_rstrip(value);
+                ini_strncpy0(prev_name, name, sizeof (prev_name));
+                if (!handler(user, section, name, value) && !error)
+                    error = lineno;
+            } else if (!error) {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                if (!handler(user, section, name, ((void *)0)) && !error)
+                    error = lineno;
+            }
+        }
+}
+
+
+[12] CondTester, a patch instance with id 68:
+Spawn 1 instances, dump(0) now Total 106
+Counter: 107
+Batcher Size:86
+[12] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location ini.c:140
+--Src File: ini.c
+Fragment 0:
+ini_strncpy0(prev_name, (value), sizeof (prev_name));
+while (reader(line, (int)max_line, stream) != ((void *)0))
+    {
+        offset = strlen(line);
+        lineno++;
+        if (offset == max_line - 1 && line[offset - 1] != '\n') {
+            while (reader(abyss, sizeof (abyss), stream) != ((void *)0))
+                {
+                    if (!error)
+                        error = lineno;
+                    if (abyss[strlen(abyss) - 1] == '\n')
+                        break;
+                }
+        }
+        start = line;
+        if (lineno == 1 && (unsigned char)start[0] == 239 && (unsigned char)start[1] == 187 && (unsigned char)start[2] == 191) {
+            start += 3;
+        }
+        start = ini_rstrip(ini_lskip(start));
+        if (strchr(";#", *start)) {
+        } else if (*prev_name && *start && start > line) {
+            end = ini_find_chars_or_comment(start, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            ini_rstrip(start);
+            if (!handler(user, section, prev_name, start) && !error)
+                error = lineno;
+        } else if (*start == '[') {
+            end = ini_find_chars_or_comment(start + 1, "]");
+            if (*end == ']') {
+                *end = '\x00';
+                ini_strncpy0(section, start + 1, sizeof (section));
+                *prev_name = '\x00';
+            } else if (!error) {
+                error = lineno;
+            }
+        } else if (*start) {
+            end = ini_find_chars_or_comment(start, "=:");
+            if (*end == '=' || *end == ':') {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                value = end + 1;
+                end = ini_find_chars_or_comment(value, ((void *)0));
+                if (*end)
+                    *end = '\x00';
+                value = ini_lskip(value);
+                ini_rstrip(value);
+                ini_strncpy0(prev_name, name, sizeof (prev_name));
+                if (!handler(user, section, name, value) && !error)
+                    error = lineno;
+            } else if (!error) {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                if (!handler(user, section, name, ((void *)0)) && !error)
+                    error = lineno;
+            }
+        }
+    }
+
+
+[12] BasicTester, a patch instance with id 33:
+Spawn 1 instances, dump(0) now Total 107
+Counter: 108
+Batcher Size:87
+[12] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location ini.c:140
+--Src File: ini.c
+Fragment 0:
+ini_strncpy0(prev_name, name, sizeof (prev_name));
+while (reader(line, (int)max_line, stream) != ((void *)0))
+    {
+        offset = strlen(line);
+        lineno++;
+        if (offset == max_line - 1 && line[offset - 1] != '\n') {
+            while (reader(abyss, sizeof (abyss), stream) != ((void *)0))
+                {
+                    if (!error)
+                        error = lineno;
+                    if (abyss[strlen(abyss) - 1] == '\n')
+                        break;
+                }
+        }
+        start = line;
+        if (lineno == 1 && (unsigned char)start[0] == 239 && (unsigned char)start[1] == 187 && (unsigned char)start[2] == 191) {
+            start += 3;
+        }
+        start = ini_rstrip(ini_lskip(start));
+        if (strchr(";#", *start)) {
+        } else if (*prev_name && *start && start > line) {
+            end = ini_find_chars_or_comment(start, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            ini_rstrip(start);
+            if (!handler(user, section, prev_name, start) && !error)
+                error = lineno;
+        } else if (*start == '[') {
+            end = ini_find_chars_or_comment(start + 1, "]");
+            if (*end == ']') {
+                *end = '\x00';
+                ini_strncpy0(section, start + 1, sizeof (section));
+                *prev_name = '\x00';
+            } else if (!error) {
+                error = lineno;
+            }
+        } else if (*start) {
+            end = ini_find_chars_or_comment(start, "=:");
+            if (*end == '=' || *end == ':') {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                value = end + 1;
+                end = ini_find_chars_or_comment(value, ((void *)0));
+                if (*end)
+                    *end = '\x00';
+                value = ini_lskip(value);
+                ini_rstrip(value);
+                ini_strncpy0(prev_name, name, sizeof (prev_name));
+                if (!handler(user, section, name, value) && !error)
+                    error = lineno;
+            } else if (!error) {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                if (!handler(user, section, name, ((void *)0)) && !error)
+                    error = lineno;
+            }
+        }
+    }
+
+
+[12] BasicTester, a patch instance with id 34:
+Spawn 1 instances, dump(0) now Total 108
+Counter: 109
+Batcher Size:88
+[12] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location ini.c:140
+--Src File: ini.c
+Fragment 0:
+ini_strncpy0(prev_name, (name), sizeof (prev_name));
+while (reader(line, (int)max_line, stream) != ((void *)0))
+    {
+        offset = strlen(line);
+        lineno++;
+        if (offset == max_line - 1 && line[offset - 1] != '\n') {
+            while (reader(abyss, sizeof (abyss), stream) != ((void *)0))
+                {
+                    if (!error)
+                        error = lineno;
+                    if (abyss[strlen(abyss) - 1] == '\n')
+                        break;
+                }
+        }
+        start = line;
+        if (lineno == 1 && (unsigned char)start[0] == 239 && (unsigned char)start[1] == 187 && (unsigned char)start[2] == 191) {
+            start += 3;
+        }
+        start = ini_rstrip(ini_lskip(start));
+        if (strchr(";#", *start)) {
+        } else if (*prev_name && *start && start > line) {
+            end = ini_find_chars_or_comment(start, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            ini_rstrip(start);
+            if (!handler(user, section, prev_name, start) && !error)
+                error = lineno;
+        } else if (*start == '[') {
+            end = ini_find_chars_or_comment(start + 1, "]");
+            if (*end == ']') {
+                *end = '\x00';
+                ini_strncpy0(section, start + 1, sizeof (section));
+                *prev_name = '\x00';
+            } else if (!error) {
+                error = lineno;
+            }
+        } else if (*start) {
+            end = ini_find_chars_or_comment(start, "=:");
+            if (*end == '=' || *end == ':') {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                value = end + 1;
+                end = ini_find_chars_or_comment(value, ((void *)0));
+                if (*end)
+                    *end = '\x00';
+                value = ini_lskip(value);
+                ini_rstrip(value);
+                ini_strncpy0(prev_name, name, sizeof (prev_name));
+                if (!handler(user, section, name, value) && !error)
+                    error = lineno;
+            } else if (!error) {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                if (!handler(user, section, name, ((void *)0)) && !error)
+                    error = lineno;
+            }
+        }
+    }
+
+
+[12] BasicTester, a patch instance with id 35:
+Spawn 1 instances, dump(0) now Total 109
+Counter: 110
+Batcher Size:89
+[12] Preprocess the following candidate with CondTester:
+Priority -3.93223
+At location ini.c:217
+--Src File: ini.c
+Fragment 0:
+if ((__abst_hole(lineno, error, start, end, name, value, handler, user, reader, stream, max_line, offset)))
+    return 0;
+error = lineno;
+
+
+[12] CondTester, a patch instance with id 69:
+Spawn 1 instances, dump(0) now Total 110
+Counter: 111
+Batcher Size:90
+[12] Preprocess the following candidate with CondTester:
+Priority -4.13425
+At location ini.c:74
+--Src File: ini.c
+Fragment 0:
+if ((__abst_hole(s, was_space, chars)))
+    break;
+was_space = ((*__ctype_b_loc())[(int)(((unsigned char)(*s)))] & (unsigned short)_ISspace);
+
+
+[12] CondTester, a patch instance with id 70:
+Spawn 1 instances, dump(0) now Total 111
+Counter: 112
+Batcher Size:91
+[12] Preprocess the following candidate with CondTester:
+Priority -3.99283
+At location prog.c:28
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(error, argv, argc)))
+    return 0;
+printf("error=%d\n", error);
+
+
+[12] CondTester, a patch instance with id 71:
+Spawn 1 instances, dump(0) now Total 112
+Counter: 113
+Batcher Size:92
+[12] Preprocess the following candidate with CondTester:
+Priority -4.84135
+At location ini.c:283
+--Src File: ini.c
+Fragment 0:
+if ((__abst_hole(handler, user, file, error, filename)))
+    return -1;
+error = ini_parse_file(file, handler, user);
+
+
+[12] CondTester, a patch instance with id 72:
+Spawn 1 instances, dump(0) now Total 113
+Counter: 114
+Batcher Size:93
+[12] Preprocess the following candidate with CondTester:
+Priority -4.39689
+At location ini.c:182
+--Src File: ini.c
+Fragment 0:
+if (!(__abst_hole(start, lineno, end, error, handler, user, reader, stream, max_line, offset, name, value)))
+    start = ini_rstrip(ini_lskip(start));
+
+
+[12] CondTester, a patch instance with id 73:
+Spawn 1 instances, dump(0) now Total 114
+Counter: 115
+Batcher Size:94
+[12] Preprocess the following candidate with CondTester:
+Priority -4.03324
+At location ini.c:284
+--Src File: ini.c
+Fragment 0:
+if (!(__abst_hole(file, handler, user, error, filename)))
+    fclose(file);
+
+
+[12] CondTester, a patch instance with id 74:
+Spawn 1 instances, dump(0) now Total 115
+Counter: 116
+Batcher Size:95
+[12] Preprocess the following candidate with BasicTester:
+Priority -4.94236
+At location prog.c:27
+--Src File: prog.c
+Fragment 0:
+error = (error);
+
+
+[12] BasicTester, a patch instance with id 36:
+Spawn 1 instances, dump(0) now Total 116
+Counter: 117
+Batcher Size:96
+[12] Preprocess the following candidate with BasicTester:
+Priority -4.03324
+At location ini.c:284
+--Src File: ini.c
+Fragment 0:
+fclose((file));
+
+
+[12] BasicTester, a patch instance with id 37:
+Spawn 1 instances, dump(0) now Total 117
+Counter: 118
+Batcher Size:97
+[12] Preprocess the following candidate with CondTester:
+Priority -4.96256
+At location prog.c:23
+--Src File: prog.c
+Fragment 0:
+if (!(__abst_hole(argc, argv, error)) && (argc < 2)) {
+    printf("uso: prog archivo.ini\n");
+    return 0;
+}
+
+
+[12] CondTester, a patch instance with id 75:
+Spawn 1 instances, dump(0) now Total 118
+Counter: 119
+Batcher Size:98
+[12] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location ini.c:242
+--Src File: ini.c
+Fragment 0:
+{
+    ini_strncpy0(section, start + 1, sizeof (section));
+    if (!error) {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        if (!handler(user, section, name, ((void *)0)) && !error)
+            error = lineno;
+    }
+}
+
+
+[12] BasicTester, a patch instance with id 38:
+Spawn 1 instances, dump(0) now Total 119
+Counter: 120
+Batcher Size:99
+[12] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location ini.c:242
+--Src File: ini.c
+Fragment 0:
+{
+    ini_strncpy0(section, (start) + 1, sizeof (section));
+    if (!error) {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        if (!handler(user, section, name, ((void *)0)) && !error)
+            error = lineno;
+    }
+}
+
+
+[12] BasicTester, a patch instance with id 39:
+Spawn 1 instances, dump(0) now Total 120
+Counter: 121
+Batcher Size:100
+[12] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location ini.c:140
+--Src File: ini.c
+Fragment 0:
+ini_strncpy0(prev_name, (end), sizeof (prev_name));
+while (reader(line, (int)max_line, stream) != ((void *)0))
+    {
+        offset = strlen(line);
+        lineno++;
+        if (offset == max_line - 1 && line[offset - 1] != '\n') {
+            while (reader(abyss, sizeof (abyss), stream) != ((void *)0))
+                {
+                    if (!error)
+                        error = lineno;
+                    if (abyss[strlen(abyss) - 1] == '\n')
+                        break;
+                }
+        }
+        start = line;
+        if (lineno == 1 && (unsigned char)start[0] == 239 && (unsigned char)start[1] == 187 && (unsigned char)start[2] == 191) {
+            start += 3;
+        }
+        start = ini_rstrip(ini_lskip(start));
+        if (strchr(";#", *start)) {
+        } else if (*prev_name && *start && start > line) {
+            end = ini_find_chars_or_comment(start, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            ini_rstrip(start);
+            if (!handler(user, section, prev_name, start) && !error)
+                error = lineno;
+        } else if (*start == '[') {
+            end = ini_find_chars_or_comment(start + 1, "]");
+            if (*end == ']') {
+                *end = '\x00';
+                ini_strncpy0(section, start + 1, sizeof (section));
+                *prev_name = '\x00';
+            } else if (!error) {
+                error = lineno;
+            }
+        } else if (*start) {
+            end = ini_find_chars_or_comment(start, "=:");
+            if (*end == '=' || *end == ':') {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                value = end + 1;
+                end = ini_find_chars_or_comment(value, ((void *)0));
+                if (*end)
+                    *end = '\x00';
+                value = ini_lskip(value);
+                ini_rstrip(value);
+                ini_strncpy0(prev_name, name, sizeof (prev_name));
+                if (!handler(user, section, name, value) && !error)
+                    error = lineno;
+            } else if (!error) {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                if (!handler(user, section, name, ((void *)0)) && !error)
+                    error = lineno;
+            }
+        }
+    }
+
+
+[12] BasicTester, a patch instance with id 40:
+Spawn 1 instances, dump(0) now Total 121
+Counter: 122
+Batcher Size:101
+[12] Preprocess the following candidate with CondTester:
+Priority -4.13425
+At location ini.c:74
+--Src File: ini.c
+Fragment 0:
+if (!(__abst_hole(s, was_space, chars)))
+    was_space = ((*__ctype_b_loc())[(int)(((unsigned char)(*s)))] & (unsigned short)_ISspace);
+
+
+[12] CondTester, a patch instance with id 76:
+Spawn 1 instances, dump(0) now Total 122
+Counter: 123
+Batcher Size:102
+[12] Preprocess the following candidate with BasicTester:
+Priority -4.19486
+At location ini.c:222
+--Src File: ini.c
+Fragment 0:
+ini_strncpy0(prev_name, (start), sizeof (prev_name));
+end = ini_find_chars_or_comment(start, "=:");
+
+
+[12] BasicTester, a patch instance with id 41:
+Spawn 1 instances, dump(0) now Total 123
+Counter: 124
+Batcher Size:103
+[12] Preprocess the following candidate with BasicTester:
+Priority -4.19486
+At location ini.c:222
+--Src File: ini.c
+Fragment 0:
+ini_rstrip((start));
+end = ini_find_chars_or_comment(start, "=:");
+
+
+[12] BasicTester, a patch instance with id 42:
+Spawn 1 instances, dump(0) now Total 124
+Counter: 125
+Batcher Size:104
+[12] Preprocess the following candidate with BasicTester:
+Priority -4.19486
+At location ini.c:222
+--Src File: ini.c
+Fragment 0:
+ini_rstrip(start);
+end = ini_find_chars_or_comment(start, "=:");
+
+
+[12] BasicTester, a patch instance with id 43:
+Spawn 1 instances, dump(0) now Total 125
+Counter: 126
+Batcher Size:105
+[12] Preprocess the following candidate with CondTester:
+Priority -4.03324
+At location ini.c:284
+--Src File: ini.c
+Fragment 0:
+if ((__abst_hole(file, handler, user, error, filename)))
+    return -1;
+fclose(file);
+
+
+[12] CondTester, a patch instance with id 77:
+Spawn 1 instances, dump(0) now Total 126
+Counter: 127
+Batcher Size:106
+[12] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location ini.c:140
+--Src File: ini.c
+Fragment 0:
+ini_strncpy0(section, (value) + 1, sizeof (section));
+while (reader(line, (int)max_line, stream) != ((void *)0))
+    {
+        offset = strlen(line);
+        lineno++;
+        if (offset == max_line - 1 && line[offset - 1] != '\n') {
+            while (reader(abyss, sizeof (abyss), stream) != ((void *)0))
+                {
+                    if (!error)
+                        error = lineno;
+                    if (abyss[strlen(abyss) - 1] == '\n')
+                        break;
+                }
+        }
+        start = line;
+        if (lineno == 1 && (unsigned char)start[0] == 239 && (unsigned char)start[1] == 187 && (unsigned char)start[2] == 191) {
+            start += 3;
+        }
+        start = ini_rstrip(ini_lskip(start));
+        if (strchr(";#", *start)) {
+        } else if (*prev_name && *start && start > line) {
+            end = ini_find_chars_or_comment(start, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            ini_rstrip(start);
+            if (!handler(user, section, prev_name, start) && !error)
+                error = lineno;
+        } else if (*start == '[') {
+            end = ini_find_chars_or_comment(start + 1, "]");
+            if (*end == ']') {
+                *end = '\x00';
+                ini_strncpy0(section, start + 1, sizeof (section));
+                *prev_name = '\x00';
+            } else if (!error) {
+                error = lineno;
+            }
+        } else if (*start) {
+            end = ini_find_chars_or_comment(start, "=:");
+            if (*end == '=' || *end == ':') {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                value = end + 1;
+                end = ini_find_chars_or_comment(value, ((void *)0));
+                if (*end)
+                    *end = '\x00';
+                value = ini_lskip(value);
+                ini_rstrip(value);
+                ini_strncpy0(prev_name, name, sizeof (prev_name));
+                if (!handler(user, section, name, value) && !error)
+                    error = lineno;
+            } else if (!error) {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                if (!handler(user, section, name, ((void *)0)) && !error)
+                    error = lineno;
+            }
+        }
+    }
+
+
+[12] BasicTester, a patch instance with id 44:
+Spawn 1 instances, dump(0) now Total 127
+a batched test job starts!
+The number of explored templates: 45
+The number of explored templates: 58
+The number of explored templates: 59
+The number of explored templates: 60
+The number of explored templates: 61
+The number of explored templates: 62
+The number of explored templates: 63
+The number of explored templates: 64
+The number of explored templates: 65
+The number of explored templates: 66
+build time: 1
+Merged code building succ, going to invoke tester!
+[13] CondTester, Testing instance id 10:
+[13] CondTester, Testing instance id 36:
+[13] BasicTester, Testing instance id 30:
+Segmentation fault (core dumped)
+[14] BasicTester, Testing instance id 31:
+Segmentation fault (core dumped)
+[14] BasicTester, Testing instance id 32:
+Segmentation fault (core dumped)
+[15] BasicTester, Testing instance id 33:
+Segmentation fault (core dumped)
+[15] BasicTester, Testing instance id 34:
+Segmentation fault (core dumped)
+[15] BasicTester, Testing instance id 35:
+Segmentation fault (core dumped)
+[16] BasicTester, Testing instance id 40:
+Segmentation fault (core dumped)
+[16] BasicTester, Testing instance id 44:
+Segmentation fault (core dumped)
+Counter: 128
+Batcher Size:97
+[17] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location ini.c:140
+--Src File: ini.c
+Fragment 0:
+ini_strncpy0(section, (name) + 1, sizeof (section));
+while (reader(line, (int)max_line, stream) != ((void *)0))
+    {
+        offset = strlen(line);
+        lineno++;
+        if (offset == max_line - 1 && line[offset - 1] != '\n') {
+            while (reader(abyss, sizeof (abyss), stream) != ((void *)0))
+                {
+                    if (!error)
+                        error = lineno;
+                    if (abyss[strlen(abyss) - 1] == '\n')
+                        break;
+                }
+        }
+        start = line;
+        if (lineno == 1 && (unsigned char)start[0] == 239 && (unsigned char)start[1] == 187 && (unsigned char)start[2] == 191) {
+            start += 3;
+        }
+        start = ini_rstrip(ini_lskip(start));
+        if (strchr(";#", *start)) {
+        } else if (*prev_name && *start && start > line) {
+            end = ini_find_chars_or_comment(start, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            ini_rstrip(start);
+            if (!handler(user, section, prev_name, start) && !error)
+                error = lineno;
+        } else if (*start == '[') {
+            end = ini_find_chars_or_comment(start + 1, "]");
+            if (*end == ']') {
+                *end = '\x00';
+                ini_strncpy0(section, start + 1, sizeof (section));
+                *prev_name = '\x00';
+            } else if (!error) {
+                error = lineno;
+            }
+        } else if (*start) {
+            end = ini_find_chars_or_comment(start, "=:");
+            if (*end == '=' || *end == ':') {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                value = end + 1;
+                end = ini_find_chars_or_comment(value, ((void *)0));
+                if (*end)
+                    *end = '\x00';
+                value = ini_lskip(value);
+                ini_rstrip(value);
+                ini_strncpy0(prev_name, name, sizeof (prev_name));
+                if (!handler(user, section, name, value) && !error)
+                    error = lineno;
+            } else if (!error) {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                if (!handler(user, section, name, ((void *)0)) && !error)
+                    error = lineno;
+            }
+        }
+    }
+
+
+[17] BasicTester, a patch instance with id 45:
+Spawn 1 instances, dump(0) now Total 128
+Counter: 129
+Batcher Size:98
+[17] Preprocess the following candidate with BasicTester:
+Priority -4.88175
+At location ini.c:280
+--Src File: ini.c
+Fragment 0:
+file = (file);
+
+
+[17] BasicTester, a patch instance with id 46:
+Spawn 1 instances, dump(0) now Total 129
+Counter: 130
+Batcher Size:99
+[17] Preprocess the following candidate with CondTester:
+Priority -4.5181
+At location ini.c:204
+--Src File: ini.c
+Fragment 0:
+if (!(__abst_hole(end, start, lineno, error, handler, user, name, value, reader, stream, max_line, offset)) && (*end == ']')) {
+    *end = '\x00';
+    ini_strncpy0(section, start + 1, sizeof (section));
+    *prev_name = '\x00';
+} else if (!error) {
+    error = lineno;
+}
+
+
+[17] CondTester, a patch instance with id 78:
+Spawn 1 instances, dump(0) now Total 130
+Counter: 131
+Batcher Size:100
+[17] Preprocess the following candidate with CondTester:
+Priority -4.21506
+At location ini.c:220
+--Src File: ini.c
+Fragment 0:
+{
+    if ((__abst_hole(start, end, lineno, error, name, value, handler, user, reader, stream, max_line, offset)))
+        return 0;
+    if (*start) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[17] CondTester, a patch instance with id 79:
+Spawn 1 instances, dump(0) now Total 131
+Counter: 132
+Batcher Size:101
+[17] Preprocess the following candidate with BasicTester:
+Priority -4.07364
+At location ini.c:223
+--Src File: ini.c
+Fragment 0:
+ini_strncpy0(prev_name, (name), sizeof (prev_name));
+if (*end == '=' || *end == ':') {
+    *end = '\x00';
+    name = ini_rstrip(start);
+    value = end + 1;
+    end = ini_find_chars_or_comment(value, ((void *)0));
+    if (*end)
+        *end = '\x00';
+    value = ini_lskip(value);
+    ini_rstrip(value);
+    ini_strncpy0(prev_name, name, sizeof (prev_name));
+    if (!handler(user, section, name, value) && !error)
+        error = lineno;
+} else if (!error) {
+    *end = '\x00';
+    name = ini_rstrip(start);
+    if (!handler(user, section, name, ((void *)0)) && !error)
+        error = lineno;
+}
+
+
+[17] BasicTester, a patch instance with id 47:
+Spawn 1 instances, dump(0) now Total 132
+Counter: 133
+Batcher Size:102
+[17] Preprocess the following candidate with BasicTester:
+Priority -4.07364
+At location ini.c:223
+--Src File: ini.c
+Fragment 0:
+ini_strncpy0(prev_name, (value), sizeof (prev_name));
+if (*end == '=' || *end == ':') {
+    *end = '\x00';
+    name = ini_rstrip(start);
+    value = end + 1;
+    end = ini_find_chars_or_comment(value, ((void *)0));
+    if (*end)
+        *end = '\x00';
+    value = ini_lskip(value);
+    ini_rstrip(value);
+    ini_strncpy0(prev_name, name, sizeof (prev_name));
+    if (!handler(user, section, name, value) && !error)
+        error = lineno;
+} else if (!error) {
+    *end = '\x00';
+    name = ini_rstrip(start);
+    if (!handler(user, section, name, ((void *)0)) && !error)
+        error = lineno;
+}
+
+
+[17] BasicTester, a patch instance with id 48:
+Spawn 1 instances, dump(0) now Total 133
+Counter: 134
+Batcher Size:103
+[17] Preprocess the following candidate with BasicTester:
+Priority -4.07364
+At location ini.c:223
+--Src File: ini.c
+Fragment 0:
+ini_strncpy0(prev_name, name, sizeof (prev_name));
+if (*end == '=' || *end == ':') {
+    *end = '\x00';
+    name = ini_rstrip(start);
+    value = end + 1;
+    end = ini_find_chars_or_comment(value, ((void *)0));
+    if (*end)
+        *end = '\x00';
+    value = ini_lskip(value);
+    ini_rstrip(value);
+    ini_strncpy0(prev_name, name, sizeof (prev_name));
+    if (!handler(user, section, name, value) && !error)
+        error = lineno;
+} else if (!error) {
+    *end = '\x00';
+    name = ini_rstrip(start);
+    if (!handler(user, section, name, ((void *)0)) && !error)
+        error = lineno;
+}
+
+
+[17] BasicTester, a patch instance with id 49:
+Spawn 1 instances, dump(0) now Total 134
+Counter: 135
+Batcher Size:104
+[17] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location ini.c:140
+--Src File: ini.c
+Fragment 0:
+ini_strncpy0(section, start + 1, sizeof (section));
+while (reader(line, (int)max_line, stream) != ((void *)0))
+    {
+        offset = strlen(line);
+        lineno++;
+        if (offset == max_line - 1 && line[offset - 1] != '\n') {
+            while (reader(abyss, sizeof (abyss), stream) != ((void *)0))
+                {
+                    if (!error)
+                        error = lineno;
+                    if (abyss[strlen(abyss) - 1] == '\n')
+                        break;
+                }
+        }
+        start = line;
+        if (lineno == 1 && (unsigned char)start[0] == 239 && (unsigned char)start[1] == 187 && (unsigned char)start[2] == 191) {
+            start += 3;
+        }
+        start = ini_rstrip(ini_lskip(start));
+        if (strchr(";#", *start)) {
+        } else if (*prev_name && *start && start > line) {
+            end = ini_find_chars_or_comment(start, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            ini_rstrip(start);
+            if (!handler(user, section, prev_name, start) && !error)
+                error = lineno;
+        } else if (*start == '[') {
+            end = ini_find_chars_or_comment(start + 1, "]");
+            if (*end == ']') {
+                *end = '\x00';
+                ini_strncpy0(section, start + 1, sizeof (section));
+                *prev_name = '\x00';
+            } else if (!error) {
+                error = lineno;
+            }
+        } else if (*start) {
+            end = ini_find_chars_or_comment(start, "=:");
+            if (*end == '=' || *end == ':') {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                value = end + 1;
+                end = ini_find_chars_or_comment(value, ((void *)0));
+                if (*end)
+                    *end = '\x00';
+                value = ini_lskip(value);
+                ini_rstrip(value);
+                ini_strncpy0(prev_name, name, sizeof (prev_name));
+                if (!handler(user, section, name, value) && !error)
+                    error = lineno;
+            } else if (!error) {
+                *end = '\x00';
+                name = ini_rstrip(start);
+                if (!handler(user, section, name, ((void *)0)) && !error)
+                    error = lineno;
+            }
+        }
+    }
+
+
+[17] BasicTester, a patch instance with id 50:
+Spawn 1 instances, dump(0) now Total 135
+Counter: 136
+Batcher Size:105
+[17] Preprocess the following candidate with BasicTester:
+Priority -4.07364
+At location ini.c:223
+--Src File: ini.c
+Fragment 0:
+ini_strncpy0(prev_name, (start), sizeof (prev_name));
+if (*end == '=' || *end == ':') {
+    *end = '\x00';
+    name = ini_rstrip(start);
+    value = end + 1;
+    end = ini_find_chars_or_comment(value, ((void *)0));
+    if (*end)
+        *end = '\x00';
+    value = ini_lskip(value);
+    ini_rstrip(value);
+    ini_strncpy0(prev_name, name, sizeof (prev_name));
+    if (!handler(user, section, name, value) && !error)
+        error = lineno;
+} else if (!error) {
+    *end = '\x00';
+    name = ini_rstrip(start);
+    if (!handler(user, section, name, ((void *)0)) && !error)
+        error = lineno;
+}
+
+
+[17] BasicTester, a patch instance with id 51:
+Spawn 1 instances, dump(0) now Total 136
+a batched test job starts!
+The number of explored templates: 79
+The number of explored templates: 92
+The number of explored templates: 105
+The number of explored templates: 118
+The number of explored templates: 131
+The number of explored templates: 144
+The number of explored templates: 145
+The number of explored templates: 146
+The number of explored templates: 147
+The number of explored templates: 148
+build time: 0
+Merged code building succ, going to invoke tester!
+[17] CondTester, Testing instance id 20:
+[18] CondTester, Testing instance id 21:
+[18] CondTester, Testing instance id 31:
+[18] CondTester, Testing instance id 40:
+[18] CondTester, Testing instance id 52:
+[18] CondTester, Testing instance id 60:
+[19] BasicTester, Testing instance id 47:
+Segmentation fault (core dumped)
+[19] BasicTester, Testing instance id 48:
+Segmentation fault (core dumped)
+[19] BasicTester, Testing instance id 49:
+Segmentation fault (core dumped)
+[20] BasicTester, Testing instance id 51:
+Counter: 137
+Batcher Size:96
+[20] Preprocess the following candidate with BasicTester:
+Priority -4.21506
+At location ini.c:220
+--Src File: ini.c
+Fragment 0:
+{
+    ini_strncpy0(prev_name, (start), sizeof (prev_name));
+    if (*start) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[20] BasicTester, a patch instance with id 52:
+Spawn 1 instances, dump(0) now Total 137
+Counter: 138
+Batcher Size:97
+[20] Preprocess the following candidate with BasicTester:
+Priority -4.13425
+At location ini.c:74
+--Src File: ini.c
+Fragment 0:
+was_space = ((*__ctype_b_loc())[(int)(((unsigned char)(*s)))] & (unsigned short)_ISspace);
+
+
+[20] BasicTester, a patch instance with id 53:
+Spawn 1 instances, dump(0) now Total 138
+Counter: 139
+Batcher Size:98
+[20] Preprocess the following candidate with BasicTester:
+Priority -4.21506
+At location ini.c:220
+--Src File: ini.c
+Fragment 0:
+{
+    ini_strncpy0(prev_name, (name), sizeof (prev_name));
+    if (*start) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[20] BasicTester, a patch instance with id 54:
+Spawn 1 instances, dump(0) now Total 139
+Counter: 140
+Batcher Size:99
+[20] Preprocess the following candidate with BasicTester:
+Priority -4.21506
+At location ini.c:220
+--Src File: ini.c
+Fragment 0:
+{
+    ini_strncpy0(prev_name, (value), sizeof (prev_name));
+    if (*start) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[20] BasicTester, a patch instance with id 55:
+Spawn 1 instances, dump(0) now Total 140
+Counter: 141
+Batcher Size:100
+[20] Preprocess the following candidate with BasicTester:
+Priority -4.21506
+At location ini.c:220
+--Src File: ini.c
+Fragment 0:
+{
+    ini_strncpy0(prev_name, name, sizeof (prev_name));
+    if (*start) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[20] BasicTester, a patch instance with id 56:
+Spawn 1 instances, dump(0) now Total 141
+a batched test job starts!
+The number of explored templates: 161
+The number of explored templates: 174
+The number of explored templates: 187
+The number of explored templates: 200
+The number of explored templates: 213
+The number of explored templates: 226
+The number of explored templates: 227
+The number of explored templates: 228
+The number of explored templates: 229
+The number of explored templates: 230
+build time: 1
+Merged code building succ, going to invoke tester!
+[21] CondTester, Testing instance id 8:
+[21] CondTester, Testing instance id 9:
+[21] CondTester, Testing instance id 37:
+[21] CondTester, Testing instance id 66:
+[21] CondTester, Testing instance id 68:
+[22] CondTester, Testing instance id 79:
+[22] BasicTester, Testing instance id 52:
+[22] BasicTester, Testing instance id 54:
+Segmentation fault (core dumped)
+[22] BasicTester, Testing instance id 55:
+Segmentation fault (core dumped)
+[22] BasicTester, Testing instance id 56:
+Segmentation fault (core dumped)
+Counter: 142
+Batcher Size:91
+[23] Preprocess the following candidate with CondTester:
+Priority -4.13425
+At location ini.c:74
+--Src File: ini.c
+Fragment 0:
+if ((__abst_hole(s, was_space, chars)))
+    return 0;
+was_space = ((*__ctype_b_loc())[(int)(((unsigned char)(*s)))] & (unsigned short)_ISspace);
+
+
+[23] CondTester, a patch instance with id 80:
+Spawn 1 instances, dump(0) now Total 142
+Counter: 143
+Batcher Size:92
+[23] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location ini.c:242
+--Src File: ini.c
+Fragment 0:
+{
+    ini_strncpy0(section, (name) + 1, sizeof (section));
+    if (!error) {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        if (!handler(user, section, name, ((void *)0)) && !error)
+            error = lineno;
+    }
+}
+
+
+[23] BasicTester, a patch instance with id 57:
+Spawn 1 instances, dump(0) now Total 143
+a batched test job starts!
+The number of explored templates: 231
+The number of explored templates: 244
+The number of explored templates: 257
+The number of explored templates: 258
+The number of explored templates: 259
+The number of explored templates: 260
+The number of explored templates: 261
+The number of explored templates: 262
+The number of explored templates: 263
+The number of explored templates: 264
+build time: 0
+Merged code building succ, going to invoke tester!
+[23] BasicTester, Testing instance id 14:
+[23] CondTester, Testing instance id 32:
+[23] CondTester, Testing instance id 33:
+Passed Negative Cases wiht CondTestder!
+Passed Positive Cases
+[24] Passed!
+[24] BasicTester, Testing instance id 26:
+Segmentation fault (core dumped)
+[24] BasicTester, Testing instance id 27:
+Segmentation fault (core dumped)
+[25] BasicTester, Testing instance id 28:
+[25] BasicTester, Testing instance id 29:
+[25] BasicTester, Testing instance id 38:
+[25] BasicTester, Testing instance id 39:
+[25] BasicTester, Testing instance id 57:
+Segmentation fault (core dumped)
+Update best score -3.588160
+a batched test job starts!
+The number of explored templates: 267
+The number of explored templates: 270
+build time: 1
+Merged code building succ, going to invoke tester!
+[26] CondTester, Testing instance id 16:
+[26] CondTester, Testing instance id 47:
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+a batched test job starts!
+The number of explored templates: 271
+build time: 0
+Merged code building succ, going to invoke tester!
+[30] BasicTester, Testing instance id 13:
+Segmentation fault (core dumped)
+a batched test job starts!
+The number of explored templates: 275
+build time: 0
+Merged code building succ, going to invoke tester!
+[31] CondTester, Testing instance id 63:
+a batched test job starts!
+The number of explored templates: 279
+The number of explored templates: 283
+The number of explored templates: 284
+The number of explored templates: 288
+build time: 1
+Merged code building succ, going to invoke tester!
+[32] CondTester, Testing instance id 70:
+[32] CondTester, Testing instance id 76:
+[33] BasicTester, Testing instance id 53:
+[33] CondTester, Testing instance id 80:
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+a batched test job starts!
+The number of explored templates: 292
+The number of explored templates: 296
+The number of explored templates: 297
+The number of explored templates: 301
+build time: 0
+Merged code building succ, going to invoke tester!
+[37] CondTester, Testing instance id 30:
+[38] CondTester, Testing instance id 35:
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+[42] BasicTester, Testing instance id 15:
+[42] CondTester, Testing instance id 67:
+a batched test job starts!
+The number of explored templates: 305
+The number of explored templates: 309
+build time: 1
+Merged code building succ, going to invoke tester!
+[44] CondTester, Testing instance id 34:
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+[45] CondTester, Testing instance id 64:
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+a batched test job starts!
+The number of explored templates: 310
+The number of explored templates: 311
+build time: 0
+Merged code building succ, going to invoke tester!
+[46] BasicTester, Testing instance id 45:
+Segmentation fault (core dumped)
+[47] BasicTester, Testing instance id 50:
+Segmentation fault (core dumped)
+a batched test job starts!
+The number of explored templates: 324
+build time: 1
+Merged code building succ, going to invoke tester!
+[48] CondTester, Testing instance id 53:
+a batched test job starts!
+The number of explored templates: 337
+build time: 1
+Merged code building succ, going to invoke tester!
+[49] CondTester, Testing instance id 22:
+a batched test job starts!
+The number of explored templates: 350
+The number of explored templates: 363
+The number of explored templates: 376
+The number of explored templates: 389
+The number of explored templates: 402
+build time: 0
+Merged code building succ, going to invoke tester!
+[50] CondTester, Testing instance id 11:
+[51] CondTester, Testing instance id 13:
+[51] CondTester, Testing instance id 14:
+[52] CondTester, Testing instance id 15:
+[53] CondTester, Testing instance id 17:
+a batched test job starts!
+The number of explored templates: 415
+The number of explored templates: 428
+The number of explored templates: 441
+The number of explored templates: 454
+build time: 0
+Merged code building succ, going to invoke tester!
+[54] CondTester, Testing instance id 23:
+[54] CondTester, Testing instance id 24:
+[55] CondTester, Testing instance id 25:
+[56] CondTester, Testing instance id 45:
+a batched test job starts!
+The number of explored templates: 467
+build time: 0
+Merged code building succ, going to invoke tester!
+[57] CondTester, Testing instance id 73:
+a batched test job starts!
+The number of explored templates: 480
+The number of explored templates: 493
+The number of explored templates: 506
+The number of explored templates: 519
+The number of explored templates: 532
+The number of explored templates: 545
+build time: 1
+Merged code building succ, going to invoke tester!
+[59] CondTester, Testing instance id 6:
+[59] CondTester, Testing instance id 7:
+[60] CondTester, Testing instance id 19:
+[61] CondTester, Testing instance id 46:
+[61] CondTester, Testing instance id 51:
+[62] CondTester, Testing instance id 56:
+a batched test job starts!
+The number of explored templates: 558
+The number of explored templates: 571
+The number of explored templates: 584
+The number of explored templates: 597
+The number of explored templates: 610
+The number of explored templates: 623
+The number of explored templates: 636
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 0
+Single building for Tester 0x3aa58230 id 0 failed as well!
+build time: 1
+Single building for Tester 0x3aa58230 id 1 failed as well!
+build time: 0
+Single building for Tester 0x3aa58230 id 2 failed as well!
+build time: 0
+Single building for Tester 0x3aa58230 id 5 failed as well!
+build time: 0
+Single building for Tester 0x3aa58230 id 12 failed as well!
+build time: 0
+Single building for Tester 0x3aa58230 id 44 failed as well!
+build time: 0
+Single building for Tester 0x3aa58230 id 55 failed as well!
+a batched test job starts!
+The number of explored templates: 649
+The number of explored templates: 662
+The number of explored templates: 675
+The number of explored templates: 688
+The number of explored templates: 701
+The number of explored templates: 714
+build time: 1
+Merged code building succ, going to invoke tester!
+[65] CondTester, Testing instance id 3:
+[65] CondTester, Testing instance id 4:
+[65] CondTester, Testing instance id 18:
+[66] CondTester, Testing instance id 38:
+[66] CondTester, Testing instance id 43:
+[66] CondTester, Testing instance id 54:
+a batched test job starts!
+The number of explored templates: 715
+build time: 0
+Merged code building succ, going to invoke tester!
+[67] StringConstTester, Testing instance id 2:
+a batched test job starts!
+The number of explored templates: 728
+The number of explored templates: 741
+The number of explored templates: 754
+The number of explored templates: 767
+The number of explored templates: 780
+build time: 1
+Merged code building succ, going to invoke tester!
+[68] CondTester, Testing instance id 28:
+[68] CondTester, Testing instance id 29:
+[68] CondTester, Testing instance id 50:
+[68] CondTester, Testing instance id 61:
+[68] CondTester, Testing instance id 78:
+a batched test job starts!
+The number of explored templates: 793
+The number of explored templates: 806
+build time: 0
+Merged code building succ, going to invoke tester!
+[69] CondTester, Testing instance id 48:
+[69] CondTester, Testing instance id 49:
+a batched test job starts!
+The number of explored templates: 819
+The number of explored templates: 832
+The number of explored templates: 845
+build time: 1
+Merged code building succ, going to invoke tester!
+[70] CondTester, Testing instance id 62:
+[70] CondTester, Testing instance id 65:
+[70] CondTester, Testing instance id 69:
+a batched test job starts!
+The number of explored templates: 846
+The number of explored templates: 847
+The number of explored templates: 848
+The number of explored templates: 849
+build time: 0
+Merged code building succ, going to invoke tester!
+[70] StringConstTester, Testing instance id 3:
+[70] BasicTester, Testing instance id 41:
+[70] BasicTester, Testing instance id 42:
+[70] BasicTester, Testing instance id 43:
+a batched test job starts!
+The number of explored templates: 850
+The number of explored templates: 851
+The number of explored templates: 864
+build time: 0
+Merged code building succ, going to invoke tester!
+[71] BasicTester, Testing instance id 24:
+[71] BasicTester, Testing instance id 25:
+[71] CondTester, Testing instance id 59:
+a batched test job starts!
+The number of explored templates: 865
+The number of explored templates: 866
+build time: 0
+Merged code building succ, going to invoke tester!
+[71] StringConstTester, Testing instance id 1:
+[71] BasicTester, Testing instance id 46:
+Segmentation fault (core dumped)
+a batched test job starts!
+The number of explored templates: 872
+The number of explored templates: 878
+build time: 0
+Merged code building succ, going to invoke tester!
+[72] CondTester, Testing instance id 41:
+[72] CondTester, Testing instance id 42:
+a batched test job starts!
+The number of explored templates: 884
+build time: 0
+Merged code building succ, going to invoke tester!
+[72] CondTester, Testing instance id 72:
+a batched test job starts!
+The number of explored templates: 890
+The number of explored templates: 891
+The number of explored templates: 897
+build time: 1
+Merged code building succ, going to invoke tester!
+[73] CondTester, Testing instance id 74:
+[73] BasicTester, Testing instance id 37:
+[73] CondTester, Testing instance id 77:
+a batched test job starts!
+The number of explored templates: 901
+The number of explored templates: 905
+The number of explored templates: 909
+build time: 0
+Merged code building succ, going to invoke tester!
+[73] CondTester, Testing instance id 26:
+[73] CondTester, Testing instance id 27:
+[74] CondTester, Testing instance id 75:
+a batched test job starts!
+The number of explored templates: 910
+The number of explored templates: 911
+The number of explored templates: 915
+The number of explored templates: 916
+build time: 0
+Merged code building succ, going to invoke tester!
+[74] BasicTester, Testing instance id 11:
+Segmentation fault (core dumped)
+[74] BasicTester, Testing instance id 12:
+[74] CondTester, Testing instance id 58:
+[75] BasicTester, Testing instance id 36:
+a batched test job starts!
+The number of explored templates: 917
+The number of explored templates: 921
+The number of explored templates: 925
+build time: 0
+Merged code building succ, going to invoke tester!
+[75] StringConstTester, Testing instance id 0:
+[75] CondTester, Testing instance id 57:
+[75] CondTester, Testing instance id 71:
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 81
+Counter: 144
+Batcher Size:0
+[75] Preprocess the following candidate with BasicTester:
+Priority -4.84135
+At location ini.c:283
+--Src File: ini.c
+Fragment 0:
+error = fscanf(file, handler, user);
+
+
+[75] BasicTester, a patch instance with id 58:
+Spawn 1 instances, dump(0) now Total 144
+a batched test job starts!
+The number of explored templates: 926
+build time: 0
+Merged code building succ, going to invoke tester!
+[75] BasicTester, Testing instance id 58:
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 81
+Counter: 145
+Batcher Size:0
+[76] Preprocess the following candidate with BasicTester:
+Priority -4.84135
+At location ini.c:283
+--Src File: ini.c
+Fragment 0:
+error = ini_parse_string(file, handler, user);
+
+
+[76] BasicTester, a patch instance with id 59:
+Spawn 1 instances, dump(0) now Total 145
+a batched test job starts!
+The number of explored templates: 927
+build time: 0
+Merged code building succ, going to invoke tester!
+[76] BasicTester, Testing instance id 59:
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 81
+Counter: 146
+Batcher Size:0
+[76] Preprocess the following candidate with BasicTester:
+Priority -4.84135
+At location ini.c:283
+--Src File: ini.c
+Fragment 0:
+error = ini_parse_string(file, handler, user);
+
+
+[76] BasicTester, a patch instance with id 60:
+Spawn 1 instances, dump(0) now Total 146
+a batched test job starts!
+The number of explored templates: 928
+build time: 0
+Merged code building succ, going to invoke tester!
+[76] BasicTester, Testing instance id 60:
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 81
+Counter: 147
+Batcher Size:0
+[76] Preprocess the following candidate with BasicTester:
+Priority -4.84135
+At location ini.c:283
+--Src File: ini.c
+Fragment 0:
+error = fscanf(file, handler, user);
+
+
+[76] BasicTester, a patch instance with id 61:
+Spawn 1 instances, dump(0) now Total 147
+a batched test job starts!
+The number of explored templates: 929
+build time: 0
+Merged code building succ, going to invoke tester!
+[76] BasicTester, Testing instance id 61:
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 81
+Counter: 148
+Batcher Size:0
+[76] Preprocess the following candidate with BasicTester:
+Priority -4.84135
+At location ini.c:283
+--Src File: ini.c
+Fragment 0:
+error = fscanf(file, handler, user);
+
+
+[76] BasicTester, a patch instance with id 62:
+Spawn 1 instances, dump(0) now Total 148
+a batched test job starts!
+The number of explored templates: 930
+build time: 0
+Merged code building succ, going to invoke tester!
+[77] BasicTester, Testing instance id 62:
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 81
+Counter: 149
+Batcher Size:0
+[77] Preprocess the following candidate with BasicTester:
+Priority -4.84135
+At location ini.c:283
+--Src File: ini.c
+Fragment 0:
+error = scanf(file, handler, user);
+
+
+[77] BasicTester, a patch instance with id 63:
+Spawn 1 instances, dump(0) now Total 149
+a batched test job starts!
+The number of explored templates: 931
+build time: 0
+Merged code building succ, going to invoke tester!
+[77] BasicTester, Testing instance id 63:
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 81
+Counter: 150
+Batcher Size:0
+[78] Preprocess the following candidate with BasicTester:
+Priority -4.84135
+At location ini.c:283
+--Src File: ini.c
+Fragment 0:
+error = scanf(file, handler, user);
+
+
+[78] BasicTester, a patch instance with id 64:
+Spawn 1 instances, dump(0) now Total 150
+a batched test job starts!
+The number of explored templates: 932
+build time: 0
+Merged code building succ, going to invoke tester!
+[78] BasicTester, Testing instance id 64:
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 81
+Counter: 151
+Batcher Size:0
+[79] Preprocess the following candidate with BasicTester:
+Priority -4.84135
+At location ini.c:283
+--Src File: ini.c
+Fragment 0:
+error = scanf(file, handler, user);
+
+
+[79] BasicTester, a patch instance with id 65:
+Spawn 1 instances, dump(0) now Total 151
+a batched test job starts!
+The number of explored templates: 933
+build time: 0
+Merged code building succ, going to invoke tester!
+[80] BasicTester, Testing instance id 65:
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 81
+Counter: 152
+Batcher Size:0
+[81] Preprocess the following candidate with BasicTester:
+Priority -4.84135
+At location ini.c:283
+--Src File: ini.c
+Fragment 0:
+error = fprintf(file, handler, user);
+
+
+[81] BasicTester, a patch instance with id 66:
+Spawn 1 instances, dump(0) now Total 152
+a batched test job starts!
+The number of explored templates: 934
+build time: 0
+Merged code building succ, going to invoke tester!
+[81] BasicTester, Testing instance id 66:
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 81
+Counter: 153
+Batcher Size:0
+[81] Preprocess the following candidate with BasicTester:
+Priority -4.84135
+At location ini.c:283
+--Src File: ini.c
+Fragment 0:
+error = fprintf(file, handler, user);
+
+
+[81] BasicTester, a patch instance with id 67:
+Spawn 1 instances, dump(0) now Total 153
+a batched test job starts!
+The number of explored templates: 935
+build time: 0
+Merged code building succ, going to invoke tester!
+[82] BasicTester, Testing instance id 67:
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 81
+Counter: 154
+Batcher Size:0
+[82] Preprocess the following candidate with BasicTester:
+Priority -4.84135
+At location ini.c:283
+--Src File: ini.c
+Fragment 0:
+error = printf(file, handler, user);
+
+
+[82] BasicTester, a patch instance with id 68:
+Spawn 1 instances, dump(0) now Total 154
+a batched test job starts!
+The number of explored templates: 936
+build time: 0
+Merged code building succ, going to invoke tester!
+[82] BasicTester, Testing instance id 68:
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 81
+Counter: 155
+Batcher Size:0
+[82] Preprocess the following candidate with BasicTester:
+Priority -4.84135
+At location ini.c:283
+--Src File: ini.c
+Fragment 0:
+error = printf(file, handler, user);
+
+
+[82] BasicTester, a patch instance with id 69:
+Spawn 1 instances, dump(0) now Total 155
+a batched test job starts!
+The number of explored templates: 937
+build time: 0
+Merged code building succ, going to invoke tester!
+[83] BasicTester, Testing instance id 69:
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 81
+Counter: 156
+Batcher Size:0
+[83] Preprocess the following candidate with CondTester:
+Priority -4.84135
+At location ini.c:283
+--Src File: ini.c
+Fragment 0:
+if ((__abst_hole(handler, user, file, error, filename)))
+    return 0;
+error = ini_parse_file(file, handler, user);
+
+
+[83] CondTester, a patch instance with id 81:
+Spawn 1 instances, dump(0) now Total 156
+a batched test job starts!
+The number of explored templates: 943
+build time: 0
+Merged code building succ, going to invoke tester!
+[83] CondTester, Testing instance id 81:
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 82
+Counter: 157
+Batcher Size:0
+[83] Preprocess the following candidate with CondTester:
+Priority -4.15446
+At location ini.c:72
+--Src File: ini.c
+Fragment 0:
+if ((__abst_hole(s, chars, was_space)))
+    return 0;
+while (*s && (!chars || !strchr(chars, *s)) && !(was_space && strchr(";", *s)))
+    {
+        was_space = ((*__ctype_b_loc())[(int)(((unsigned char)(*s)))] & (unsigned short)_ISspace);
+        s++;
+    }
+
+
+[83] CondTester, a patch instance with id 82:
+Spawn 1 instances, dump(0) now Total 157
+a batched test job starts!
+The number of explored templates: 947
+build time: 1
+Merged code building succ, going to invoke tester!
+[84] CondTester, Testing instance id 82:
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Segmentation fault (core dumped)
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 83
+Counter: 158
+Batcher Size:0
+[85] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location ini.c:242
+--Src File: ini.c
+Fragment 0:
+{
+    ini_rstrip((name));
+    if (!error) {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        if (!handler(user, section, name, ((void *)0)) && !error)
+            error = lineno;
+    }
+}
+
+
+[85] BasicTester, a patch instance with id 70:
+Spawn 1 instances, dump(0) now Total 158
+a batched test job starts!
+The number of explored templates: 948
+build time: 0
+Merged code building succ, going to invoke tester!
+[85] BasicTester, Testing instance id 70:
+Segmentation fault (core dumped)
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 83
+Counter: 159
+Batcher Size:0
+[85] Preprocess the following candidate with BasicTester:
+Priority -4.07364
+At location ini.c:223
+--Src File: ini.c
+Fragment 0:
+ini_strncpy0(prev_name, (end), sizeof (prev_name));
+if (*end == '=' || *end == ':') {
+    *end = '\x00';
+    name = ini_rstrip(start);
+    value = end + 1;
+    end = ini_find_chars_or_comment(value, ((void *)0));
+    if (*end)
+        *end = '\x00';
+    value = ini_lskip(value);
+    ini_rstrip(value);
+    ini_strncpy0(prev_name, name, sizeof (prev_name));
+    if (!handler(user, section, name, value) && !error)
+        error = lineno;
+} else if (!error) {
+    *end = '\x00';
+    name = ini_rstrip(start);
+    if (!handler(user, section, name, ((void *)0)) && !error)
+        error = lineno;
+}
+
+
+[85] BasicTester, a patch instance with id 71:
+Spawn 1 instances, dump(0) now Total 159
+a batched test job starts!
+The number of explored templates: 949
+build time: 1
+Merged code building succ, going to invoke tester!
+[86] BasicTester, Testing instance id 71:
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 83
+Counter: 160
+Batcher Size:0
+[86] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:242
+--Src File: ini.c
+Fragment 0:
+{
+    if ((__abst_hole(error, lineno, handler, user, end, name, value, start, reader, stream, max_line, offset)))
+        break;
+    if (!error) {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        if (!handler(user, section, name, ((void *)0)) && !error)
+            error = lineno;
+    }
+}
+
+
+[86] CondTester, a patch instance with id 83:
+Spawn 1 instances, dump(0) now Total 160
+a batched test job starts!
+The number of explored templates: 962
+build time: 0
+Merged code building succ, going to invoke tester!
+[86] CondTester, Testing instance id 83:
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 84
+Counter: 161
+Batcher Size:0
+[86] Preprocess the following candidate with BasicTester:
+Priority -4.23527
+At location ini.c:201
+--Src File: ini.c
+Fragment 0:
+{
+    ini_strncpy0(prev_name, (start), sizeof (prev_name));
+    if (*start == '[') {
+        end = ini_find_chars_or_comment(start + 1, "]");
+        if (*end == ']') {
+            *end = '\x00';
+            ini_strncpy0(section, start + 1, sizeof (section));
+            *prev_name = '\x00';
+        } else if (!error) {
+            error = lineno;
+        }
+    } else if (*start) {
+        end = ini_find_chars_or_comment(start, "=:");
+        if (*end == '=' || *end == ':') {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            value = end + 1;
+            end = ini_find_chars_or_comment(value, ((void *)0));
+            if (*end)
+                *end = '\x00';
+            value = ini_lskip(value);
+            ini_rstrip(value);
+            ini_strncpy0(prev_name, name, sizeof (prev_name));
+            if (!handler(user, section, name, value) && !error)
+                error = lineno;
+        } else if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+}
+
+
+[86] BasicTester, a patch instance with id 72:
+Spawn 1 instances, dump(0) now Total 161
+a batched test job starts!
+The number of explored templates: 963
+build time: 0
+Merged code building succ, going to invoke tester!
+[86] BasicTester, Testing instance id 72:
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 84
+Counter: 162
+Batcher Size:0
+[86] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:242
+--Src File: ini.c
+Fragment 0:
+{
+    if (!(__abst_hole(error, lineno, handler, user, end, name, value, start, reader, stream, max_line, offset)) && (!error)) {
+        *end = '\x00';
+        name = ini_rstrip(start);
+        if (!handler(user, section, name, ((void *)0)) && !error)
+            error = lineno;
+    }
+}
+
+
+[86] CondTester, a patch instance with id 84:
+Spawn 1 instances, dump(0) now Total 162
+a batched test job starts!
+The number of explored templates: 976
+build time: 1
+Merged code building succ, going to invoke tester!
+[87] CondTester, Testing instance id 84:
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 85
+Counter: 163
+Batcher Size:0
+[87] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location ini.c:242
+--Src File: ini.c
+Fragment 0:
+{
+    if (!(__abst_hole(error, lineno, handler, user, end, name, value, start, reader, stream, max_line, offset)))
+        if (!error) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+}
+
+
+[87] CondTester, a patch instance with id 85:
+Spawn 1 instances, dump(0) now Total 163
+a batched test job starts!
+The number of explored templates: 989
+build time: 0
+Merged code building succ, going to invoke tester!
+[87] CondTester, Testing instance id 85:
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 86
+Counter: 164
+Batcher Size:0
+The found score -3.588160 is greater than current score -3.594474!
+Terminate current session!
+Generate a candidate with schema id: 53
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 86
+The first schema id that generates patch: 53
+The total number of synthesis runs: 0
+The total number of concrete conds: 0
+The total number of explored concrete patches: 989
+Found a fix! Store to: /tmp/fixed-0
+diff: missing operand after '/prophet-gpl/examples/engagement1/inih/__tmpnwlrb/src/'
+diff: Try 'diff --help' for more information.
+Repair process ends successfully!
+Total 3676 different repair schemas!!!!
+Total 7865 different repair candidate templates for scoring!!!
+Total 4638 different partial repair candidate templates!!
+Total number of compiles: 61
+Total number of test eval: 512

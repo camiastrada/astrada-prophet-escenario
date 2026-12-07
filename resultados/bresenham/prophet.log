@@ -1,0 +1,3619 @@
+Initialize the program!
+Verify Test Cases
+All passed!
+Done Verification
+Neg Processing: 1
+Processing: 0 : 2
+Processing: 1 : 3
+Generating repair candidates!
+Processing bresenham.cpp
+going to directory /prophet-gpl/examples/engagement1/bresenham/__tmpnwlrb/src
+warning: g++: 'linker' input unused
+bresenham.cpp:14:18: warning: taking the absolute value of unsigned type 'unsigned int' has no effect [-Wabsolute-value]
+    bool steep = abs(y1 - y0) > abs(x1 - x0);
+                 ^
+bresenham.cpp:14:18: note: remove the call to 'abs' since unsigned values cannot be negative
+    bool steep = abs(y1 - y0) > abs(x1 - x0);
+                 ^~~
+bresenham.cpp:14:33: warning: taking the absolute value of unsigned type 'unsigned int' has no effect [-Wabsolute-value]
+    bool steep = abs(y1 - y0) > abs(x1 - x0);
+                                ^
+bresenham.cpp:14:33: note: remove the call to 'abs' since unsigned values cannot be negative
+    bool steep = abs(y1 - y0) > abs(x1 - x0);
+                                ^~~
+bresenham.cpp:28:19: warning: taking the absolute value of unsigned type 'unsigned int' has no effect [-Wabsolute-value]
+     int deltay = abs(y1 - y0);
+                  ^
+bresenham.cpp:28:19: note: remove the call to 'abs' since unsigned values cannot be negative
+     int deltay = abs(y1 - y0);
+                  ^~~
+Total 1935 different repair schemas!!!!
+Total 2381 different repair candidate templates for scoring!!!
+Total 506 different partial repair candidate templates!!
+Trying different candidates!
+BasicTester pointer: 0x46adc40
+StringConstTester pointer: 0x46803b0
+CondTester pointer: 0x46b4ed0
+Counter: 1
+Batcher Size:0
+[4] Preprocess the following candidate with StringConstTester:
+Priority -4.35648
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+fscanf(f, (__abst_hole()), &x, &y);
+
+
+[4] StringConstTester, a patch instance with id 0:
+Spawn 1 instances, dump(0) now Total 1
+Counter: 2
+Batcher Size:1
+[4] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location bresenham.cpp:21
+--Src File: bresenham.cpp
+Fragment 0:
+if ((x0 > x1) && !(__abst_hole(x1, x0, y1, a, y0, steep))) {
+    a = x0;
+    x0 = x1;
+    x1 = a;
+    a = y0;
+    y0 = y1;
+    y1 = a;
+}
+
+
+[4] CondTester, a patch instance with id 0:
+Spawn 1 instances, dump(0) now Total 2
+Counter: 3
+Batcher Size:2
+[4] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location bresenham.cpp:21
+--Src File: bresenham.cpp
+Fragment 0:
+if ((x0 > x1) || (__abst_hole(x1, x0, y1, a, y0, steep))) {
+    a = x0;
+    x0 = x1;
+    x1 = a;
+    a = y0;
+    y0 = y1;
+    y1 = a;
+}
+
+
+[4] CondTester, a patch instance with id 1:
+Spawn 1 instances, dump(0) now Total 3
+Counter: 4
+Batcher Size:3
+[4] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location bresenham.cpp:32
+--Src File: bresenham.cpp
+Fragment 0:
+if ((y0 < y1) || (__abst_hole(y1, y0, ystep, deltax, deltay, x1, x0, steep, a)))
+    ystep = 1;
+else
+    ystep = -1;
+
+
+[4] CondTester, a patch instance with id 2:
+Spawn 1 instances, dump(0) now Total 4
+Counter: 5
+Batcher Size:4
+[4] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location bresenham.cpp:32
+--Src File: bresenham.cpp
+Fragment 0:
+if ((y0 < y1) && !(__abst_hole(y1, y0, ystep, deltax, deltay, x1, x0, steep, a)))
+    ystep = 1;
+else
+    ystep = -1;
+
+
+[4] CondTester, a patch instance with id 3:
+Spawn 1 instances, dump(0) now Total 5
+Counter: 6
+Batcher Size:5
+[4] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location bresenham.cpp:45
+--Src File: bresenham.cpp
+Fragment 0:
+if ((error >= 0.5) && !(__abst_hole(ystep, y, x, steep, x1, x0, y0, y1, deltax, deltay, a))) {
+    y += ystep;
+    error = error - 1;
+}
+
+
+[4] CondTester, a patch instance with id 4:
+Spawn 1 instances, dump(0) now Total 6
+Counter: 7
+Batcher Size:6
+[4] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location bresenham.cpp:45
+--Src File: bresenham.cpp
+Fragment 0:
+if ((error >= 0.5) || (__abst_hole(ystep, y, x, steep, x1, x0, y0, y1, deltax, deltay, a))) {
+    y += ystep;
+    error = error - 1;
+}
+
+
+[4] CondTester, a patch instance with id 5:
+Spawn 1 instances, dump(0) now Total 7
+Counter: 8
+Batcher Size:7
+[4] Preprocess the following candidate with CondTester:
+Priority -4.17466
+At location bresenham.cpp:27
+--Src File: bresenham.cpp
+Fragment 0:
+if ((__abst_hole(x1, x0, y1, y0, a, steep)))
+    return;
+int deltax = x1 - x0;
+
+
+[4] CondTester, a patch instance with id 6:
+Spawn 1 instances, dump(0) now Total 8
+The number of explored templates: 7
+build time: 0
+[4] CondTester, Testing instance id 6:
+Counter: 9
+Batcher Size:7
+[4] Preprocess the following candidate with CondTester:
+Priority -4.15446
+At location bresenham.cpp:28
+--Src File: bresenham.cpp
+Fragment 0:
+if ((__abst_hole(y1, y0, x1, x0, deltax, a, steep)))
+    return;
+int deltay = abs(y1 - y0);
+
+
+[4] CondTester, a patch instance with id 7:
+Spawn 1 instances, dump(0) now Total 9
+The number of explored templates: 15
+build time: 1
+[5] CondTester, Testing instance id 7:
+Counter: 10
+Batcher Size:7
+[5] Preprocess the following candidate with CondTester:
+Priority -4.01304
+At location bresenham.cpp:38
+--Src File: bresenham.cpp
+Fragment 0:
+if (!(__abst_hole(x1, x0, y0, steep, ystep, y, y1, deltax, deltay, a)))
+    for (int x = x0; x < x1; x++) {
+        if (steep)
+            line.push_back(std::make_pair(y, x));
+        else
+            line.push_back(std::make_pair(x, y));
+        error = error + deltaerr;
+        if (error >= 0.5) {
+            y += ystep;
+            error = error - 1;
+        }
+    }
+
+
+[5] CondTester, a patch instance with id 8:
+Spawn 1 instances, dump(0) now Total 10
+Counter: 11
+Batcher Size:8
+[5] Preprocess the following candidate with CondTester:
+Priority -4.01304
+At location bresenham.cpp:38
+--Src File: bresenham.cpp
+Fragment 0:
+if ((__abst_hole(x1, x0, y0, steep, ystep, y, y1, deltax, deltay, a)))
+    return;
+for (int x = x0; x < x1; x++) {
+    if (steep)
+        line.push_back(std::make_pair(y, x));
+    else
+        line.push_back(std::make_pair(x, y));
+    error = error + deltaerr;
+    if (error >= 0.5) {
+        y += ystep;
+        error = error - 1;
+    }
+}
+
+
+[5] CondTester, a patch instance with id 9:
+Spawn 1 instances, dump(0) now Total 11
+Counter: 12
+Batcher Size:9
+[5] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location bresenham.cpp:40
+--Src File: bresenham.cpp
+Fragment 0:
+if ((steep) && !(__abst_hole(steep, y, x, x1, x0, y0, ystep, y1, deltax, deltay, a)))
+    line.push_back(std::make_pair(y, x));
+else
+    line.push_back(std::make_pair(x, y));
+
+
+[5] CondTester, a patch instance with id 10:
+Spawn 1 instances, dump(0) now Total 12
+Counter: 13
+Batcher Size:10
+[5] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location bresenham.cpp:40
+--Src File: bresenham.cpp
+Fragment 0:
+if ((steep) || (__abst_hole(steep, y, x, x1, x0, y0, ystep, y1, deltax, deltay, a)))
+    line.push_back(std::make_pair(y, x));
+else
+    line.push_back(std::make_pair(x, y));
+
+
+[5] CondTester, a patch instance with id 11:
+Spawn 1 instances, dump(0) now Total 13
+Counter: 14
+Batcher Size:11
+[5] Preprocess the following candidate with CondTester:
+Priority -4.07364
+At location bresenham.cpp:32
+--Src File: bresenham.cpp
+Fragment 0:
+if (!(__abst_hole(y1, y0, ystep, deltax, deltay, x1, x0, steep, a)))
+    if (y0 < y1)
+        ystep = 1;
+    else
+        ystep = -1;
+
+
+[5] CondTester, a patch instance with id 12:
+Spawn 1 instances, dump(0) now Total 14
+Counter: 15
+Batcher Size:12
+[5] Preprocess the following candidate with CondTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    if (!(__abst_hole(y, x, steep, ystep, x1, x0, y0, y1, deltax, deltay, a)))
+        line.push_back(std::make_pair(x, y));
+}
+
+
+[5] CondTester, a patch instance with id 13:
+Spawn 1 instances, dump(0) now Total 15
+Counter: 16
+Batcher Size:13
+[5] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = 0;
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[5] BasicTester, a patch instance with id 0:
+Spawn 1 instances, dump(0) now Total 16
+Counter: 17
+Batcher Size:14
+[5] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = (0);
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[5] BasicTester, a patch instance with id 1:
+Spawn 1 instances, dump(0) now Total 17
+Counter: 18
+Batcher Size:15
+[5] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+if (this->_M_offset++ == int(_S_word_bit) - 1) {
+    this->_M_offset = 0;
+    ++this->_M_p;
+}
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[5] BasicTester, a patch instance with id 2:
+Spawn 1 instances, dump(0) now Total 18
+Counter: 19
+Batcher Size:16
+[5] Preprocess the following candidate with CondTester:
+Priority -4.19486
+At location bresenham.cpp:21
+--Src File: bresenham.cpp
+Fragment 0:
+if (!(__abst_hole(x1, x0, y1, a, y0, steep)))
+    if (x0 > x1) {
+        a = x0;
+        x0 = x1;
+        x1 = a;
+        a = y0;
+        y0 = y1;
+        y1 = a;
+    }
+
+
+[5] CondTester, a patch instance with id 14:
+Spawn 1 instances, dump(0) now Total 19
+Counter: 20
+Batcher Size:17
+[5] Preprocess the following candidate with CondTester:
+Priority -4.03324
+At location bresenham.cpp:37
+--Src File: bresenham.cpp
+Fragment 0:
+if ((__abst_hole(y0, x1, x0, ystep, steep, y1, deltax, deltay, a)))
+    return;
+int y = y0;
+
+
+[5] CondTester, a patch instance with id 15:
+Spawn 1 instances, dump(0) now Total 20
+The number of explored templates: 25
+build time: 0
+[5] CondTester, Testing instance id 15:
+Counter: 21
+Batcher Size:17
+[6] Preprocess the following candidate with CondTester:
+Priority -4.33628
+At location bresenham.cpp:58
+--Src File: bresenham.cpp
+Fragment 0:
+if (!(__abst_hole(f, x, y, argv, argc)))
+    fclose(f);
+
+
+[6] CondTester, a patch instance with id 16:
+Spawn 1 instances, dump(0) now Total 21
+Counter: 22
+Batcher Size:18
+[6] Preprocess the following candidate with CondTester:
+Priority -4.29587
+At location bresenham.cpp:60
+--Src File: bresenham.cpp
+Fragment 0:
+if (!(__abst_hole(x, y, f, argv, argc)))
+    buggy(x, y, line);
+
+
+[6] CondTester, a patch instance with id 17:
+Spawn 1 instances, dump(0) now Total 22
+Counter: 23
+Batcher Size:19
+[6] Preprocess the following candidate with CondTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    if ((__abst_hole(y, x, steep, ystep, x1, x0, y0, y1, deltax, deltay, a)))
+        return;
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[6] CondTester, a patch instance with id 18:
+Spawn 1 instances, dump(0) now Total 23
+Counter: 24
+Batcher Size:20
+[6] Preprocess the following candidate with CondTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    if ((__abst_hole(y, x, steep, ystep, x1, x0, y0, y1, deltax, deltay, a)))
+        break;
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[6] CondTester, a patch instance with id 19:
+Spawn 1 instances, dump(0) now Total 24
+Counter: 25
+Batcher Size:21
+[6] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_offset = 0;
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[6] BasicTester, a patch instance with id 3:
+Spawn 1 instances, dump(0) now Total 25
+Counter: 26
+Batcher Size:22
+[6] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_offset = (0);
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[6] BasicTester, a patch instance with id 4:
+Spawn 1 instances, dump(0) now Total 26
+Counter: 27
+Batcher Size:23
+[6] Preprocess the following candidate with CondTester:
+Priority -3.99283
+At location bresenham.cpp:40
+--Src File: bresenham.cpp
+Fragment 0:
+if (!(__abst_hole(steep, y, x, x1, x0, y0, ystep, y1, deltax, deltay, a)))
+    if (steep)
+        line.push_back(std::make_pair(y, x));
+    else
+        line.push_back(std::make_pair(x, y));
+
+
+[6] CondTester, a patch instance with id 20:
+Spawn 1 instances, dump(0) now Total 27
+Counter: 28
+Batcher Size:24
+[6] Preprocess the following candidate with CondTester:
+Priority -3.99283
+At location bresenham.cpp:40
+--Src File: bresenham.cpp
+Fragment 0:
+if (!(__abst_hole(steep, y, x, x1, x0, y0, ystep, y1, deltax, deltay, a)) && (steep))
+    line.push_back(std::make_pair(y, x));
+else
+    line.push_back(std::make_pair(x, y));
+
+
+[6] CondTester, a patch instance with id 21:
+Spawn 1 instances, dump(0) now Total 28
+Counter: 29
+Batcher Size:25
+[6] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location bresenham.cpp:16
+--Src File: bresenham.cpp
+Fragment 0:
+if ((steep) && !(__abst_hole(steep, x1, y1, x0, y0, a))) {
+    a = x0;
+    x0 = y0;
+    y0 = a;
+    a = x1;
+    x1 = y1;
+    y1 = a;
+}
+
+
+[6] CondTester, a patch instance with id 22:
+Spawn 1 instances, dump(0) now Total 29
+Counter: 30
+Batcher Size:26
+[6] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location bresenham.cpp:16
+--Src File: bresenham.cpp
+Fragment 0:
+if ((steep) || (__abst_hole(steep, x1, y1, x0, y0, a))) {
+    a = x0;
+    x0 = y0;
+    y0 = a;
+    a = x1;
+    x1 = y1;
+    y1 = a;
+}
+
+
+[6] CondTester, a patch instance with id 23:
+Spawn 1 instances, dump(0) now Total 30
+Counter: 31
+Batcher Size:27
+[6] Preprocess the following candidate with BasicTester:
+Priority -4.03324
+At location bresenham.cpp:37
+--Src File: bresenham.cpp
+Fragment 0:
+double y = y0;
+
+
+[6] BasicTester, a patch instance with id 5:
+Spawn 1 instances, dump(0) now Total 31
+Counter: 32
+Batcher Size:28
+[6] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    if (this->_M_offset++ == int(_S_word_bit) - 1) {
+        this->_M_offset = 0;
+        ++this->_M_p;
+    }
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[6] BasicTester, a patch instance with id 6:
+Spawn 1 instances, dump(0) now Total 32
+Counter: 33
+Batcher Size:29
+[6] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = 0;
+int x, y;
+
+
+[6] BasicTester, a patch instance with id 7:
+Spawn 1 instances, dump(0) now Total 33
+The number of explored templates: 26
+build time: 0
+Single building for Tester 0x46adc40 id 7 failed as well!
+Counter: 34
+Batcher Size:29
+[6] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = (0);
+int x, y;
+
+
+[6] BasicTester, a patch instance with id 8:
+Spawn 1 instances, dump(0) now Total 34
+The number of explored templates: 27
+build time: 0
+Single building for Tester 0x46adc40 id 8 failed as well!
+Counter: 35
+Batcher Size:29
+[6] Preprocess the following candidate with CondTester:
+Priority -4.05344
+At location bresenham.cpp:33
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    if (!(__abst_hole(ystep, y1, y0, deltax, deltay, x1, x0, steep, a)))
+        ystep = 1;
+}
+
+
+[6] CondTester, a patch instance with id 24:
+Spawn 1 instances, dump(0) now Total 35
+Counter: 36
+Batcher Size:30
+[6] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+if (this->_M_offset++ == int(_S_word_bit) - 1) {
+    this->_M_offset = 0;
+    ++this->_M_p;
+}
+int x, y;
+
+
+[6] BasicTester, a patch instance with id 9:
+Spawn 1 instances, dump(0) now Total 36
+Counter: 37
+Batcher Size:31
+[6] Preprocess the following candidate with BasicTester:
+Priority -4.29587
+At location bresenham.cpp:60
+--Src File: bresenham.cpp
+Fragment 0:
+buggy(x, y, line);
+buggy(x, y, line);
+
+
+[6] BasicTester, a patch instance with id 10:
+Spawn 1 instances, dump(0) now Total 37
+Counter: 38
+Batcher Size:32
+[6] Preprocess the following candidate with BasicTester:
+Priority -4.25547
+At location bresenham.cpp:14
+--Src File: bresenham.cpp
+Fragment 0:
+double steep = abs(y1 - y0) > abs(x1 - x0);
+
+
+[6] BasicTester, a patch instance with id 11:
+Spawn 1 instances, dump(0) now Total 38
+Counter: 39
+Batcher Size:33
+[6] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:16
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = 0;
+if (steep) {
+    a = x0;
+    x0 = y0;
+    y0 = a;
+    a = x1;
+    x1 = y1;
+    y1 = a;
+}
+
+
+[6] BasicTester, a patch instance with id 12:
+Spawn 1 instances, dump(0) now Total 39
+Counter: 40
+Batcher Size:34
+[6] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:16
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = (0);
+if (steep) {
+    a = x0;
+    x0 = y0;
+    y0 = a;
+    a = x1;
+    x1 = y1;
+    y1 = a;
+}
+
+
+[6] BasicTester, a patch instance with id 13:
+Spawn 1 instances, dump(0) now Total 40
+Counter: 41
+Batcher Size:35
+[6] Preprocess the following candidate with CondTester:
+Priority -4.35648
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+if (!(__abst_hole(f, x, y, argv, argc)))
+    fscanf(f, "%d %d\n", &x, &y);
+
+
+[6] CondTester, a patch instance with id 25:
+Spawn 1 instances, dump(0) now Total 41
+Counter: 42
+Batcher Size:36
+[6] Preprocess the following candidate with BasicTester:
+Priority -4.33628
+At location bresenham.cpp:58
+--Src File: bresenham.cpp
+Fragment 0:
+fclose((f));
+
+
+[6] BasicTester, a patch instance with id 14:
+Spawn 1 instances, dump(0) now Total 42
+Counter: 43
+Batcher Size:37
+[6] Preprocess the following candidate with BasicTester:
+Priority -4.39689
+At location bresenham.cpp:55
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = 0;
+FILE *f = fopen(argv[1], "r");
+
+
+[6] BasicTester, a patch instance with id 15:
+Spawn 1 instances, dump(0) now Total 43
+Counter: 44
+Batcher Size:38
+[6] Preprocess the following candidate with BasicTester:
+Priority -4.39689
+At location bresenham.cpp:55
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = (0);
+FILE *f = fopen(argv[1], "r");
+
+
+[6] BasicTester, a patch instance with id 16:
+Spawn 1 instances, dump(0) now Total 44
+Counter: 45
+Batcher Size:39
+[6] Preprocess the following candidate with BasicTester:
+Priority -4.17466
+At location bresenham.cpp:27
+--Src File: bresenham.cpp
+Fragment 0:
+double deltax = x1 - x0;
+
+
+[6] BasicTester, a patch instance with id 17:
+Spawn 1 instances, dump(0) now Total 45
+Counter: 46
+Batcher Size:40
+[6] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location bresenham.cpp:62
+--Src File: bresenham.cpp
+Fragment 0:
+if (!(__abst_hole(x, y, f, argv, argc)))
+    for (unsigned int i = 0, end = line.size(); i != line.size(); i++) 
+        printf("%d %d\n", line[i].first, line[i].second);
+
+
+[6] CondTester, a patch instance with id 26:
+Spawn 1 instances, dump(0) now Total 46
+Counter: 47
+Batcher Size:41
+[6] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:16
+--Src File: bresenham.cpp
+Fragment 0:
+if (this->_M_offset++ == int(_S_word_bit) - 1) {
+    this->_M_offset = 0;
+    ++this->_M_p;
+}
+if (steep) {
+    a = x0;
+    x0 = y0;
+    y0 = a;
+    a = x1;
+    x1 = y1;
+    y1 = a;
+}
+
+
+[6] BasicTester, a patch instance with id 18:
+Spawn 1 instances, dump(0) now Total 47
+Counter: 48
+Batcher Size:42
+[6] Preprocess the following candidate with CondTester:
+Priority -4.05344
+At location bresenham.cpp:33
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    if ((__abst_hole(ystep, y1, y0, deltax, deltay, x1, x0, steep, a)))
+        return;
+    ystep = 1;
+}
+
+
+[6] CondTester, a patch instance with id 27:
+Spawn 1 instances, dump(0) now Total 48
+Counter: 49
+Batcher Size:43
+[6] Preprocess the following candidate with CondTester:
+Priority -3.93223
+At location bresenham.cpp:45
+--Src File: bresenham.cpp
+Fragment 0:
+if (!(__abst_hole(ystep, y, x, steep, x1, x0, y0, y1, deltax, deltay, a)))
+    if (error >= 0.5) {
+        y += ystep;
+        error = error - 1;
+    }
+
+
+[6] CondTester, a patch instance with id 28:
+Spawn 1 instances, dump(0) now Total 49
+Counter: 50
+Batcher Size:44
+[6] Preprocess the following candidate with CondTester:
+Priority -4.13425
+At location bresenham.cpp:29
+--Src File: bresenham.cpp
+Fragment 0:
+if ((__abst_hole(y1, y0, deltax, deltay, x1, x0, a, steep)))
+    return;
+float error = 0;
+
+
+[6] CondTester, a patch instance with id 29:
+Spawn 1 instances, dump(0) now Total 50
+Counter: 51
+Batcher Size:45
+[6] Preprocess the following candidate with BasicTester:
+Priority -4.39689
+At location bresenham.cpp:55
+--Src File: bresenham.cpp
+Fragment 0:
+if (this->_M_offset++ == int(_S_word_bit) - 1) {
+    this->_M_offset = 0;
+    ++this->_M_p;
+}
+FILE *f = fopen(argv[1], "r");
+
+
+[6] BasicTester, a patch instance with id 19:
+Spawn 1 instances, dump(0) now Total 51
+Counter: 52
+Batcher Size:46
+[6] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location bresenham.cpp:62
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = 0;
+for (unsigned int i = 0, end = line.size(); i != line.size(); i++) 
+    printf("%d %d\n", line[i].first, line[i].second);
+
+
+[6] BasicTester, a patch instance with id 20:
+Spawn 1 instances, dump(0) now Total 52
+Counter: 53
+Batcher Size:47
+[6] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location bresenham.cpp:62
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = (0);
+for (unsigned int i = 0, end = line.size(); i != line.size(); i++) 
+    printf("%d %d\n", line[i].first, line[i].second);
+
+
+[6] BasicTester, a patch instance with id 21:
+Spawn 1 instances, dump(0) now Total 53
+Counter: 54
+Batcher Size:48
+[6] Preprocess the following candidate with CondTester:
+Priority -3.95243
+At location bresenham.cpp:44
+--Src File: bresenham.cpp
+Fragment 0:
+if (!(__abst_hole(y, x, ystep, steep, x1, x0, y0, y1, deltax, deltay, a)))
+    error = error + deltaerr;
+
+
+[6] CondTester, a patch instance with id 30:
+Spawn 1 instances, dump(0) now Total 54
+Counter: 55
+Batcher Size:49
+[6] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+--this->current;
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[6] BasicTester, a patch instance with id 22:
+Spawn 1 instances, dump(0) now Total 55
+Counter: 56
+Batcher Size:50
+[6] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+--this->_M_current;
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[6] BasicTester, a patch instance with id 23:
+Spawn 1 instances, dump(0) now Total 56
+Counter: 57
+Batcher Size:51
+[6] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+throw;
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[6] BasicTester, a patch instance with id 24:
+Spawn 1 instances, dump(0) now Total 57
+Counter: 58
+Batcher Size:52
+[6] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+++this->_M_impl._M_finish;
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[6] BasicTester, a patch instance with id 25:
+Spawn 1 instances, dump(0) now Total 58
+Counter: 59
+Batcher Size:53
+[6] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+--this->_M_impl._M_finish;
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[6] BasicTester, a patch instance with id 26:
+Spawn 1 instances, dump(0) now Total 59
+a batched test job starts!
+The number of explored templates: 28
+The number of explored templates: 29
+The number of explored templates: 30
+The number of explored templates: 31
+The number of explored templates: 37
+The number of explored templates: 38
+The number of explored templates: 39
+The number of explored templates: 40
+The number of explored templates: 41
+The number of explored templates: 42
+build time: 1
+Merged code building failed! Going to build saperately!
+build time: 0
+[7] StringConstTester, Testing instance id 0:
+build time: 0
+Single building for Tester 0x46adc40 id 0 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 1 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 2 failed as well!
+build time: 1
+[9] CondTester, Testing instance id 25:
+build time: 1
+Single building for Tester 0x46adc40 id 22 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 23 failed as well!
+build time: 1
+[13] BasicTester, Testing instance id 24:
+terminate called without an active exception
+Aborted (core dumped)
+build time: 0
+Single building for Tester 0x46adc40 id 25 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 26 failed as well!
+Counter: 60
+Batcher Size:44
+[14] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_deallocate(this->_M_impl._M_start, this->_M_impl._M_end_of_storage - this->_M_impl._M_start);
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[14] BasicTester, a patch instance with id 27:
+Spawn 1 instances, dump(0) now Total 60
+Counter: 61
+Batcher Size:45
+[14] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+_Alloc_traits::destroy(this->_M_impl, this->_M_impl._M_finish);
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[14] BasicTester, a patch instance with id 28:
+Spawn 1 instances, dump(0) now Total 61
+Counter: 62
+Batcher Size:46
+[14] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_deallocate();
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[14] BasicTester, a patch instance with id 29:
+Spawn 1 instances, dump(0) now Total 62
+Counter: 63
+Batcher Size:47
+[14] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+_M_deallocate(this->_M_impl._M_start, this->_M_impl._M_end_of_storage - this->_M_impl._M_start);
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[14] BasicTester, a patch instance with id 30:
+Spawn 1 instances, dump(0) now Total 63
+Counter: 64
+Batcher Size:48
+[14] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+std::_Destroy(this->_M_impl._M_start, this->_M_impl._M_finish, _M_get_Tp_allocator());
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[14] BasicTester, a patch instance with id 31:
+Spawn 1 instances, dump(0) now Total 64
+Counter: 65
+Batcher Size:49
+[14] Preprocess the following candidate with BasicTester:
+Priority -4.15446
+At location bresenham.cpp:28
+--Src File: bresenham.cpp
+Fragment 0:
+double deltay = abs(y1 - y0);
+
+
+[14] BasicTester, a patch instance with id 32:
+Spawn 1 instances, dump(0) now Total 65
+Counter: 66
+Batcher Size:50
+[14] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_end_of_storage = __q + _S_nword(__n);
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[14] BasicTester, a patch instance with id 33:
+Spawn 1 instances, dump(0) now Total 66
+Counter: 67
+Batcher Size:51
+[14] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_finish = std::copy(__position, end(), __i);
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[14] BasicTester, a patch instance with id 34:
+Spawn 1 instances, dump(0) now Total 67
+Counter: 68
+Batcher Size:52
+[14] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_finish = this->_M_impl._M_start;
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[14] BasicTester, a patch instance with id 35:
+Spawn 1 instances, dump(0) now Total 68
+Counter: 69
+Batcher Size:53
+[14] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_end_of_storage = this->_M_impl._M_finish;
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[14] BasicTester, a patch instance with id 36:
+Spawn 1 instances, dump(0) now Total 69
+Counter: 70
+Batcher Size:54
+[14] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_finish = __tmp + __old_size;
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[14] BasicTester, a patch instance with id 37:
+Spawn 1 instances, dump(0) now Total 70
+a batched test job starts!
+The number of explored templates: 43
+The number of explored templates: 44
+The number of explored templates: 45
+The number of explored templates: 46
+The number of explored templates: 47
+The number of explored templates: 48
+The number of explored templates: 49
+The number of explored templates: 50
+The number of explored templates: 51
+The number of explored templates: 52
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 0
+Single building for Tester 0x46adc40 id 27 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 28 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 29 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 30 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 31 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 33 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 34 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 35 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 36 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 37 failed as well!
+Counter: 71
+Batcher Size:45
+[16] Preprocess the following candidate with BasicTester:
+Priority -4.29587
+At location bresenham.cpp:60
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = 0;
+buggy(x, y, line);
+
+
+[16] BasicTester, a patch instance with id 38:
+Spawn 1 instances, dump(0) now Total 71
+Counter: 72
+Batcher Size:46
+[16] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_finish = std::__uninitialized_copy_a(__mid, __last, this->_M_impl._M_finish, _M_get_Tp_allocator());
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[16] BasicTester, a patch instance with id 39:
+Spawn 1 instances, dump(0) now Total 72
+Counter: 73
+Batcher Size:47
+[16] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_finish = std::__uninitialized_fill_n_a(this->_M_impl._M_start, __n, __value, _M_get_Tp_allocator());
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[16] BasicTester, a patch instance with id 40:
+Spawn 1 instances, dump(0) now Total 73
+Counter: 74
+Batcher Size:48
+[16] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_finish = std::__uninitialized_copy_a(__x.begin(), __x.end(), this->_M_impl._M_start, _M_get_Tp_allocator());
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[16] BasicTester, a patch instance with id 41:
+Spawn 1 instances, dump(0) now Total 74
+Counter: 75
+Batcher Size:49
+[16] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_finish = std::__uninitialized_copy_a(__first, __last, this->_M_impl._M_start, _M_get_Tp_allocator());
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[16] BasicTester, a patch instance with id 42:
+Spawn 1 instances, dump(0) now Total 75
+Counter: 76
+Batcher Size:50
+[16] Preprocess the following candidate with BasicTester:
+Priority -4.29587
+At location bresenham.cpp:60
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = (0);
+buggy(x, y, line);
+
+
+[16] BasicTester, a patch instance with id 43:
+Spawn 1 instances, dump(0) now Total 76
+Counter: 77
+Batcher Size:51
+[16] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location bresenham.cpp:62
+--Src File: bresenham.cpp
+Fragment 0:
+if (this->_M_offset++ == int(_S_word_bit) - 1) {
+    this->_M_offset = 0;
+    ++this->_M_p;
+}
+for (unsigned int i = 0, end = line.size(); i != line.size(); i++) 
+    printf("%d %d\n", line[i].first, line[i].second);
+
+
+[16] BasicTester, a patch instance with id 44:
+Spawn 1 instances, dump(0) now Total 77
+Counter: 78
+Batcher Size:52
+[16] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+++this->iter;
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[16] BasicTester, a patch instance with id 45:
+Spawn 1 instances, dump(0) now Total 78
+Counter: 79
+Batcher Size:53
+[16] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+++this->_M_current;
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[16] BasicTester, a patch instance with id 46:
+Spawn 1 instances, dump(0) now Total 79
+Counter: 80
+Batcher Size:54
+[16] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+++this->current;
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[16] BasicTester, a patch instance with id 47:
+Spawn 1 instances, dump(0) now Total 80
+Counter: 81
+Batcher Size:55
+[16] Preprocess the following candidate with BasicTester:
+Priority -4.31608
+At location bresenham.cpp:59
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = 0;
+DiscreteLine line;
+
+
+[16] BasicTester, a patch instance with id 48:
+Spawn 1 instances, dump(0) now Total 81
+Counter: 82
+Batcher Size:56
+[16] Preprocess the following candidate with BasicTester:
+Priority -4.31608
+At location bresenham.cpp:59
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = (0);
+DiscreteLine line;
+
+
+[16] BasicTester, a patch instance with id 49:
+Spawn 1 instances, dump(0) now Total 82
+Counter: 83
+Batcher Size:57
+[16] Preprocess the following candidate with BasicTester:
+Priority -4.11405
+At location bresenham.cpp:30
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = 0;
+float deltaerr = deltay / deltax;
+
+
+[16] BasicTester, a patch instance with id 50:
+Spawn 1 instances, dump(0) now Total 83
+Counter: 84
+Batcher Size:58
+[16] Preprocess the following candidate with BasicTester:
+Priority -4.11405
+At location bresenham.cpp:30
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = (0);
+float deltaerr = deltay / deltax;
+
+
+[16] BasicTester, a patch instance with id 51:
+Spawn 1 instances, dump(0) now Total 84
+Counter: 85
+Batcher Size:59
+[16] Preprocess the following candidate with BasicTester:
+Priority -4.33628
+At location bresenham.cpp:58
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = 0;
+fclose(f);
+
+
+[16] BasicTester, a patch instance with id 52:
+Spawn 1 instances, dump(0) now Total 85
+Counter: 86
+Batcher Size:60
+[16] Preprocess the following candidate with BasicTester:
+Priority -4.33628
+At location bresenham.cpp:58
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = (0);
+fclose(f);
+
+
+[16] BasicTester, a patch instance with id 53:
+Spawn 1 instances, dump(0) now Total 86
+Counter: 87
+Batcher Size:61
+[16] Preprocess the following candidate with BasicTester:
+Priority -4.05344
+At location bresenham.cpp:33
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    ystep = (deltay);
+}
+
+
+[16] BasicTester, a patch instance with id 54:
+Spawn 1 instances, dump(0) now Total 87
+Counter: 88
+Batcher Size:62
+[16] Preprocess the following candidate with BasicTester:
+Priority -4.05344
+At location bresenham.cpp:33
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    ystep = (ystep);
+}
+
+
+[16] BasicTester, a patch instance with id 55:
+Spawn 1 instances, dump(0) now Total 88
+Counter: 89
+Batcher Size:63
+[16] Preprocess the following candidate with BasicTester:
+Priority -4.05344
+At location bresenham.cpp:33
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    ystep = (deltax);
+}
+
+
+[16] BasicTester, a patch instance with id 56:
+Spawn 1 instances, dump(0) now Total 89
+Counter: 90
+Batcher Size:64
+[16] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+--this->_M_p;
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[16] BasicTester, a patch instance with id 57:
+Spawn 1 instances, dump(0) now Total 90
+Counter: 91
+Batcher Size:65
+[16] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location bresenham.cpp:62
+--Src File: bresenham.cpp
+Fragment 0:
+buggy(x, y, line);
+for (unsigned int i = 0, end = line.size(); i != line.size(); i++) 
+    printf("%d %d\n", line[i].first, line[i].second);
+
+
+[16] BasicTester, a patch instance with id 58:
+Spawn 1 instances, dump(0) now Total 91
+Counter: 92
+Batcher Size:66
+[16] Preprocess the following candidate with CondTester:
+Priority -4.21506
+At location bresenham.cpp:16
+--Src File: bresenham.cpp
+Fragment 0:
+if (!(__abst_hole(steep, x1, y1, x0, y0, a)))
+    if (steep) {
+        a = x0;
+        x0 = y0;
+        y0 = a;
+        a = x1;
+        x1 = y1;
+        y1 = a;
+    }
+
+
+[16] CondTester, a patch instance with id 31:
+Spawn 1 instances, dump(0) now Total 92
+Counter: 93
+Batcher Size:67
+[16] Preprocess the following candidate with BasicTester:
+Priority -4.29587
+At location bresenham.cpp:60
+--Src File: bresenham.cpp
+Fragment 0:
+if (this->_M_offset++ == int(_S_word_bit) - 1) {
+    this->_M_offset = 0;
+    ++this->_M_p;
+}
+buggy(x, y, line);
+
+
+[16] BasicTester, a patch instance with id 59:
+Spawn 1 instances, dump(0) now Total 93
+Counter: 94
+Batcher Size:68
+[16] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+++this->_M_p;
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[16] BasicTester, a patch instance with id 60:
+Spawn 1 instances, dump(0) now Total 94
+Counter: 95
+Batcher Size:69
+[16] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_erase_at_end(begin());
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[16] BasicTester, a patch instance with id 61:
+Spawn 1 instances, dump(0) now Total 95
+a batched test job starts!
+The number of explored templates: 53
+The number of explored templates: 54
+The number of explored templates: 55
+The number of explored templates: 56
+The number of explored templates: 57
+The number of explored templates: 58
+The number of explored templates: 59
+The number of explored templates: 60
+The number of explored templates: 61
+The number of explored templates: 62
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 1
+Single building for Tester 0x46adc40 id 39 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 40 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 41 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 42 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 45 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 46 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 47 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 57 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 60 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 61 failed as well!
+Counter: 96
+Batcher Size:60
+[19] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_erase_at_end(this->_M_impl._M_start);
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[19] BasicTester, a patch instance with id 62:
+Spawn 1 instances, dump(0) now Total 96
+Counter: 97
+Batcher Size:61
+[19] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_bump_down();
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[19] BasicTester, a patch instance with id 63:
+Spawn 1 instances, dump(0) now Total 97
+Counter: 98
+Batcher Size:62
+[19] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_bump_up();
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[19] BasicTester, a patch instance with id 64:
+Spawn 1 instances, dump(0) now Total 98
+Counter: 99
+Batcher Size:63
+[19] Preprocess the following candidate with BasicTester:
+Priority -4.31608
+At location bresenham.cpp:59
+--Src File: bresenham.cpp
+Fragment 0:
+if (this->_M_offset++ == int(_S_word_bit) - 1) {
+    this->_M_offset = 0;
+    ++this->_M_p;
+}
+DiscreteLine line;
+
+
+[19] BasicTester, a patch instance with id 65:
+Spawn 1 instances, dump(0) now Total 99
+Counter: 100
+Batcher Size:64
+[19] Preprocess the following candidate with BasicTester:
+Priority -4.11405
+At location bresenham.cpp:30
+--Src File: bresenham.cpp
+Fragment 0:
+if (this->_M_offset++ == int(_S_word_bit) - 1) {
+    this->_M_offset = 0;
+    ++this->_M_p;
+}
+float deltaerr = deltay / deltax;
+
+
+[19] BasicTester, a patch instance with id 66:
+Spawn 1 instances, dump(0) now Total 100
+Counter: 101
+Batcher Size:65
+[19] Preprocess the following candidate with BasicTester:
+Priority -4.23527
+At location bresenham.cpp:15
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = 0;
+short a;
+
+
+[19] BasicTester, a patch instance with id 67:
+Spawn 1 instances, dump(0) now Total 101
+Counter: 102
+Batcher Size:66
+[19] Preprocess the following candidate with BasicTester:
+Priority -4.23527
+At location bresenham.cpp:15
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = (0);
+short a;
+
+
+[19] BasicTester, a patch instance with id 68:
+Spawn 1 instances, dump(0) now Total 102
+Counter: 103
+Batcher Size:67
+[19] Preprocess the following candidate with BasicTester:
+Priority -4.33628
+At location bresenham.cpp:58
+--Src File: bresenham.cpp
+Fragment 0:
+if (this->_M_offset++ == int(_S_word_bit) - 1) {
+    this->_M_offset = 0;
+    ++this->_M_p;
+}
+fclose(f);
+
+
+[19] BasicTester, a patch instance with id 69:
+Spawn 1 instances, dump(0) now Total 103
+Counter: 104
+Batcher Size:68
+[19] Preprocess the following candidate with CondTester:
+Priority -4.35648
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+if ((__abst_hole(f, x, y, argv, argc)))
+    return 0;
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[19] CondTester, a patch instance with id 32:
+Spawn 1 instances, dump(0) now Total 104
+Counter: 105
+Batcher Size:69
+[19] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_finish = this->_M_copy_aligned(__x.begin(), __x.end(), begin());
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[19] BasicTester, a patch instance with id 70:
+Spawn 1 instances, dump(0) now Total 105
+Counter: 106
+Batcher Size:70
+[19] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_finish = std::__uninitialized_fill_n_a(this->_M_impl._M_finish, __n - this->size(), __val, _M_get_Tp_allocator());
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[19] BasicTester, a patch instance with id 71:
+Spawn 1 instances, dump(0) now Total 106
+Counter: 107
+Batcher Size:71
+[19] Preprocess the following candidate with BasicTester:
+Priority -4.25547
+At location bresenham.cpp:14
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = 0;
+bool steep = abs(y1 - y0) > abs(x1 - x0);
+
+
+[19] BasicTester, a patch instance with id 72:
+Spawn 1 instances, dump(0) now Total 107
+Counter: 108
+Batcher Size:72
+[19] Preprocess the following candidate with BasicTester:
+Priority -4.25547
+At location bresenham.cpp:14
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = (0);
+bool steep = abs(y1 - y0) > abs(x1 - x0);
+
+
+[19] BasicTester, a patch instance with id 73:
+Spawn 1 instances, dump(0) now Total 108
+Counter: 109
+Batcher Size:73
+[19] Preprocess the following candidate with BasicTester:
+Priority -4.27567
+At location bresenham.cpp:12
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = 0;
+short x0 = 0, y0 = 0;
+
+
+[19] BasicTester, a patch instance with id 74:
+Spawn 1 instances, dump(0) now Total 109
+Counter: 110
+Batcher Size:74
+[19] Preprocess the following candidate with BasicTester:
+Priority -4.27567
+At location bresenham.cpp:12
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = (0);
+short x0 = 0, y0 = 0;
+
+
+[19] BasicTester, a patch instance with id 75:
+Spawn 1 instances, dump(0) now Total 110
+Counter: 111
+Batcher Size:75
+[19] Preprocess the following candidate with CondTester:
+Priority -3.99283
+At location bresenham.cpp:40
+--Src File: bresenham.cpp
+Fragment 0:
+if ((__abst_hole(steep, y, x, x1, x0, y0, ystep, y1, deltax, deltay, a)))
+    return;
+if (steep)
+    line.push_back(std::make_pair(y, x));
+else
+    line.push_back(std::make_pair(x, y));
+
+
+[19] CondTester, a patch instance with id 33:
+Spawn 1 instances, dump(0) now Total 111
+Counter: 112
+Batcher Size:76
+[19] Preprocess the following candidate with CondTester:
+Priority -3.99283
+At location bresenham.cpp:40
+--Src File: bresenham.cpp
+Fragment 0:
+if ((__abst_hole(steep, y, x, x1, x0, y0, ystep, y1, deltax, deltay, a)))
+    break;
+if (steep)
+    line.push_back(std::make_pair(y, x));
+else
+    line.push_back(std::make_pair(x, y));
+
+
+[19] CondTester, a patch instance with id 34:
+Spawn 1 instances, dump(0) now Total 112
+Counter: 113
+Batcher Size:77
+[19] Preprocess the following candidate with BasicTester:
+Priority -4.23527
+At location bresenham.cpp:15
+--Src File: bresenham.cpp
+Fragment 0:
+if (this->_M_offset++ == int(_S_word_bit) - 1) {
+    this->_M_offset = 0;
+    ++this->_M_p;
+}
+short a;
+
+
+[19] BasicTester, a patch instance with id 76:
+Spawn 1 instances, dump(0) now Total 113
+Counter: 114
+Batcher Size:78
+[19] Preprocess the following candidate with CondTester:
+Priority -4.33628
+At location bresenham.cpp:58
+--Src File: bresenham.cpp
+Fragment 0:
+if ((__abst_hole(f, x, y, argv, argc)))
+    return 0;
+fclose(f);
+
+
+[19] CondTester, a patch instance with id 35:
+Spawn 1 instances, dump(0) now Total 114
+Counter: 115
+Batcher Size:79
+[19] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location bresenham.cpp:62
+--Src File: bresenham.cpp
+Fragment 0:
+if ((__abst_hole(x, y, f, argv, argc)))
+    return 0;
+for (unsigned int i = 0, end = line.size(); i != line.size(); i++) 
+    printf("%d %d\n", line[i].first, line[i].second);
+
+
+[19] CondTester, a patch instance with id 36:
+Spawn 1 instances, dump(0) now Total 115
+Counter: 116
+Batcher Size:80
+[19] Preprocess the following candidate with BasicTester:
+Priority -4.25547
+At location bresenham.cpp:14
+--Src File: bresenham.cpp
+Fragment 0:
+if (this->_M_offset++ == int(_S_word_bit) - 1) {
+    this->_M_offset = 0;
+    ++this->_M_p;
+}
+bool steep = abs(y1 - y0) > abs(x1 - x0);
+
+
+[19] BasicTester, a patch instance with id 77:
+Spawn 1 instances, dump(0) now Total 116
+Counter: 117
+Batcher Size:81
+[19] Preprocess the following candidate with BasicTester:
+Priority -4.23527
+At location bresenham.cpp:15
+--Src File: bresenham.cpp
+Fragment 0:
+double a;
+
+
+[19] BasicTester, a patch instance with id 78:
+Spawn 1 instances, dump(0) now Total 117
+Counter: 118
+Batcher Size:82
+[19] Preprocess the following candidate with BasicTester:
+Priority -4.27567
+At location bresenham.cpp:12
+--Src File: bresenham.cpp
+Fragment 0:
+if (this->_M_offset++ == int(_S_word_bit) - 1) {
+    this->_M_offset = 0;
+    ++this->_M_p;
+}
+short x0 = 0, y0 = 0;
+
+
+[19] BasicTester, a patch instance with id 79:
+Spawn 1 instances, dump(0) now Total 118
+Counter: 119
+Batcher Size:83
+[19] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_offset = (-1);
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[19] BasicTester, a patch instance with id 80:
+Spawn 1 instances, dump(0) now Total 119
+Counter: 120
+Batcher Size:84
+[19] Preprocess the following candidate with CondTester:
+Priority -4.29587
+At location bresenham.cpp:60
+--Src File: bresenham.cpp
+Fragment 0:
+if ((__abst_hole(x, y, f, argv, argc)))
+    return 0;
+buggy(x, y, line);
+
+
+[19] CondTester, a patch instance with id 37:
+Spawn 1 instances, dump(0) now Total 120
+Counter: 121
+Batcher Size:85
+[19] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_end_of_storage = __new_start + __len;
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[19] BasicTester, a patch instance with id 81:
+Spawn 1 instances, dump(0) now Total 121
+Counter: 122
+Batcher Size:86
+[19] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    --this->current;
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[19] BasicTester, a patch instance with id 82:
+Spawn 1 instances, dump(0) now Total 122
+Counter: 123
+Batcher Size:87
+[19] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    --this->_M_current;
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[19] BasicTester, a patch instance with id 83:
+Spawn 1 instances, dump(0) now Total 123
+Counter: 124
+Batcher Size:88
+[19] Preprocess the following candidate with CondTester:
+Priority -4.07364
+At location bresenham.cpp:32
+--Src File: bresenham.cpp
+Fragment 0:
+if ((__abst_hole(y1, y0, ystep, deltax, deltay, x1, x0, steep, a)))
+    return;
+if (y0 < y1)
+    ystep = 1;
+else
+    ystep = -1;
+
+
+[19] CondTester, a patch instance with id 38:
+Spawn 1 instances, dump(0) now Total 124
+Counter: 125
+Batcher Size:89
+[19] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    throw;
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[19] BasicTester, a patch instance with id 84:
+Spawn 1 instances, dump(0) now Total 125
+a batched test job starts!
+The number of explored templates: 74
+The number of explored templates: 86
+The number of explored templates: 98
+The number of explored templates: 99
+The number of explored templates: 100
+The number of explored templates: 101
+The number of explored templates: 102
+The number of explored templates: 103
+The number of explored templates: 104
+The number of explored templates: 105
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 1
+[20] CondTester, Testing instance id 13:
+build time: 0
+[21] CondTester, Testing instance id 18:
+build time: 1
+[23] CondTester, Testing instance id 19:
+build time: 1
+Single building for Tester 0x46adc40 id 3 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 4 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 6 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 80 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 82 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 83 failed as well!
+build time: 1
+[26] BasicTester, Testing instance id 84:
+terminate called without an active exception
+Aborted (core dumped)
+Counter: 126
+Batcher Size:80
+[26] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    ++this->_M_impl._M_finish;
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[26] BasicTester, a patch instance with id 85:
+Spawn 1 instances, dump(0) now Total 126
+Counter: 127
+Batcher Size:81
+[26] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    --this->_M_impl._M_finish;
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[26] BasicTester, a patch instance with id 86:
+Spawn 1 instances, dump(0) now Total 127
+Counter: 128
+Batcher Size:82
+[26] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_deallocate(this->_M_impl._M_start, this->_M_impl._M_end_of_storage - this->_M_impl._M_start);
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[26] BasicTester, a patch instance with id 87:
+Spawn 1 instances, dump(0) now Total 128
+Counter: 129
+Batcher Size:83
+[26] Preprocess the following candidate with CondTester:
+Priority -4.19486
+At location bresenham.cpp:21
+--Src File: bresenham.cpp
+Fragment 0:
+if ((__abst_hole(x1, x0, y1, a, y0, steep)))
+    return;
+if (x0 > x1) {
+    a = x0;
+    x0 = x1;
+    x1 = a;
+    a = y0;
+    y0 = y1;
+    y1 = a;
+}
+
+
+[26] CondTester, a patch instance with id 39:
+Spawn 1 instances, dump(0) now Total 129
+Counter: 130
+Batcher Size:84
+[26] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    std::_Destroy(this->_M_impl._M_start, this->_M_impl._M_finish, _M_get_Tp_allocator());
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[26] BasicTester, a patch instance with id 88:
+Spawn 1 instances, dump(0) now Total 130
+Counter: 131
+Batcher Size:85
+[26] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_deallocate();
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[26] BasicTester, a patch instance with id 89:
+Spawn 1 instances, dump(0) now Total 131
+Counter: 132
+Batcher Size:86
+[26] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    _Alloc_traits::destroy(this->_M_impl, this->_M_impl._M_finish);
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[26] BasicTester, a patch instance with id 90:
+Spawn 1 instances, dump(0) now Total 132
+Counter: 133
+Batcher Size:87
+[26] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    _M_deallocate(this->_M_impl._M_start, this->_M_impl._M_end_of_storage - this->_M_impl._M_start);
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[26] BasicTester, a patch instance with id 91:
+Spawn 1 instances, dump(0) now Total 133
+Counter: 134
+Batcher Size:88
+[26] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_impl._M_end_of_storage = __q + _S_nword(__n);
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[26] BasicTester, a patch instance with id 92:
+Spawn 1 instances, dump(0) now Total 134
+Counter: 135
+Batcher Size:89
+[26] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_impl._M_finish = std::copy(__position, end(), __i);
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[26] BasicTester, a patch instance with id 93:
+Spawn 1 instances, dump(0) now Total 135
+Counter: 136
+Batcher Size:90
+[26] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_impl._M_finish = this->_M_impl._M_start;
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[26] BasicTester, a patch instance with id 94:
+Spawn 1 instances, dump(0) now Total 136
+a batched test job starts!
+The number of explored templates: 106
+The number of explored templates: 107
+The number of explored templates: 108
+The number of explored templates: 109
+The number of explored templates: 110
+The number of explored templates: 111
+The number of explored templates: 112
+The number of explored templates: 113
+The number of explored templates: 114
+The number of explored templates: 115
+build time: 1
+Merged code building failed! Going to build saperately!
+build time: 0
+Single building for Tester 0x46adc40 id 85 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 86 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 87 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 88 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 89 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 90 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 91 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 92 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 93 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 94 failed as well!
+Counter: 137
+Batcher Size:81
+[30] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_impl._M_end_of_storage = this->_M_impl._M_finish;
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[30] BasicTester, a patch instance with id 95:
+Spawn 1 instances, dump(0) now Total 137
+Counter: 138
+Batcher Size:82
+[30] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_impl._M_finish = __tmp + __old_size;
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[30] BasicTester, a patch instance with id 96:
+Spawn 1 instances, dump(0) now Total 138
+Counter: 139
+Batcher Size:83
+[30] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_impl._M_finish = std::__uninitialized_fill_n_a(this->_M_impl._M_start, __n, __value, _M_get_Tp_allocator());
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[30] BasicTester, a patch instance with id 97:
+Spawn 1 instances, dump(0) now Total 139
+Counter: 140
+Batcher Size:84
+[30] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_impl._M_finish = std::__uninitialized_copy_a(__first, __last, this->_M_impl._M_start, _M_get_Tp_allocator());
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[30] BasicTester, a patch instance with id 98:
+Spawn 1 instances, dump(0) now Total 140
+Counter: 141
+Batcher Size:85
+[30] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_impl._M_finish = std::__uninitialized_copy_a(__x.begin(), __x.end(), this->_M_impl._M_start, _M_get_Tp_allocator());
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[30] BasicTester, a patch instance with id 99:
+Spawn 1 instances, dump(0) now Total 141
+Counter: 142
+Batcher Size:86
+[30] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_impl._M_finish = std::__uninitialized_copy_a(__mid, __last, this->_M_impl._M_finish, _M_get_Tp_allocator());
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[30] BasicTester, a patch instance with id 100:
+Spawn 1 instances, dump(0) now Total 142
+Counter: 143
+Batcher Size:87
+[30] Preprocess the following candidate with BasicTester:
+Priority -4.09385
+At location bresenham.cpp:31
+--Src File: bresenham.cpp
+Fragment 0:
+double ystep;
+
+
+[30] BasicTester, a patch instance with id 101:
+Spawn 1 instances, dump(0) now Total 143
+Counter: 144
+Batcher Size:88
+[30] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    ++this->iter;
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[30] BasicTester, a patch instance with id 102:
+Spawn 1 instances, dump(0) now Total 144
+Counter: 145
+Batcher Size:89
+[30] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    ++this->_M_current;
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[30] BasicTester, a patch instance with id 103:
+Spawn 1 instances, dump(0) now Total 145
+Counter: 146
+Batcher Size:90
+[30] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    ++this->current;
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[30] BasicTester, a patch instance with id 104:
+Spawn 1 instances, dump(0) now Total 146
+Counter: 147
+Batcher Size:91
+[30] Preprocess the following candidate with BasicTester:
+Priority -4.35648
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+fscanf((f), "%d %d\n", &x, &y);
+
+
+[30] BasicTester, a patch instance with id 105:
+Spawn 1 instances, dump(0) now Total 147
+Counter: 148
+Batcher Size:92
+[30] Preprocess the following candidate with BasicTester:
+Priority -4.15446
+At location bresenham.cpp:28
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = 0;
+int deltay = abs(y1 - y0);
+
+
+[30] BasicTester, a patch instance with id 106:
+Spawn 1 instances, dump(0) now Total 148
+The number of explored templates: 116
+build time: 0
+Single building for Tester 0x46adc40 id 106 failed as well!
+Counter: 149
+Batcher Size:92
+[30] Preprocess the following candidate with BasicTester:
+Priority -4.15446
+At location bresenham.cpp:28
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = (0);
+int deltay = abs(y1 - y0);
+
+
+[30] BasicTester, a patch instance with id 107:
+Spawn 1 instances, dump(0) now Total 149
+The number of explored templates: 117
+build time: 1
+Single building for Tester 0x46adc40 id 107 failed as well!
+Counter: 150
+Batcher Size:92
+[31] Preprocess the following candidate with BasicTester:
+Priority -4.17466
+At location bresenham.cpp:27
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = 0;
+int deltax = x1 - x0;
+
+
+[31] BasicTester, a patch instance with id 108:
+Spawn 1 instances, dump(0) now Total 150
+The number of explored templates: 118
+build time: 0
+Single building for Tester 0x46adc40 id 108 failed as well!
+Counter: 151
+Batcher Size:92
+[31] Preprocess the following candidate with BasicTester:
+Priority -4.17466
+At location bresenham.cpp:27
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = (0);
+int deltax = x1 - x0;
+
+
+[31] BasicTester, a patch instance with id 109:
+Spawn 1 instances, dump(0) now Total 151
+The number of explored templates: 119
+build time: 0
+Single building for Tester 0x46adc40 id 109 failed as well!
+Counter: 152
+Batcher Size:92
+[31] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    --this->_M_p;
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[31] BasicTester, a patch instance with id 110:
+Spawn 1 instances, dump(0) now Total 152
+a batched test job starts!
+The number of explored templates: 120
+The number of explored templates: 121
+The number of explored templates: 122
+The number of explored templates: 123
+The number of explored templates: 124
+The number of explored templates: 125
+The number of explored templates: 126
+The number of explored templates: 127
+The number of explored templates: 128
+The number of explored templates: 129
+build time: 1
+Merged code building failed! Going to build saperately!
+build time: 0
+Single building for Tester 0x46adc40 id 95 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 96 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 97 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 98 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 99 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 100 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 102 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 103 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 104 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 110 failed as well!
+Counter: 153
+Batcher Size:83
+[35] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+--this->_M_current;
+int x, y;
+
+
+[35] BasicTester, a patch instance with id 111:
+Spawn 1 instances, dump(0) now Total 153
+The number of explored templates: 130
+build time: 0
+Single building for Tester 0x46adc40 id 111 failed as well!
+Counter: 154
+Batcher Size:83
+[35] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+--this->current;
+int x, y;
+
+
+[35] BasicTester, a patch instance with id 112:
+Spawn 1 instances, dump(0) now Total 154
+The number of explored templates: 131
+build time: 0
+Single building for Tester 0x46adc40 id 112 failed as well!
+Counter: 155
+Batcher Size:83
+[35] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+throw;
+int x, y;
+
+
+[35] BasicTester, a patch instance with id 113:
+Spawn 1 instances, dump(0) now Total 155
+The number of explored templates: 132
+build time: 1
+[36] BasicTester, Testing instance id 113:
+terminate called without an active exception
+Aborted (core dumped)
+Counter: 156
+Batcher Size:83
+[36] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+--this->_M_impl._M_finish;
+int x, y;
+
+
+[36] BasicTester, a patch instance with id 114:
+Spawn 1 instances, dump(0) now Total 156
+The number of explored templates: 133
+build time: 1
+Single building for Tester 0x46adc40 id 114 failed as well!
+Counter: 157
+Batcher Size:83
+[37] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+++this->_M_impl._M_finish;
+int x, y;
+
+
+[37] BasicTester, a patch instance with id 115:
+Spawn 1 instances, dump(0) now Total 157
+The number of explored templates: 134
+build time: 0
+Single building for Tester 0x46adc40 id 115 failed as well!
+Counter: 158
+Batcher Size:83
+[37] Preprocess the following candidate with BasicTester:
+Priority -4.09385
+At location bresenham.cpp:31
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = 0;
+int ystep;
+
+
+[37] BasicTester, a patch instance with id 116:
+Spawn 1 instances, dump(0) now Total 158
+The number of explored templates: 135
+build time: 1
+Single building for Tester 0x46adc40 id 116 failed as well!
+Counter: 159
+Batcher Size:83
+[38] Preprocess the following candidate with BasicTester:
+Priority -4.09385
+At location bresenham.cpp:31
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = (0);
+int ystep;
+
+
+[38] BasicTester, a patch instance with id 117:
+Spawn 1 instances, dump(0) now Total 159
+The number of explored templates: 136
+build time: 0
+Single building for Tester 0x46adc40 id 117 failed as well!
+Counter: 160
+Batcher Size:83
+[38] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_deallocate(this->_M_impl._M_start, this->_M_impl._M_end_of_storage - this->_M_impl._M_start);
+int x, y;
+
+
+[38] BasicTester, a patch instance with id 118:
+Spawn 1 instances, dump(0) now Total 160
+The number of explored templates: 137
+build time: 0
+Single building for Tester 0x46adc40 id 118 failed as well!
+Counter: 161
+Batcher Size:83
+[38] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_deallocate();
+int x, y;
+
+
+[38] BasicTester, a patch instance with id 119:
+Spawn 1 instances, dump(0) now Total 161
+The number of explored templates: 138
+build time: 1
+Single building for Tester 0x46adc40 id 119 failed as well!
+Counter: 162
+Batcher Size:83
+[39] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+std::_Destroy(this->_M_impl._M_start, this->_M_impl._M_finish, _M_get_Tp_allocator());
+int x, y;
+
+
+[39] BasicTester, a patch instance with id 120:
+Spawn 1 instances, dump(0) now Total 162
+The number of explored templates: 139
+build time: 0
+Single building for Tester 0x46adc40 id 120 failed as well!
+Counter: 163
+Batcher Size:83
+[39] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+_Alloc_traits::destroy(this->_M_impl, this->_M_impl._M_finish);
+int x, y;
+
+
+[39] BasicTester, a patch instance with id 121:
+Spawn 1 instances, dump(0) now Total 163
+The number of explored templates: 140
+build time: 1
+Single building for Tester 0x46adc40 id 121 failed as well!
+Counter: 164
+Batcher Size:83
+[40] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+_M_deallocate(this->_M_impl._M_start, this->_M_impl._M_end_of_storage - this->_M_impl._M_start);
+int x, y;
+
+
+[40] BasicTester, a patch instance with id 122:
+Spawn 1 instances, dump(0) now Total 164
+The number of explored templates: 141
+build time: 0
+Single building for Tester 0x46adc40 id 122 failed as well!
+Counter: 165
+Batcher Size:83
+[40] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    ++this->_M_p;
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[40] BasicTester, a patch instance with id 123:
+Spawn 1 instances, dump(0) now Total 165
+Counter: 166
+Batcher Size:84
+[40] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_erase_at_end(this->_M_impl._M_start);
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[40] BasicTester, a patch instance with id 124:
+Spawn 1 instances, dump(0) now Total 166
+Counter: 167
+Batcher Size:85
+[40] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_erase_at_end(begin());
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[40] BasicTester, a patch instance with id 125:
+Spawn 1 instances, dump(0) now Total 167
+Counter: 168
+Batcher Size:86
+[40] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_bump_down();
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[40] BasicTester, a patch instance with id 126:
+Spawn 1 instances, dump(0) now Total 168
+Counter: 169
+Batcher Size:87
+[40] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_bump_up();
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[40] BasicTester, a patch instance with id 127:
+Spawn 1 instances, dump(0) now Total 169
+Counter: 170
+Batcher Size:88
+[40] Preprocess the following candidate with BasicTester:
+Priority -4.05344
+At location bresenham.cpp:33
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_offset = 0;
+    ystep = 1;
+}
+
+
+[40] BasicTester, a patch instance with id 128:
+Spawn 1 instances, dump(0) now Total 170
+Counter: 171
+Batcher Size:89
+[40] Preprocess the following candidate with BasicTester:
+Priority -4.05344
+At location bresenham.cpp:33
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_offset = (0);
+    ystep = 1;
+}
+
+
+[40] BasicTester, a patch instance with id 129:
+Spawn 1 instances, dump(0) now Total 171
+Counter: 172
+Batcher Size:90
+[40] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_end_of_storage = __q + _S_nword(__n);
+int x, y;
+
+
+[40] BasicTester, a patch instance with id 130:
+Spawn 1 instances, dump(0) now Total 172
+The number of explored templates: 142
+build time: 0
+Single building for Tester 0x46adc40 id 130 failed as well!
+Counter: 173
+Batcher Size:90
+[40] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_finish = std::copy(__position, end(), __i);
+int x, y;
+
+
+[40] BasicTester, a patch instance with id 131:
+Spawn 1 instances, dump(0) now Total 173
+The number of explored templates: 143
+build time: 1
+Single building for Tester 0x46adc40 id 131 failed as well!
+Counter: 174
+Batcher Size:90
+[41] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_finish = this->_M_impl._M_start;
+int x, y;
+
+
+[41] BasicTester, a patch instance with id 132:
+Spawn 1 instances, dump(0) now Total 174
+The number of explored templates: 144
+build time: 0
+Single building for Tester 0x46adc40 id 132 failed as well!
+Counter: 175
+Batcher Size:90
+[41] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_end_of_storage = this->_M_impl._M_finish;
+int x, y;
+
+
+[41] BasicTester, a patch instance with id 133:
+Spawn 1 instances, dump(0) now Total 175
+The number of explored templates: 145
+build time: 1
+Single building for Tester 0x46adc40 id 133 failed as well!
+Counter: 176
+Batcher Size:90
+[42] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_finish = __tmp + __old_size;
+int x, y;
+
+
+[42] BasicTester, a patch instance with id 134:
+Spawn 1 instances, dump(0) now Total 176
+The number of explored templates: 146
+build time: 0
+Single building for Tester 0x46adc40 id 134 failed as well!
+Counter: 177
+Batcher Size:90
+[42] Preprocess the following candidate with BasicTester:
+Priority -4.15446
+At location bresenham.cpp:28
+--Src File: bresenham.cpp
+Fragment 0:
+if (this->_M_offset++ == int(_S_word_bit) - 1) {
+    this->_M_offset = 0;
+    ++this->_M_p;
+}
+int deltay = abs(y1 - y0);
+
+
+[42] BasicTester, a patch instance with id 135:
+Spawn 1 instances, dump(0) now Total 177
+Counter: 178
+Batcher Size:91
+[42] Preprocess the following candidate with CondTester:
+Priority -4.39689
+At location bresenham.cpp:55
+--Src File: bresenham.cpp
+Fragment 0:
+if ((__abst_hole(argv, argc)))
+    return 0;
+FILE *f = fopen(argv[1], "r");
+
+
+[42] CondTester, a patch instance with id 40:
+Spawn 1 instances, dump(0) now Total 178
+Counter: 179
+Batcher Size:92
+[42] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_finish = std::__uninitialized_copy_a(__x.begin(), __x.end(), this->_M_impl._M_start, _M_get_Tp_allocator());
+int x, y;
+
+
+[42] BasicTester, a patch instance with id 136:
+Spawn 1 instances, dump(0) now Total 179
+The number of explored templates: 147
+build time: 1
+Single building for Tester 0x46adc40 id 136 failed as well!
+Counter: 180
+Batcher Size:92
+[43] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_finish = std::__uninitialized_fill_n_a(this->_M_impl._M_start, __n, __value, _M_get_Tp_allocator());
+int x, y;
+
+
+[43] BasicTester, a patch instance with id 137:
+Spawn 1 instances, dump(0) now Total 180
+The number of explored templates: 148
+build time: 0
+Single building for Tester 0x46adc40 id 137 failed as well!
+Counter: 181
+Batcher Size:92
+[43] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_finish = std::__uninitialized_copy_a(__first, __last, this->_M_impl._M_start, _M_get_Tp_allocator());
+int x, y;
+
+
+[43] BasicTester, a patch instance with id 138:
+Spawn 1 instances, dump(0) now Total 181
+The number of explored templates: 149
+build time: 0
+Single building for Tester 0x46adc40 id 138 failed as well!
+Counter: 182
+Batcher Size:92
+[43] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_finish = std::__uninitialized_copy_a(__mid, __last, this->_M_impl._M_finish, _M_get_Tp_allocator());
+int x, y;
+
+
+[43] BasicTester, a patch instance with id 139:
+Spawn 1 instances, dump(0) now Total 182
+The number of explored templates: 150
+build time: 1
+Single building for Tester 0x46adc40 id 139 failed as well!
+Counter: 183
+Batcher Size:92
+[44] Preprocess the following candidate with BasicTester:
+Priority -4.17466
+At location bresenham.cpp:27
+--Src File: bresenham.cpp
+Fragment 0:
+if (this->_M_offset++ == int(_S_word_bit) - 1) {
+    this->_M_offset = 0;
+    ++this->_M_p;
+}
+int deltax = x1 - x0;
+
+
+[44] BasicTester, a patch instance with id 140:
+Spawn 1 instances, dump(0) now Total 183
+Counter: 184
+Batcher Size:93
+[44] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+++this->current;
+int x, y;
+
+
+[44] BasicTester, a patch instance with id 141:
+Spawn 1 instances, dump(0) now Total 184
+The number of explored templates: 151
+build time: 0
+Single building for Tester 0x46adc40 id 141 failed as well!
+Counter: 185
+Batcher Size:93
+[44] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+++this->iter;
+int x, y;
+
+
+[44] BasicTester, a patch instance with id 142:
+Spawn 1 instances, dump(0) now Total 185
+The number of explored templates: 152
+build time: 1
+Single building for Tester 0x46adc40 id 142 failed as well!
+Counter: 186
+Batcher Size:93
+[45] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+++this->_M_current;
+int x, y;
+
+
+[45] BasicTester, a patch instance with id 143:
+Spawn 1 instances, dump(0) now Total 186
+The number of explored templates: 153
+build time: 0
+Single building for Tester 0x46adc40 id 143 failed as well!
+Counter: 187
+Batcher Size:93
+[45] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_impl._M_finish = this->_M_copy_aligned(__x.begin(), __x.end(), begin());
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[45] BasicTester, a patch instance with id 144:
+Spawn 1 instances, dump(0) now Total 187
+Counter: 188
+Batcher Size:94
+[45] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location bresenham.cpp:43
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    this->_M_impl._M_finish = std::__uninitialized_fill_n_a(this->_M_impl._M_finish, __n - this->size(), __val, _M_get_Tp_allocator());
+    line.push_back(std::make_pair(x, y));
+}
+
+
+[45] BasicTester, a patch instance with id 145:
+Spawn 1 instances, dump(0) now Total 188
+Counter: 189
+Batcher Size:95
+[45] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:16
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_offset = (-1);
+if (steep) {
+    a = x0;
+    x0 = y0;
+    y0 = a;
+    a = x1;
+    x1 = y1;
+    y1 = a;
+}
+
+
+[45] BasicTester, a patch instance with id 146:
+Spawn 1 instances, dump(0) now Total 189
+Counter: 190
+Batcher Size:96
+[45] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+--this->_M_p;
+int x, y;
+
+
+[45] BasicTester, a patch instance with id 147:
+Spawn 1 instances, dump(0) now Total 190
+The number of explored templates: 154
+build time: 0
+Single building for Tester 0x46adc40 id 147 failed as well!
+Counter: 191
+Batcher Size:96
+[45] Preprocess the following candidate with BasicTester:
+Priority -4.09385
+At location bresenham.cpp:31
+--Src File: bresenham.cpp
+Fragment 0:
+if (this->_M_offset++ == int(_S_word_bit) - 1) {
+    this->_M_offset = 0;
+    ++this->_M_p;
+}
+int ystep;
+
+
+[45] BasicTester, a patch instance with id 148:
+Spawn 1 instances, dump(0) now Total 191
+Counter: 192
+Batcher Size:97
+[45] Preprocess the following candidate with BasicTester:
+Priority -4.05344
+At location bresenham.cpp:33
+--Src File: bresenham.cpp
+Fragment 0:
+{
+    if (this->_M_offset++ == int(_S_word_bit) - 1) {
+        this->_M_offset = 0;
+        ++this->_M_p;
+    }
+    ystep = 1;
+}
+
+
+[45] BasicTester, a patch instance with id 149:
+Spawn 1 instances, dump(0) now Total 192
+Counter: 193
+Batcher Size:98
+[45] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+++this->_M_p;
+int x, y;
+
+
+[45] BasicTester, a patch instance with id 150:
+Spawn 1 instances, dump(0) now Total 193
+The number of explored templates: 155
+build time: 1
+Single building for Tester 0x46adc40 id 150 failed as well!
+Counter: 194
+Batcher Size:98
+[46] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_erase_at_end(this->_M_impl._M_start);
+int x, y;
+
+
+[46] BasicTester, a patch instance with id 151:
+Spawn 1 instances, dump(0) now Total 194
+The number of explored templates: 156
+build time: 0
+Single building for Tester 0x46adc40 id 151 failed as well!
+Counter: 195
+Batcher Size:98
+[46] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_erase_at_end(begin());
+int x, y;
+
+
+[46] BasicTester, a patch instance with id 152:
+Spawn 1 instances, dump(0) now Total 195
+The number of explored templates: 157
+build time: 1
+Single building for Tester 0x46adc40 id 152 failed as well!
+Counter: 196
+Batcher Size:98
+[47] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_bump_up();
+int x, y;
+
+
+[47] BasicTester, a patch instance with id 153:
+Spawn 1 instances, dump(0) now Total 196
+The number of explored templates: 158
+build time: 0
+Single building for Tester 0x46adc40 id 153 failed as well!
+Counter: 197
+Batcher Size:98
+[47] Preprocess the following candidate with BasicTester:
+Priority -4.37669
+At location bresenham.cpp:56
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_bump_down();
+int x, y;
+
+
+[47] BasicTester, a patch instance with id 154:
+Spawn 1 instances, dump(0) now Total 197
+The number of explored templates: 159
+build time: 0
+Single building for Tester 0x46adc40 id 154 failed as well!
+Counter: 198
+Batcher Size:98
+[47] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:57
+--Src File: bresenham.cpp
+Fragment 0:
+this->_M_impl._M_end_of_storage = __q + _S_nword(__len);
+fscanf(f, "%d %d\n", &x, &y);
+
+
+[47] BasicTester, a patch instance with id 155:
+Spawn 1 instances, dump(0) now Total 198
+Counter: 199
+Batcher Size:99
+[47] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location bresenham.cpp:16
+--Src File: bresenham.cpp
+Fragment 0:
+--this->current;
+if (steep) {
+    a = x0;
+    x0 = y0;
+    y0 = a;
+    a = x1;
+    x1 = y1;
+    y1 = a;
+}
+
+
+[47] BasicTester, a patch instance with id 156:
+Spawn 1 instances, dump(0) now Total 199
+Going to sync the batch tester, clear all existing tasks!
+a batched test job starts!
+The number of explored templates: 160
+The number of explored templates: 161
+The number of explored templates: 162
+build time: 1
+Merged code building failed! Going to build saperately!
+build time: 0
+Single building for Tester 0x46adc40 id 74 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 75 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 79 failed as well!
+a batched test job starts!
+The number of explored templates: 163
+The number of explored templates: 164
+The number of explored templates: 165
+The number of explored templates: 166
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 1
+[50] BasicTester, Testing instance id 11:
+build time: 0
+Single building for Tester 0x46adc40 id 72 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 73 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 77 failed as well!
+a batched test job starts!
+The number of explored templates: 167
+The number of explored templates: 168
+The number of explored templates: 169
+The number of explored templates: 170
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 0
+Single building for Tester 0x46adc40 id 67 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 68 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 76 failed as well!
+build time: 1
+[53] BasicTester, Testing instance id 78:
+a batched test job starts!
+The number of explored templates: 177
+The number of explored templates: 184
+The number of explored templates: 185
+The number of explored templates: 186
+The number of explored templates: 187
+The number of explored templates: 194
+The number of explored templates: 195
+The number of explored templates: 196
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 0
+[53] CondTester, Testing instance id 22:
+build time: 1
+[54] CondTester, Testing instance id 23:
+build time: 0
+Single building for Tester 0x46adc40 id 12 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 13 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 18 failed as well!
+build time: 0
+[55] CondTester, Testing instance id 31:
+build time: 0
+Single building for Tester 0x46adc40 id 146 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 156 failed as well!
+a batched test job starts!
+The number of explored templates: 203
+The number of explored templates: 210
+The number of explored templates: 217
+The number of explored templates: 224
+build time: 1
+Merged code building succ, going to invoke tester!
+[57] CondTester, Testing instance id 0:
+[57] CondTester, Testing instance id 1:
+[57] CondTester, Testing instance id 14:
+[57] CondTester, Testing instance id 39:
+a batched test job starts!
+The number of explored templates: 225
+The number of explored templates: 226
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 1
+[59] BasicTester, Testing instance id 17:
+Passed Negative Cases
+Passed Positive Cases
+[59] Passed!
+Update best score -3.987020
+build time: 0
+Single building for Tester 0x46adc40 id 140 failed as well!
+a batched test job starts!
+The number of explored templates: 227
+The number of explored templates: 228
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 1
+[60] BasicTester, Testing instance id 32:
+Passed Negative Cases
+Passed Positive Cases
+[60] Passed!
+build time: 1
+Single building for Tester 0x46adc40 id 135 failed as well!
+a batched test job starts!
+The number of explored templates: 237
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 1
+[62] CondTester, Testing instance id 29:
+a batched test job starts!
+The number of explored templates: 238
+The number of explored templates: 239
+The number of explored templates: 240
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 1
+Single building for Tester 0x46adc40 id 50 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 51 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 66 failed as well!
+a batched test job starts!
+The number of explored templates: 241
+The number of explored templates: 242
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 1
+[64] BasicTester, Testing instance id 101:
+build time: 0
+Single building for Tester 0x46adc40 id 148 failed as well!
+a batched test job starts!
+The number of explored templates: 252
+The number of explored templates: 262
+The number of explored templates: 272
+The number of explored templates: 282
+build time: 1
+Merged code building succ, going to invoke tester!
+[65] CondTester, Testing instance id 2:
+[65] CondTester, Testing instance id 3:
+[65] CondTester, Testing instance id 12:
+[66] CondTester, Testing instance id 38:
+a batched test job starts!
+The number of explored templates: 292
+The number of explored templates: 302
+The number of explored templates: 303
+The number of explored templates: 304
+The number of explored templates: 305
+The number of explored templates: 306
+The number of explored templates: 307
+The number of explored templates: 308
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 1
+[67] CondTester, Testing instance id 24:
+build time: 1
+[68] CondTester, Testing instance id 27:
+build time: 1
+[69] BasicTester, Testing instance id 54:
+build time: 0
+[69] BasicTester, Testing instance id 55:
+build time: 1
+[70] BasicTester, Testing instance id 56:
+build time: 0
+Single building for Tester 0x46adc40 id 128 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 129 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 149 failed as well!
+a batched test job starts!
+The number of explored templates: 309
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 1
+[72] BasicTester, Testing instance id 5:
+a batched test job starts!
+The number of explored templates: 320
+The number of explored templates: 331
+build time: 1
+Merged code building succ, going to invoke tester!
+[73] CondTester, Testing instance id 8:
+[73] CondTester, Testing instance id 9:
+a batched test job starts!
+The number of explored templates: 343
+The number of explored templates: 355
+The number of explored templates: 367
+The number of explored templates: 379
+The number of explored templates: 391
+The number of explored templates: 403
+build time: 1
+Merged code building succ, going to invoke tester!
+[74] CondTester, Testing instance id 10:
+[74] CondTester, Testing instance id 11:
+[75] CondTester, Testing instance id 20:
+[76] CondTester, Testing instance id 21:
+[77] CondTester, Testing instance id 33:
+[77] CondTester, Testing instance id 34:
+a batched test job starts!
+The number of explored templates: 404
+The number of explored templates: 405
+The number of explored templates: 406
+The number of explored templates: 407
+The number of explored templates: 408
+The number of explored templates: 409
+The number of explored templates: 410
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 0
+Single building for Tester 0x46adc40 id 123 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 124 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 125 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 126 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 127 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 144 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 145 failed as well!
+a batched test job starts!
+The number of explored templates: 422
+build time: 1
+Merged code building succ, going to invoke tester!
+[81] CondTester, Testing instance id 30:
+a batched test job starts!
+The number of explored templates: 434
+The number of explored templates: 446
+The number of explored templates: 458
+build time: 0
+Merged code building succ, going to invoke tester!
+[82] CondTester, Testing instance id 4:
+[83] CondTester, Testing instance id 5:
+[84] CondTester, Testing instance id 28:
+a batched test job starts!
+The number of explored templates: 459
+The number of explored templates: 460
+The number of explored templates: 461
+The number of explored templates: 464
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 0
+Single building for Tester 0x46adc40 id 15 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 16 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 19 failed as well!
+build time: 1
+[87] CondTester, Testing instance id 40:
+a batched test job starts!
+The number of explored templates: 465
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 1
+Single building for Tester 0x46adc40 id 9 failed as well!
+a batched test job starts!
+The number of explored templates: 466
+The number of explored templates: 467
+The number of explored templates: 468
+The number of explored templates: 474
+The number of explored templates: 475
+The number of explored templates: 476
+The number of explored templates: 477
+The number of explored templates: 478
+The number of explored templates: 479
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 0
+Single building for Tester 0x46adc40 id 62 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 63 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 64 failed as well!
+build time: 1
+[90] CondTester, Testing instance id 32:
+build time: 0
+Single building for Tester 0x46adc40 id 70 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 71 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 81 failed as well!
+build time: 1
+[92] BasicTester, Testing instance id 105:
+build time: 0
+Single building for Tester 0x46adc40 id 155 failed as well!
+a batched test job starts!
+The number of explored templates: 485
+The number of explored templates: 486
+The number of explored templates: 487
+The number of explored templates: 488
+The number of explored templates: 489
+The number of explored templates: 495
+build time: 1
+Merged code building failed! Going to build saperately!
+build time: 1
+[94] CondTester, Testing instance id 16:
+build time: 1
+[95] BasicTester, Testing instance id 14:
+build time: 0
+Single building for Tester 0x46adc40 id 52 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 53 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 69 failed as well!
+build time: 0
+[96] CondTester, Testing instance id 35:
+a batched test job starts!
+The number of explored templates: 496
+The number of explored templates: 497
+The number of explored templates: 498
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 0
+Single building for Tester 0x46adc40 id 48 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 49 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 65 failed as well!
+a batched test job starts!
+The number of explored templates: 504
+The number of explored templates: 505
+The number of explored templates: 506
+The number of explored templates: 507
+The number of explored templates: 508
+The number of explored templates: 514
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 1
+[99] CondTester, Testing instance id 17:
+build time: 1
+[100] BasicTester, Testing instance id 10:
+build time: 0
+Single building for Tester 0x46adc40 id 38 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 43 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 59 failed as well!
+build time: 1
+[102] CondTester, Testing instance id 37:
+a batched test job starts!
+The number of explored templates: 520
+The number of explored templates: 521
+The number of explored templates: 522
+The number of explored templates: 523
+The number of explored templates: 524
+The number of explored templates: 530
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 1
+[103] CondTester, Testing instance id 26:
+build time: 0
+Single building for Tester 0x46adc40 id 20 failed as well!
+build time: 1
+Single building for Tester 0x46adc40 id 21 failed as well!
+build time: 0
+Single building for Tester 0x46adc40 id 44 failed as well!
+build time: 1
+[105] BasicTester, Testing instance id 58:
+build time: 0
+[105] CondTester, Testing instance id 36:
+Generate a candidate with schema id: 45
+Generate a candidate with schema id: 65
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 41
+Counter: 200
+Batcher Size:0
+The found score -3.987020 is greater than current score -4.991663!
+Terminate current session!
+Generate a candidate with schema id: 45
+Generate a candidate with schema id: 65
+Total cnt of passed cond schemas: 0
+Total cnt of cond schemas: 41
+The first schema id that generates patch: 45
+The total number of synthesis runs: 0
+The total number of concrete conds: 0
+The total number of explored concrete patches: 530
+Found a fix! Store to: /tmp/fixed-0
+diff: missing operand after '/prophet-gpl/examples/engagement1/bresenham/__tmpnwlrb/src/'
+diff: Try 'diff --help' for more information.
+Found a fix! Store to: /tmp/fixed-1
+diff: missing operand after '/prophet-gpl/examples/engagement1/bresenham/__tmpnwlrb/src/'
+diff: Try 'diff --help' for more information.
+Repair process ends successfully!
+Total 1935 different repair schemas!!!!
+Total 2381 different repair candidate templates for scoring!!!
+Total 506 different partial repair candidate templates!!
+Total number of compiles: 210
+Total number of test eval: 218

@@ -1,0 +1,5 @@
+26c26,27
+<      int deltax = x1 - x0;
+---
+>      //prophet generated patch
+>      double deltax = x1 - x0;

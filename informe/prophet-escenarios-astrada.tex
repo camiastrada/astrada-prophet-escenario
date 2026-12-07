@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  framesep=4pt,
+  backgroundcolor=\color{gray!6},
+  showstringspaces=false
+}
+\lstdefinestyle{diff}{
+  moredelim=**[l][\color{red!70!black}]{<},
+  moredelim=**[l][\color{green!45!black}]{>}
+}
+\newcommand{\cmd}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+\title{Reparación Automática de Software\\[2pt]
+\large Prophet: \emph{Automatic Patch Generation by Learning Correct Code} (Long y Rinard, POPL 2016)\\
+Segunda entrega}
+\author{}
+\date{Diciembre 2026}
+
+\begin{document}
+\maketitle
+
+%======================================================================
+\section{Ejecución de Prophet sobre escenarios}
+%======================================================================
+
+El material necesario para reproducir lo descrito en esta sección se encuentra en
+el repositorio que acompaña al informe: scripts de ejecución (scripts/), el
+escenario propio (escenarios/inih/) y los logs y parches obtenidos
+(resultados/). El README.md contiene una guía de uso.
+
+%----------------------------------------------------------------------
+\subsection{Vía oficial: imágenes AMI en Amazon EC2}
+%----------------------------------------------------------------------
+
+El paquete de replicación de los autores distribuye el entorno de los
+experimentos como imágenes AMI de Amazon EC2 en la región US East:
+ami-9c69068b (64 bits, instancia m3.large) y ami-ac7e11bb
+(32 bits, solo para \emph{fbc}, instancia m1.medium). Según su README
+, los pasos son:
+\begin{enumerate}[nosep]
+  \item Lanzar una instancia desde \emph{Community AMIs} con la AMI indicada y
+        crear un par de claves (popl.pem).
+  \item Conectarse: \cmd{ssh -i popl.pem ubuntu@<ip>}.
+  \item Ejecutar el script de reproducción para un defecto del benchmark:
+\begin{lstlisting}
+cd ~/Workspace/prophet/build/tests
+../../tests/scripts/reproduce.py --prophet php-309579-309580
+\end{lstlisting}
+        El script descarga el escenario del servidor de los autores, lo
+        descomprime y ejecuta Prophet. Con \cmd{--random} o \cmd{--baseline} se
+        ejecutan las búsquedas de comparación del paper, y con
+        \cmd{--compare-space} se obtiene la posición del primer parche correcto
+        (Fig.~12).
+  \item Terminar la instancia al finalizar, para no generar costos.
+\end{enumerate}
+Esta vía no se utilizó: las instancias recomendadas tienen costo.
+
+%----------------------------------------------------------------------
+\subsection{Vía utilizada: imagen Docker \texttt{rshariffdeen/prophet}}
+\label{sec:docker}
+%----------------------------------------------------------------------
+
+Se utilizó la imagen pública rshariffdeen/prophet de Docker Hub (Ubuntu
+16.04, LLVM/clang 3.6.1). Se construye desde
+\url{https://github.com/rshariffdeen/prophet}, una copia del código publicado por
+los autores (prophet-0.1-src.tar.gz) con modificaciones posteriores de un
+tercero. La imagen incluye Prophet compilado, el modelo aprendido
+(crawler/para-all.out) y tres escenarios de ejemplo, pero no los escenarios
+del benchmark. El contenedor se ejecutó aislado, sin red
+(\cmd{--network none}). Se encontraron dos problemas relevantes:
+
+\begin{enumerate}
+  \item \textbf{Falta la biblioteca libtest\_runtime.so.} La línea del
+        Dockerfile que la genera está comentada. Sin ella no compila
+        ningún candidato con condición abstracta y Prophet no encuentra parches
+        de condiciones (en \emph{off-by-one}: sin parche y 151 compilaciones
+        fallidas). Se resuelve generándola en cada contenedor nuevo, cosa que
+        scripts/correr.sh hace automáticamente:
+\begin{lstlisting}
+cd /prophet-gpl/src/.libs
+g++ -shared -fPIC /prophet-gpl/src/_test_runtime.cpp -o libtest_runtime.so
+ln -sf libtest_runtime.so libtest_runtime.so.0
+\end{lstlisting}
+  \item \textbf{La síntesis de condiciones no se ejecuta.} En todas las corridas
+        el log informa ``synthesis runs: 0'', incluso con
+        \cmd{-full-synthesis}. En consecuencia, los parches que modifican
+        condiciones quedan \emph{parcialmente instanciados}: contienen la
+        condición abstracta en lugar de una expresión concreta. Prophet verifica que existe
+        una asignación de valores a $C$ que hace pasar todos los tests, pero no
+        la traduce a una expresión sobre las variables del programa. 
+\end{enumerate}
+
+%----------------------------------------------------------------------
+\subsection{Ejecución desde el repositorio}
+\label{sec:autores}
+%----------------------------------------------------------------------
+
+Se requiere Docker y la imagen (\cmd{docker pull rshariffdeen/prophet}, unos
+3~GB). Desde la raíz del repositorio:
+\begin{lstlisting}
+./scripts/correr.sh <escenario> <nombre-corrida> [flags de prophet]
+\end{lstlisting}
+Los resultados quedan en corridas/<nombre-corrida>/: resumen.txt,
+prophet.log y, si se encontraron parches, fixed-N y su diff contra el
+original. Los flags utilizados son \cmd{-feature-para} (modelo aprendido; si se
+omite, Prophet ordena los candidatos como SPR), \cmd{-first-n-loc 200} (primeras
+200 ubicaciones de la localización de errores), \cmd{-consider-all} (todos los
+archivos fuente) y \cmd{-cpp} (programas C++).
+
+\subsubsection{Escenarios de los autores}
+
+Se encuentran dentro de la imagen (examples/engagement1/) y se ejecutan con
+los flags de sus run.sh. Abreviando \cmd{-feature-para
+/prophet-gpl/crawler/para-all.out} como \cmd{\$MODELO}:
+\begin{lstlisting}
+./scripts/correr.sh off-by-one  off-by-one  -consider-all -first-n-loc 200 $MODELO
+./scripts/correr.sh bresenham   bresenham   -cpp -consider-all -first-n-loc 200 $MODELO
+\end{lstlisting}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Escenario & Resultado (resultados/<escenario>/) \\
+\midrule
+off-by-one (C) & Escritura fuera de rango por \cmd{i <= PATH\_SIZE}. Tres parches parcialmente instanciados (334 candidatos, 13 compilaciones). Si $C$ equivale a \cmd{i == 60}, fixed-2 es correcto y fixed-1 es plausible pero incorrecto. \\
+bresenham (C++) & División entera en \cmd{deltay / deltax}. Dos parches concretos y correctos: \cmd{int deltax} $\to$ \cmd{double deltax} y \cmd{int deltay} $\to$ \cmd{double deltay} (2381 candidatos, 210 compilaciones). \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsubsection{Escenario propio: inih}
+\label{sec:inih}
+
+\paragraph{Origen.} inih (\url{https://github.com/benhoyt/inih}) es un parser de
+archivos .ini en C. El bug, corregido en el proyecto (PR~\#197), hace que,
+con \cmd{INI\_ALLOW\_NO\_VALUE=1}, las opciones sin valor se ignoren después de un
+error de parseo. La causa es la condición \cmd{else if (!error)}, que el
+desarrollador reemplazó por \cmd{else}. Versión con el bug: commit 57188e8;
+arreglo: commit 498f34b (escenarios/inih/parche-desarrollador.diff).
+
+El fragmento con el bug (ini.c, función \cmd{ini\_parse\_stream}) procesa
+una línea que no es sección ni comentario. Si la línea tiene \cmd{=} o \cmd{:} se
+trata como \cmd{nombre = valor}; si no, como opción sin valor:
+\begin{lstlisting}[language=C]
+else if (*start) {
+    end = ini_find_chars_or_comment(start, "=:");
+    if (*end == '=' || *end == ':') {
+        ...                                  /* nombre = valor */
+    }
+    else if (!error) {                       /* BUG: se saltea si hubo un error antes */
+        *end = '\0';
+        name = ini_rstrip(start);
+        if (!HANDLER(user, section, name, NULL) && !error)
+            error = lineno;
+    }
+}
+\end{lstlisting}
+El arreglo del desarrollador elimina la condición \cmd{!error}, de modo que la
+opción sin valor siempre se procesa (el \cmd{\&\& !error} interno ya evita
+sobrescribir el primer error):
+\begin{lstlisting}[language=C]
+    else {                                   /* FIX: siempre se procesa */
+        *end = '\0';
+        name = ini_rstrip(start);
+        if (!HANDLER(user, section, name, NULL) && !error)
+            error = lineno;
+    }
+\end{lstlisting}
+
+\paragraph{Construcción.} No se requiere el repositorio completo. El escenario
+(escenarios/inih/) contiene:
+\begin{itemize}[nosep]
+  \item src/ini.c y src/ini.h del commit 57188e8.
+  \item src/prog.c: programa de prueba basado en
+        examples/ini\_dump.c de inih, que imprime cada opción leída y el
+        código de error.
+  \item src/Makefile: compila con \cmd{-DINI\_ALLOW\_NO\_VALUE=1}, la
+        configuración en la que se manifiesta el bug.
+  \item tests/: un test negativo (el agregado junto con el arreglo
+        upstream: sección sin cerrar seguida de una opción sin valor) y cuatro
+        positivos. Los resultados esperados se generaron con la versión
+        corregida, y se verificó que con el bug falla solo el test negativo.
+  \item run.conf y revision.log, con el formato de los ejemplos de los
+        autores.
+\end{itemize}
+
+\paragraph{Ejecución.} Se corrieron dos configuraciones, que difieren solo en el
+uso del modelo aprendido:
+\begin{lstlisting}
+./scripts/correr.sh inih inih-modelo     -first-n-loc 200 $MODELO
+./scripts/correr.sh inih inih-sin-modelo -first-n-loc 200
+\end{lstlisting}
+La configuración con modelo se ejecutó cuatro veces (dos de ellas con
+\cmd{-consider-all}, que en este escenario no tiene efecto porque el run.conf
+no define bugged\_file) y no siempre dio el mismo resultado.
+
+\paragraph{Resultados} (resultados/inih-*/). ``Posición'' es el orden de
+prueba del primer candidato que pasó todos los tests (``first schema id'' en el
+log).
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+Configuración & Parche & Posición & Candidatos & Compil. & Evaluac. & Tiempo \\
+\midrule
+modelo (2 de 4 corridas) & sí & 53 & 7865 & 61  & 512  & 1m31s \\
+modelo (2 de 4 corridas) & no & -- & 4062 & 484 & 2937 & 8m29s \\
+sin modelo               & sí & 10 & 7865 & 41  & 530  & 1m23s \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Las dos configuraciones exitosas producen el mismo parche. Se muestra con los
+argumentos de \cmd{\_\_is\_neg} abreviados; el diff completo está en
+resultados/inih-modelo/fixed-0.diff. Prophet reescribe el código ya
+preprocesado, por eso aparece \cmd{handler} en lugar de la macro \cmd{HANDLER}:
+\begin{lstlisting}[language=C]
+    else //prophet generated patch
+    {
+        if ((!error) || (__is_neg(12, &(error), sizeof (error), &(lineno), ...))) {
+            *end = '\x00';
+            name = ini_rstrip(start);
+            if (!handler(user, section, name, ((void *)0)) && !error)
+                error = lineno;
+        }
+    }
+\end{lstlisting}
+
+\paragraph{Análisis.}
+\begin{itemize}
+  \item El parche es un \emph{condition loosening} (§3.3): \cmd{!error} pasa a
+        \cmd{!error || C}. Comparando con el arreglo del desarrollador: si no hubo
+        error (\cmd{error == 0}), ambos procesan la opción; si hubo un error,
+        el desarrollador la procesa siempre y el parche de Prophet solo si $C$ es
+        verdadera. El test negativo es justamente ese caso, por lo que exige
+        que $C$ sea verdadera allí. Con $C$ verdadera, el bloque queda
+        \cmd{else \{ if (true) \{...\} \}}, semánticamente equivalente al
+        \cmd{else \{...\}} del desarrollador, por lo que se considera correcto según el
+        criterio de los autores: idéntico o semánticamente equivalente al parche
+        del desarrollador.
+  \item Con el modelo, la misma configuración generó en algunas corridas 7865
+        candidatos y encontró el parche, y en otras generó 4062 y terminó sin
+        parche. Ambas corridas empiezan igual, pero la localización de errores
+        (por perfilado de la ejecución de los tests) devolvió ubicaciones
+        distintas, por lo que el espacio de búsqueda resultante no siempre
+        incluyó el parche correcto. Los logs de ambos casos están en
+        resultados/inih-modelo/ y resultados/inih-modelo-sin-parche/.
+  \item Con el modelo aprendido, el parche correcto quedó en la posición 53; con
+        el orden de SPR, en la 10. Muestra que un modelo entrenado con
+        otros proyectos no siempre mejora el ranking en un programa nuevo.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,7 @@
+10c10,13
+<         char c = getc(fin);
+---
+>         //prophet generated patch
+>         if ((__is_neg(4, &(fin), sizeof (fin), &(i), sizeof (i), &(argv), sizeof (argv), &(argc), sizeof (argc))))
+>             break;
+>         char c = _IO_getc(fin);

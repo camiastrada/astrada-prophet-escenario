@@ -1,0 +1,2414 @@
+Initialize the program!
+Verify Test Cases
+All passed!
+Done Verification
+Neg Processing: 3
+Processing: 0 : 1
+Processing: 1 : 2
+Generating repair candidates!
+Processing prog.c
+going to directory /prophet-gpl/examples/engagement1/off-by-one/__tmpnwlrb/src
+prog.c:13:25: warning: equality comparison result unused [-Wunused-comparison]
+            filename[i] == '\0';
+            ~~~~~~~~~~~~^~~~~~~
+prog.c:13:25: note: use '=' to turn this equality comparison into an assignment
+            filename[i] == '\0';
+                        ^~
+                        =
+Total 136 different repair schemas!!!!
+Total 334 different repair candidate templates for scoring!!!
+Total 249 different partial repair candidate templates!!
+Trying different candidates!
+BasicTester pointer: 0x43cf070
+StringConstTester pointer: 0x43b5670
+CondTester pointer: 0x42e2190
+Counter: 1
+Batcher Size:0
+[2] Preprocess the following candidate with StringConstTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+printf((__abst_hole()), i);
+
+
+[2] StringConstTester, a patch instance with id 0:
+Spawn 1 instances, dump(0) now Total 1
+Counter: 2
+Batcher Size:1
+[2] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location prog.c:12
+--Src File: prog.c
+Fragment 0:
+if ((c == (-1)) && !(__abst_hole(c, fin, i, argv, argc))) {
+    filename[i] == '\x00';
+    break;
+}
+
+
+[2] CondTester, a patch instance with id 0:
+Spawn 1 instances, dump(0) now Total 2
+Counter: 3
+Batcher Size:2
+[2] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location prog.c:12
+--Src File: prog.c
+Fragment 0:
+if ((c == (-1)) || (__abst_hole(c, fin, i, argv, argc))) {
+    filename[i] == '\x00';
+    break;
+}
+
+
+[2] CondTester, a patch instance with id 1:
+Spawn 1 instances, dump(0) now Total 3
+Counter: 4
+Batcher Size:3
+[2] Preprocess the following candidate with CondTester:
+Priority -3.99283
+At location prog.c:12
+--Src File: prog.c
+Fragment 0:
+if (!(__abst_hole(c, fin, i, argv, argc)))
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+
+
+[2] CondTester, a patch instance with id 2:
+Spawn 1 instances, dump(0) now Total 4
+Counter: 5
+Batcher Size:4
+[2] Preprocess the following candidate with CondTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+if (!(__abst_hole(fin, i, argv, argc)))
+    fclose(fin);
+
+
+[2] CondTester, a patch instance with id 3:
+Spawn 1 instances, dump(0) now Total 5
+Counter: 6
+Batcher Size:5
+[2] Preprocess the following candidate with CondTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+if (!(__abst_hole(i, fin, argv, argc)))
+    printf("%d\n", i);
+
+
+[2] CondTester, a patch instance with id 4:
+Spawn 1 instances, dump(0) now Total 6
+Counter: 7
+Batcher Size:6
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+fclose((fin));
+
+
+[2] BasicTester, a patch instance with id 0:
+Spawn 1 instances, dump(0) now Total 7
+Counter: 8
+Batcher Size:7
+[2] Preprocess the following candidate with CondTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+if (!(__abst_hole(i, c, fin, argv, argc)))
+    filename[i] = c;
+
+
+[2] CondTester, a patch instance with id 5:
+Spawn 1 instances, dump(0) now Total 8
+Counter: 9
+Batcher Size:8
+[2] Preprocess the following candidate with CondTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, fin, argv, argc)))
+    return 0;
+printf("%d\n", i);
+
+
+[2] CondTester, a patch instance with id 6:
+Spawn 1 instances, dump(0) now Total 9
+Counter: 10
+Batcher Size:9
+[2] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location prog.c:20
+--Src File: prog.c
+Fragment 0:
+if (!(__abst_hole(i, fin, argv, argc)))
+    return 0;
+
+
+[2] CondTester, a patch instance with id 7:
+Spawn 1 instances, dump(0) now Total 10
+Counter: 11
+Batcher Size:10
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location prog.c:10
+--Src File: prog.c
+Fragment 0:
+fclose((fin));
+for (i = 0; i <= 60; i++) {
+    char c = _IO_getc(fin);
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+    filename[i] = c;
+}
+
+
+[2] BasicTester, a patch instance with id 1:
+Spawn 1 instances, dump(0) now Total 11
+Counter: 12
+Batcher Size:11
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location prog.c:10
+--Src File: prog.c
+Fragment 0:
+fclose(fin);
+for (i = 0; i <= 60; i++) {
+    char c = _IO_getc(fin);
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+    filename[i] = c;
+}
+
+
+[2] BasicTester, a patch instance with id 2:
+Spawn 1 instances, dump(0) now Total 12
+Counter: 13
+Batcher Size:12
+[2] Preprocess the following candidate with CondTester:
+Priority -4.03324
+At location prog.c:10
+--Src File: prog.c
+Fragment 0:
+if (!(__abst_hole(i, fin, argv, argc)))
+    for (i = 0; i <= 60; i++) {
+        char c = _IO_getc(fin);
+        if (c == (-1)) {
+            filename[i] == '\x00';
+            break;
+        }
+        filename[i] = c;
+    }
+
+
+[2] CondTester, a patch instance with id 8:
+Spawn 1 instances, dump(0) now Total 13
+Counter: 14
+Batcher Size:13
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location prog.c:20
+--Src File: prog.c
+Fragment 0:
+fclose((fin));
+return 0;
+
+
+[2] BasicTester, a patch instance with id 3:
+Spawn 1 instances, dump(0) now Total 14
+Counter: 15
+Batcher Size:14
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location prog.c:20
+--Src File: prog.c
+Fragment 0:
+fclose(fin);
+return 0;
+
+
+[2] BasicTester, a patch instance with id 4:
+Spawn 1 instances, dump(0) now Total 15
+Counter: 16
+Batcher Size:15
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+_IO_getc(fin);
+
+
+[2] BasicTester, a patch instance with id 5:
+Spawn 1 instances, dump(0) now Total 16
+Counter: 17
+Batcher Size:16
+[2] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location prog.c:20
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, fin, argv, argc)))
+    return 0;
+return 0;
+
+
+[2] CondTester, a patch instance with id 9:
+Spawn 1 instances, dump(0) now Total 17
+Counter: 18
+Batcher Size:17
+[2] Preprocess the following candidate with CondTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, c, fin, argv, argc)))
+    break;
+filename[i] = c;
+
+
+[2] CondTester, a patch instance with id 10:
+Spawn 1 instances, dump(0) now Total 18
+Counter: 19
+Batcher Size:18
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location prog.c:20
+--Src File: prog.c
+Fragment 0:
+filename[i] = (0);
+return 0;
+
+
+[2] BasicTester, a patch instance with id 6:
+Spawn 1 instances, dump(0) now Total 19
+Counter: 20
+Batcher Size:19
+[2] Preprocess the following candidate with CondTester:
+Priority -4.03324
+At location prog.c:10
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, fin, argv, argc)))
+    return 0;
+for (i = 0; i <= 60; i++) {
+    char c = _IO_getc(fin);
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+    filename[i] = c;
+}
+
+
+[2] CondTester, a patch instance with id 11:
+Spawn 1 instances, dump(0) now Total 20
+Counter: 21
+Batcher Size:20
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+fclose((fin));
+fclose(fin);
+
+
+[2] BasicTester, a patch instance with id 7:
+Spawn 1 instances, dump(0) now Total 21
+Counter: 22
+Batcher Size:21
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+fclose(fin);
+fclose(fin);
+
+
+[2] BasicTester, a patch instance with id 8:
+Spawn 1 instances, dump(0) now Total 22
+Counter: 23
+Batcher Size:22
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+filename[i] = (c);
+
+
+[2] BasicTester, a patch instance with id 9:
+Spawn 1 instances, dump(0) now Total 23
+Counter: 24
+Batcher Size:23
+[2] Preprocess the following candidate with CondTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, c, fin, argv, argc)))
+    return 0;
+filename[i] = c;
+
+
+[2] CondTester, a patch instance with id 12:
+Spawn 1 instances, dump(0) now Total 24
+Counter: 25
+Batcher Size:24
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+_IO_feof(fin);
+
+
+[2] BasicTester, a patch instance with id 10:
+Spawn 1 instances, dump(0) now Total 25
+Counter: 26
+Batcher Size:25
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+fgetc(fin);
+
+
+[2] BasicTester, a patch instance with id 11:
+Spawn 1 instances, dump(0) now Total 26
+Counter: 27
+Batcher Size:26
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+clearerr(fin);
+
+
+[2] BasicTester, a patch instance with id 12:
+Spawn 1 instances, dump(0) now Total 27
+Counter: 28
+Batcher Size:27
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+ferror(fin);
+
+
+[2] BasicTester, a patch instance with id 13:
+Spawn 1 instances, dump(0) now Total 28
+Counter: 29
+Batcher Size:28
+[2] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+feof(fin);
+
+
+[2] BasicTester, a patch instance with id 14:
+Spawn 1 instances, dump(0) now Total 29
+a batched test job starts!
+The number of explored templates: 5
+The number of explored templates: 6
+The number of explored templates: 7
+The number of explored templates: 8
+The number of explored templates: 9
+The number of explored templates: 10
+The number of explored templates: 11
+The number of explored templates: 12
+The number of explored templates: 13
+The number of explored templates: 14
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 1
+Single building for Tester 0x42e2190 id 3 failed as well!
+build time: 0
+[3] BasicTester, Testing instance id 0:
+build time: 1
+[4] BasicTester, Testing instance id 5:
+build time: 0
+[4] BasicTester, Testing instance id 7:
+Aborted (core dumped)
+build time: 1
+[5] BasicTester, Testing instance id 8:
+Aborted (core dumped)
+build time: 0
+[5] BasicTester, Testing instance id 10:
+build time: 0
+[6] BasicTester, Testing instance id 11:
+build time: 0
+[6] BasicTester, Testing instance id 12:
+build time: 0
+[6] BasicTester, Testing instance id 13:
+build time: 0
+[7] BasicTester, Testing instance id 14:
+Counter: 30
+Batcher Size:19
+[7] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+getc(fin);
+
+
+[7] BasicTester, a patch instance with id 15:
+Spawn 1 instances, dump(0) now Total 30
+Counter: 31
+Batcher Size:20
+[7] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+ftell(fin);
+
+
+[7] BasicTester, a patch instance with id 16:
+Spawn 1 instances, dump(0) now Total 31
+Counter: 32
+Batcher Size:21
+[7] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+rewind(fin);
+
+
+[7] BasicTester, a patch instance with id 17:
+Spawn 1 instances, dump(0) now Total 32
+Counter: 33
+Batcher Size:22
+[7] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+_IO_ferror(fin);
+
+
+[7] BasicTester, a patch instance with id 18:
+Spawn 1 instances, dump(0) now Total 33
+Counter: 34
+Batcher Size:23
+[7] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+_IO_funlockfile(fin);
+
+
+[7] BasicTester, a patch instance with id 19:
+Spawn 1 instances, dump(0) now Total 34
+Counter: 35
+Batcher Size:24
+[7] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+_IO_free_backup_area(fin);
+
+
+[7] BasicTester, a patch instance with id 20:
+Spawn 1 instances, dump(0) now Total 35
+Counter: 36
+Batcher Size:25
+[7] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+fflush(fin);
+
+
+[7] BasicTester, a patch instance with id 21:
+Spawn 1 instances, dump(0) now Total 36
+Counter: 37
+Batcher Size:26
+[7] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+_IO_ftrylockfile(fin);
+
+
+[7] BasicTester, a patch instance with id 22:
+Spawn 1 instances, dump(0) now Total 37
+Counter: 38
+Batcher Size:27
+[7] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+_IO_peekc_locked(fin);
+
+
+[7] BasicTester, a patch instance with id 23:
+Spawn 1 instances, dump(0) now Total 38
+Counter: 39
+Batcher Size:28
+[7] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+_IO_flockfile(fin);
+
+
+[7] BasicTester, a patch instance with id 24:
+Spawn 1 instances, dump(0) now Total 39
+a batched test job starts!
+The number of explored templates: 15
+The number of explored templates: 16
+The number of explored templates: 17
+The number of explored templates: 18
+The number of explored templates: 19
+The number of explored templates: 20
+The number of explored templates: 21
+The number of explored templates: 22
+The number of explored templates: 23
+The number of explored templates: 24
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 0
+[7] BasicTester, Testing instance id 15:
+build time: 1
+[8] BasicTester, Testing instance id 16:
+build time: 0
+[8] BasicTester, Testing instance id 17:
+build time: 0
+[8] BasicTester, Testing instance id 18:
+build time: 0
+[8] BasicTester, Testing instance id 19:
+build time: 1
+[9] BasicTester, Testing instance id 20:
+build time: 0
+[9] BasicTester, Testing instance id 21:
+build time: 0
+[9] BasicTester, Testing instance id 22:
+build time: 1
+[10] BasicTester, Testing instance id 23:
+build time: 0
+[10] BasicTester, Testing instance id 24:
+Counter: 40
+Batcher Size:19
+[10] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+__uflow(fin);
+
+
+[10] BasicTester, a patch instance with id 25:
+Spawn 1 instances, dump(0) now Total 40
+Counter: 41
+Batcher Size:20
+[10] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+__underflow(fin);
+
+
+[10] BasicTester, a patch instance with id 26:
+Spawn 1 instances, dump(0) now Total 41
+Counter: 42
+Batcher Size:21
+[10] Preprocess the following candidate with CondTester:
+Priority -4.07364
+At location prog.c:7
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(argv, argc)))
+    return 0;
+FILE *fin = fopen(argv[1], "r");
+
+
+[10] CondTester, a patch instance with id 13:
+Spawn 1 instances, dump(0) now Total 42
+Counter: 43
+Batcher Size:22
+[10] Preprocess the following candidate with CondTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(fin, i, argv, argc)))
+    return 0;
+fclose(fin);
+
+
+[10] CondTester, a patch instance with id 14:
+Spawn 1 instances, dump(0) now Total 43
+Counter: 44
+Batcher Size:23
+[10] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+printf("%d\n", i);
+
+
+[10] BasicTester, a patch instance with id 27:
+Spawn 1 instances, dump(0) now Total 44
+Counter: 45
+Batcher Size:24
+[10] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+printf("%d\n", i);
+printf("%d\n", i);
+
+
+[10] BasicTester, a patch instance with id 28:
+Spawn 1 instances, dump(0) now Total 45
+Counter: 46
+Batcher Size:25
+[10] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+fclose((fin));
+printf("%d\n", i);
+
+
+[10] BasicTester, a patch instance with id 29:
+Spawn 1 instances, dump(0) now Total 46
+Counter: 47
+Batcher Size:26
+[10] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+fclose(fin);
+printf("%d\n", i);
+
+
+[10] BasicTester, a patch instance with id 30:
+Spawn 1 instances, dump(0) now Total 47
+Counter: 48
+Batcher Size:27
+[10] Preprocess the following candidate with CondTester:
+Priority -4.09385
+At location prog.c:6
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(argv, argc)))
+    return 0;
+char filename[60];
+
+
+[10] CondTester, a patch instance with id 15:
+Spawn 1 instances, dump(0) now Total 48
+The number of explored templates: 27
+build time: 0
+Single building for Tester 0x42e2190 id 15 failed as well!
+Counter: 49
+Batcher Size:27
+[10] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+filename[i] = (0);
+printf("%d\n", i);
+
+
+[10] BasicTester, a patch instance with id 31:
+Spawn 1 instances, dump(0) now Total 49
+Counter: 50
+Batcher Size:28
+[10] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+scanf("%d\n", i);
+
+
+[10] BasicTester, a patch instance with id 32:
+Spawn 1 instances, dump(0) now Total 50
+Counter: 51
+Batcher Size:29
+[10] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+scanf("%d\n", i);
+
+
+[10] BasicTester, a patch instance with id 33:
+Spawn 1 instances, dump(0) now Total 51
+a batched test job starts!
+The number of explored templates: 28
+The number of explored templates: 33
+The number of explored templates: 38
+The number of explored templates: 39
+The number of explored templates: 40
+The number of explored templates: 41
+The number of explored templates: 42
+The number of explored templates: 43
+The number of explored templates: 44
+The number of explored templates: 45
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 1
+[11] StringConstTester, Testing instance id 0:
+build time: 0
+Single building for Tester 0x42e2190 id 4 failed as well!
+build time: 0
+Single building for Tester 0x42e2190 id 6 failed as well!
+build time: 1
+[12] BasicTester, Testing instance id 27:
+build time: 0
+[12] BasicTester, Testing instance id 28:
+build time: 0
+[12] BasicTester, Testing instance id 29:
+Aborted (core dumped)
+build time: 1
+[13] BasicTester, Testing instance id 30:
+Aborted (core dumped)
+build time: 0
+[13] BasicTester, Testing instance id 31:
+build time: 0
+[14] BasicTester, Testing instance id 32:
+build time: 0
+[15] BasicTester, Testing instance id 33:
+Counter: 52
+Batcher Size:20
+[16] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+scanf("%d\n", i);
+
+
+[16] BasicTester, a patch instance with id 34:
+Spawn 1 instances, dump(0) now Total 52
+Counter: 53
+Batcher Size:21
+[16] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+__overflow("%d\n", i);
+
+
+[16] BasicTester, a patch instance with id 35:
+Spawn 1 instances, dump(0) now Total 53
+Counter: 54
+Batcher Size:22
+[16] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+filename[i] = (0);
+fclose(fin);
+
+
+[16] BasicTester, a patch instance with id 36:
+Spawn 1 instances, dump(0) now Total 54
+Counter: 55
+Batcher Size:23
+[16] Preprocess the following candidate with CondTester:
+Priority -4.01304
+At location prog.c:11
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(fin, i, argv, argc)))
+    break;
+char c = _IO_getc(fin);
+
+
+[16] CondTester, a patch instance with id 16:
+Spawn 1 instances, dump(0) now Total 55
+The number of explored templates: 50
+build time: 1
+Single building for Tester 0x42e2190 id 16 failed as well!
+Counter: 56
+Batcher Size:23
+[17] Preprocess the following candidate with BasicTester:
+Priority -4.01304
+At location prog.c:11
+--Src File: prog.c
+Fragment 0:
+fclose(fin);
+char c = _IO_getc(fin);
+
+
+[17] BasicTester, a patch instance with id 37:
+Spawn 1 instances, dump(0) now Total 56
+The number of explored templates: 51
+build time: 0
+[17] BasicTester, Testing instance id 37:
+Aborted (core dumped)
+Counter: 57
+Batcher Size:23
+[17] Preprocess the following candidate with BasicTester:
+Priority -4.01304
+At location prog.c:11
+--Src File: prog.c
+Fragment 0:
+fclose((fin));
+char c = _IO_getc(fin);
+
+
+[17] BasicTester, a patch instance with id 38:
+Spawn 1 instances, dump(0) now Total 57
+The number of explored templates: 52
+build time: 1
+[18] BasicTester, Testing instance id 38:
+Aborted (core dumped)
+Counter: 58
+Batcher Size:23
+[18] Preprocess the following candidate with BasicTester:
+Priority -4.05344
+At location prog.c:8
+--Src File: prog.c
+Fragment 0:
+fclose(fin);
+int i;
+
+
+[18] BasicTester, a patch instance with id 39:
+Spawn 1 instances, dump(0) now Total 58
+The number of explored templates: 53
+build time: 0
+[18] BasicTester, Testing instance id 39:
+Aborted (core dumped)
+Counter: 59
+Batcher Size:23
+[19] Preprocess the following candidate with BasicTester:
+Priority -4.05344
+At location prog.c:8
+--Src File: prog.c
+Fragment 0:
+fclose((fin));
+int i;
+
+
+[19] BasicTester, a patch instance with id 40:
+Spawn 1 instances, dump(0) now Total 59
+The number of explored templates: 54
+build time: 0
+[19] BasicTester, Testing instance id 40:
+Aborted (core dumped)
+Counter: 60
+Batcher Size:23
+[20] Preprocess the following candidate with CondTester:
+Priority -4.05344
+At location prog.c:8
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(argv, fin, argc)))
+    return 0;
+int i;
+
+
+[20] CondTester, a patch instance with id 17:
+Spawn 1 instances, dump(0) now Total 60
+The number of explored templates: 58
+build time: 0
+Single building for Tester 0x42e2190 id 17 failed as well!
+Counter: 61
+Batcher Size:23
+[20] Preprocess the following candidate with CondTester:
+Priority -4.01304
+At location prog.c:11
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(fin, i, argv, argc)))
+    return 0;
+char c = _IO_getc(fin);
+
+
+[20] CondTester, a patch instance with id 18:
+Spawn 1 instances, dump(0) now Total 61
+The number of explored templates: 63
+build time: 0
+Single building for Tester 0x42e2190 id 18 failed as well!
+Counter: 62
+Batcher Size:23
+[20] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location prog.c:20
+--Src File: prog.c
+Fragment 0:
+printf("%d\n", i);
+return 0;
+
+
+[20] BasicTester, a patch instance with id 41:
+Spawn 1 instances, dump(0) now Total 62
+Counter: 63
+Batcher Size:24
+[20] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+printf("%d\n", i);
+fclose(fin);
+
+
+[20] BasicTester, a patch instance with id 42:
+Spawn 1 instances, dump(0) now Total 63
+Counter: 64
+Batcher Size:25
+[20] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+filename[i] = (0);
+
+
+[20] BasicTester, a patch instance with id 43:
+Spawn 1 instances, dump(0) now Total 64
+Counter: 65
+Batcher Size:26
+[20] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+filename[i] = (60);
+
+
+[20] BasicTester, a patch instance with id 44:
+Spawn 1 instances, dump(0) now Total 65
+Counter: 66
+Batcher Size:27
+[20] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+filename[i] = (1);
+
+
+[20] BasicTester, a patch instance with id 45:
+Spawn 1 instances, dump(0) now Total 66
+Counter: 67
+Batcher Size:28
+[20] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+filename[i] = (-1);
+
+
+[20] BasicTester, a patch instance with id 46:
+Spawn 1 instances, dump(0) now Total 67
+Counter: 68
+Batcher Size:29
+[20] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location prog.c:10
+--Src File: prog.c
+Fragment 0:
+printf("%d\n", i);
+for (i = 0; i <= 60; i++) {
+    char c = _IO_getc(fin);
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+    filename[i] = c;
+}
+
+
+[20] BasicTester, a patch instance with id 47:
+Spawn 1 instances, dump(0) now Total 68
+Counter: 69
+Batcher Size:30
+[20] Preprocess the following candidate with CondTester:
+Priority -3.99283
+At location prog.c:12
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(c, fin, i, argv, argc)))
+    break;
+if (c == (-1)) {
+    filename[i] == '\x00';
+    break;
+}
+
+
+[20] CondTester, a patch instance with id 19:
+Spawn 1 instances, dump(0) now Total 69
+Counter: 70
+Batcher Size:31
+[20] Preprocess the following candidate with BasicTester:
+Priority -3.99283
+At location prog.c:12
+--Src File: prog.c
+Fragment 0:
+filename[i] = (0);
+if (c == (-1)) {
+    filename[i] == '\x00';
+    break;
+}
+
+
+[20] BasicTester, a patch instance with id 48:
+Spawn 1 instances, dump(0) now Total 70
+Counter: 71
+Batcher Size:32
+[20] Preprocess the following candidate with CondTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, fin, argv, argc)))
+    return 60;
+printf("%d\n", i);
+
+
+[20] CondTester, a patch instance with id 20:
+Spawn 1 instances, dump(0) now Total 71
+Counter: 72
+Batcher Size:33
+[20] Preprocess the following candidate with CondTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, fin, argv, argc)))
+    return 1;
+printf("%d\n", i);
+
+
+[20] CondTester, a patch instance with id 21:
+Spawn 1 instances, dump(0) now Total 72
+Counter: 73
+Batcher Size:34
+[20] Preprocess the following candidate with CondTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, fin, argv, argc)))
+    return -1;
+printf("%d\n", i);
+
+
+[20] CondTester, a patch instance with id 22:
+Spawn 1 instances, dump(0) now Total 73
+Counter: 74
+Batcher Size:35
+[20] Preprocess the following candidate with BasicTester:
+Priority -4.01304
+At location prog.c:11
+--Src File: prog.c
+Fragment 0:
+filename[i] = (0);
+char c = _IO_getc(fin);
+
+
+[20] BasicTester, a patch instance with id 49:
+Spawn 1 instances, dump(0) now Total 74
+The number of explored templates: 64
+build time: 0
+[20] BasicTester, Testing instance id 49:
+Counter: 75
+Batcher Size:35
+[20] Preprocess the following candidate with CondTester:
+Priority -3.99283
+At location prog.c:12
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(c, fin, i, argv, argc)))
+    return 0;
+if (c == (-1)) {
+    filename[i] == '\x00';
+    break;
+}
+
+
+[20] CondTester, a patch instance with id 23:
+Spawn 1 instances, dump(0) now Total 75
+Counter: 76
+Batcher Size:36
+[20] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location prog.c:10
+--Src File: prog.c
+Fragment 0:
+filename[i] = (0);
+for (i = 0; i <= 60; i++) {
+    char c = _IO_getc(fin);
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+    filename[i] = c;
+}
+
+
+[20] BasicTester, a patch instance with id 50:
+Spawn 1 instances, dump(0) now Total 76
+Counter: 77
+Batcher Size:37
+[20] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location prog.c:20
+--Src File: prog.c
+Fragment 0:
+filename[i] = (60);
+return 0;
+
+
+[20] BasicTester, a patch instance with id 51:
+Spawn 1 instances, dump(0) now Total 77
+Counter: 78
+Batcher Size:38
+[20] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location prog.c:20
+--Src File: prog.c
+Fragment 0:
+filename[i] = (-1);
+return 0;
+
+
+[20] BasicTester, a patch instance with id 52:
+Spawn 1 instances, dump(0) now Total 78
+Counter: 79
+Batcher Size:39
+[20] Preprocess the following candidate with BasicTester:
+Priority -3.91202
+At location prog.c:20
+--Src File: prog.c
+Fragment 0:
+filename[i] = (1);
+return 0;
+
+
+[20] BasicTester, a patch instance with id 53:
+Spawn 1 instances, dump(0) now Total 79
+Counter: 80
+Batcher Size:40
+[20] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location prog.c:20
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, fin, argv, argc)))
+    return 1;
+return 0;
+
+
+[20] CondTester, a patch instance with id 24:
+Spawn 1 instances, dump(0) now Total 80
+a batched test job starts!
+The number of explored templates: 69
+The number of explored templates: 70
+The number of explored templates: 71
+The number of explored templates: 76
+The number of explored templates: 77
+The number of explored templates: 78
+The number of explored templates: 79
+The number of explored templates: 80
+The number of explored templates: 81
+The number of explored templates: 86
+build time: 1
+Merged code building failed! Going to build saperately!
+build time: 0
+Single building for Tester 0x42e2190 id 7 failed as well!
+build time: 0
+[21] BasicTester, Testing instance id 3:
+build time: 0
+[21] BasicTester, Testing instance id 4:
+build time: 1
+Single building for Tester 0x42e2190 id 9 failed as well!
+build time: 0
+[22] BasicTester, Testing instance id 6:
+build time: 0
+[22] BasicTester, Testing instance id 41:
+build time: 1
+[23] BasicTester, Testing instance id 51:
+build time: 0
+[23] BasicTester, Testing instance id 52:
+build time: 0
+[23] BasicTester, Testing instance id 53:
+build time: 1
+Single building for Tester 0x42e2190 id 24 failed as well!
+Counter: 81
+Batcher Size:31
+[24] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location prog.c:20
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, fin, argv, argc)))
+    return 60;
+return 0;
+
+
+[24] CondTester, a patch instance with id 25:
+Spawn 1 instances, dump(0) now Total 81
+Counter: 82
+Batcher Size:32
+[24] Preprocess the following candidate with CondTester:
+Priority -3.91202
+At location prog.c:20
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, fin, argv, argc)))
+    return -1;
+return 0;
+
+
+[24] CondTester, a patch instance with id 26:
+Spawn 1 instances, dump(0) now Total 82
+Counter: 83
+Batcher Size:33
+[24] Preprocess the following candidate with CondTester:
+Priority -4.03324
+At location prog.c:10
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, fin, argv, argc)))
+    return 1;
+for (i = 0; i <= 60; i++) {
+    char c = _IO_getc(fin);
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+    filename[i] = c;
+}
+
+
+[24] CondTester, a patch instance with id 27:
+Spawn 1 instances, dump(0) now Total 83
+Counter: 84
+Batcher Size:34
+[24] Preprocess the following candidate with CondTester:
+Priority -4.03324
+At location prog.c:10
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, fin, argv, argc)))
+    return 60;
+for (i = 0; i <= 60; i++) {
+    char c = _IO_getc(fin);
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+    filename[i] = c;
+}
+
+
+[24] CondTester, a patch instance with id 28:
+Spawn 1 instances, dump(0) now Total 84
+Counter: 85
+Batcher Size:35
+[24] Preprocess the following candidate with CondTester:
+Priority -4.03324
+At location prog.c:10
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, fin, argv, argc)))
+    return -1;
+for (i = 0; i <= 60; i++) {
+    char c = _IO_getc(fin);
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+    filename[i] = c;
+}
+
+
+[24] CondTester, a patch instance with id 29:
+Spawn 1 instances, dump(0) now Total 85
+Counter: 86
+Batcher Size:36
+[24] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+filename[i] = (-1);
+printf("%d\n", i);
+
+
+[24] BasicTester, a patch instance with id 54:
+Spawn 1 instances, dump(0) now Total 86
+Counter: 87
+Batcher Size:37
+[24] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+filename[i] = (1);
+printf("%d\n", i);
+
+
+[24] BasicTester, a patch instance with id 55:
+Spawn 1 instances, dump(0) now Total 87
+Counter: 88
+Batcher Size:38
+[24] Preprocess the following candidate with BasicTester:
+Priority -3.93223
+At location prog.c:19
+--Src File: prog.c
+Fragment 0:
+filename[i] = (60);
+printf("%d\n", i);
+
+
+[24] BasicTester, a patch instance with id 56:
+Spawn 1 instances, dump(0) now Total 88
+Counter: 89
+Batcher Size:39
+[24] Preprocess the following candidate with CondTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, c, fin, argv, argc)))
+    return 60;
+filename[i] = c;
+
+
+[24] CondTester, a patch instance with id 30:
+Spawn 1 instances, dump(0) now Total 89
+Counter: 90
+Batcher Size:40
+[24] Preprocess the following candidate with CondTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, c, fin, argv, argc)))
+    return 1;
+filename[i] = c;
+
+
+[24] CondTester, a patch instance with id 31:
+Spawn 1 instances, dump(0) now Total 90
+a batched test job starts!
+The number of explored templates: 92
+The number of explored templates: 98
+The number of explored templates: 99
+The number of explored templates: 105
+The number of explored templates: 106
+The number of explored templates: 107
+The number of explored templates: 108
+The number of explored templates: 109
+The number of explored templates: 115
+The number of explored templates: 121
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 0
+Single building for Tester 0x42e2190 id 5 failed as well!
+build time: 0
+Single building for Tester 0x42e2190 id 10 failed as well!
+build time: 1
+[25] BasicTester, Testing instance id 9:
+build time: 0
+Single building for Tester 0x42e2190 id 12 failed as well!
+build time: 0
+[25] BasicTester, Testing instance id 43:
+build time: 0
+[25] BasicTester, Testing instance id 44:
+build time: 1
+[26] BasicTester, Testing instance id 45:
+build time: 0
+[26] BasicTester, Testing instance id 46:
+build time: 0
+Single building for Tester 0x42e2190 id 30 failed as well!
+build time: 0
+Single building for Tester 0x42e2190 id 31 failed as well!
+Counter: 91
+Batcher Size:31
+[26] Preprocess the following candidate with CondTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(i, c, fin, argv, argc)))
+    return -1;
+filename[i] = c;
+
+
+[26] CondTester, a patch instance with id 32:
+Spawn 1 instances, dump(0) now Total 91
+Counter: 92
+Batcher Size:32
+[26] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+printf("%d\n", i);
+filename[i] = c;
+
+
+[26] BasicTester, a patch instance with id 57:
+Spawn 1 instances, dump(0) now Total 92
+Counter: 93
+Batcher Size:33
+[26] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+filename[i] = (-1);
+fclose(fin);
+
+
+[26] BasicTester, a patch instance with id 58:
+Spawn 1 instances, dump(0) now Total 93
+Counter: 94
+Batcher Size:34
+[26] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+filename[i] = (1);
+fclose(fin);
+
+
+[26] BasicTester, a patch instance with id 59:
+Spawn 1 instances, dump(0) now Total 94
+Counter: 95
+Batcher Size:35
+[26] Preprocess the following candidate with BasicTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+filename[i] = (60);
+fclose(fin);
+
+
+[26] BasicTester, a patch instance with id 60:
+Spawn 1 instances, dump(0) now Total 95
+Counter: 96
+Batcher Size:36
+[26] Preprocess the following candidate with CondTester:
+Priority -4.07364
+At location prog.c:7
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(argv, argc)))
+    return -1;
+FILE *fin = fopen(argv[1], "r");
+
+
+[26] CondTester, a patch instance with id 33:
+Spawn 1 instances, dump(0) now Total 96
+Counter: 97
+Batcher Size:37
+[26] Preprocess the following candidate with CondTester:
+Priority -4.07364
+At location prog.c:7
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(argv, argc)))
+    return 60;
+FILE *fin = fopen(argv[1], "r");
+
+
+[26] CondTester, a patch instance with id 34:
+Spawn 1 instances, dump(0) now Total 97
+Counter: 98
+Batcher Size:38
+[26] Preprocess the following candidate with CondTester:
+Priority -4.07364
+At location prog.c:7
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(argv, argc)))
+    return 1;
+FILE *fin = fopen(argv[1], "r");
+
+
+[26] CondTester, a patch instance with id 35:
+Spawn 1 instances, dump(0) now Total 98
+Counter: 99
+Batcher Size:39
+[26] Preprocess the following candidate with CondTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(fin, i, argv, argc)))
+    return 60;
+fclose(fin);
+
+
+[26] CondTester, a patch instance with id 36:
+Spawn 1 instances, dump(0) now Total 99
+Counter: 100
+Batcher Size:40
+[26] Preprocess the following candidate with CondTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(fin, i, argv, argc)))
+    return 1;
+fclose(fin);
+
+
+[26] CondTester, a patch instance with id 37:
+Spawn 1 instances, dump(0) now Total 100
+a batched test job starts!
+The number of explored templates: 122
+The number of explored templates: 123
+The number of explored templates: 128
+The number of explored templates: 129
+The number of explored templates: 130
+The number of explored templates: 131
+The number of explored templates: 132
+The number of explored templates: 133
+The number of explored templates: 138
+The number of explored templates: 143
+build time: 1
+Merged code building failed! Going to build saperately!
+build time: 0
+[27] BasicTester, Testing instance id 25:
+build time: 0
+[27] BasicTester, Testing instance id 26:
+build time: 0
+Single building for Tester 0x42e2190 id 14 failed as well!
+build time: 1
+[28] BasicTester, Testing instance id 36:
+build time: 0
+[28] BasicTester, Testing instance id 42:
+build time: 0
+[28] BasicTester, Testing instance id 58:
+build time: 1
+[29] BasicTester, Testing instance id 59:
+build time: 0
+[29] BasicTester, Testing instance id 60:
+build time: 0
+Single building for Tester 0x42e2190 id 36 failed as well!
+build time: 0
+Single building for Tester 0x42e2190 id 37 failed as well!
+Counter: 101
+Batcher Size:31
+[29] Preprocess the following candidate with CondTester:
+Priority -3.95243
+At location prog.c:18
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(fin, i, argv, argc)))
+    return -1;
+fclose(fin);
+
+
+[29] CondTester, a patch instance with id 38:
+Spawn 1 instances, dump(0) now Total 101
+Counter: 102
+Batcher Size:32
+[29] Preprocess the following candidate with CondTester:
+Priority -4.09385
+At location prog.c:6
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(argv, argc)))
+    return -1;
+char filename[60];
+
+
+[29] CondTester, a patch instance with id 39:
+Spawn 1 instances, dump(0) now Total 102
+The number of explored templates: 146
+build time: 0
+Single building for Tester 0x42e2190 id 39 failed as well!
+Counter: 103
+Batcher Size:32
+[29] Preprocess the following candidate with CondTester:
+Priority -4.09385
+At location prog.c:6
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(argv, argc)))
+    return 1;
+char filename[60];
+
+
+[29] CondTester, a patch instance with id 40:
+Spawn 1 instances, dump(0) now Total 103
+The number of explored templates: 149
+build time: 1
+Single building for Tester 0x42e2190 id 40 failed as well!
+Counter: 104
+Batcher Size:32
+[30] Preprocess the following candidate with CondTester:
+Priority -4.09385
+At location prog.c:6
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(argv, argc)))
+    return 60;
+char filename[60];
+
+
+[30] CondTester, a patch instance with id 41:
+Spawn 1 instances, dump(0) now Total 104
+The number of explored templates: 152
+build time: 0
+Single building for Tester 0x42e2190 id 41 failed as well!
+Counter: 105
+Batcher Size:32
+[30] Preprocess the following candidate with BasicTester:
+Priority -3.99283
+At location prog.c:12
+--Src File: prog.c
+Fragment 0:
+fclose(fin);
+if (c == (-1)) {
+    filename[i] == '\x00';
+    break;
+}
+
+
+[30] BasicTester, a patch instance with id 61:
+Spawn 1 instances, dump(0) now Total 105
+Counter: 106
+Batcher Size:33
+[30] Preprocess the following candidate with BasicTester:
+Priority -3.99283
+At location prog.c:12
+--Src File: prog.c
+Fragment 0:
+fclose((fin));
+if (c == (-1)) {
+    filename[i] == '\x00';
+    break;
+}
+
+
+[30] BasicTester, a patch instance with id 62:
+Spawn 1 instances, dump(0) now Total 106
+Counter: 107
+Batcher Size:34
+[30] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+fclose(fin);
+filename[i] = c;
+
+
+[30] BasicTester, a patch instance with id 63:
+Spawn 1 instances, dump(0) now Total 107
+Counter: 108
+Batcher Size:35
+[30] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+fclose((fin));
+filename[i] = c;
+
+
+[30] BasicTester, a patch instance with id 64:
+Spawn 1 instances, dump(0) now Total 108
+Counter: 109
+Batcher Size:36
+[30] Preprocess the following candidate with BasicTester:
+Priority -3.99283
+At location prog.c:12
+--Src File: prog.c
+Fragment 0:
+filename[i] = (c);
+if (c == (-1)) {
+    filename[i] == '\x00';
+    break;
+}
+
+
+[30] BasicTester, a patch instance with id 65:
+Spawn 1 instances, dump(0) now Total 109
+Counter: 110
+Batcher Size:37
+[30] Preprocess the following candidate with BasicTester:
+Priority -3.99283
+At location prog.c:12
+--Src File: prog.c
+Fragment 0:
+filename[i] = c;
+if (c == (-1)) {
+    filename[i] == '\x00';
+    break;
+}
+
+
+[30] BasicTester, a patch instance with id 66:
+Spawn 1 instances, dump(0) now Total 110
+a batched test job starts!
+The number of explored templates: 158
+The number of explored templates: 164
+The number of explored templates: 170
+The number of explored templates: 176
+The number of explored templates: 177
+The number of explored templates: 183
+The number of explored templates: 184
+The number of explored templates: 185
+The number of explored templates: 186
+The number of explored templates: 187
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 0
+Single building for Tester 0x42e2190 id 0 failed as well!
+build time: 0
+Single building for Tester 0x42e2190 id 1 failed as well!
+build time: 1
+Single building for Tester 0x42e2190 id 2 failed as well!
+build time: 0
+Single building for Tester 0x42e2190 id 19 failed as well!
+build time: 0
+[31] BasicTester, Testing instance id 48:
+build time: 1
+Single building for Tester 0x42e2190 id 23 failed as well!
+build time: 0
+[32] BasicTester, Testing instance id 61:
+Aborted (core dumped)
+build time: 0
+[32] BasicTester, Testing instance id 62:
+Aborted (core dumped)
+build time: 0
+[33] BasicTester, Testing instance id 65:
+build time: 0
+[33] BasicTester, Testing instance id 66:
+Counter: 111
+Batcher Size:28
+[33] Preprocess the following candidate with CondTester:
+Priority -4.05344
+At location prog.c:8
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(argv, fin, argc)))
+    return -1;
+int i;
+
+
+[33] CondTester, a patch instance with id 42:
+Spawn 1 instances, dump(0) now Total 111
+The number of explored templates: 191
+build time: 1
+Single building for Tester 0x42e2190 id 42 failed as well!
+Counter: 112
+Batcher Size:28
+[34] Preprocess the following candidate with CondTester:
+Priority -4.05344
+At location prog.c:8
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(argv, fin, argc)))
+    return 60;
+int i;
+
+
+[34] CondTester, a patch instance with id 43:
+Spawn 1 instances, dump(0) now Total 112
+The number of explored templates: 195
+build time: 0
+Single building for Tester 0x42e2190 id 43 failed as well!
+Counter: 113
+Batcher Size:28
+[34] Preprocess the following candidate with CondTester:
+Priority -4.05344
+At location prog.c:8
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(argv, fin, argc)))
+    return 1;
+int i;
+
+
+[34] CondTester, a patch instance with id 44:
+Spawn 1 instances, dump(0) now Total 113
+The number of explored templates: 199
+build time: 0
+Single building for Tester 0x42e2190 id 44 failed as well!
+Counter: 114
+Batcher Size:28
+[34] Preprocess the following candidate with BasicTester:
+Priority -4.01304
+At location prog.c:11
+--Src File: prog.c
+Fragment 0:
+printf("%d\n", i);
+char c = _IO_getc(fin);
+
+
+[34] BasicTester, a patch instance with id 67:
+Spawn 1 instances, dump(0) now Total 114
+The number of explored templates: 200
+build time: 0
+[34] BasicTester, Testing instance id 67:
+Counter: 115
+Batcher Size:28
+[34] Preprocess the following candidate with CondTester:
+Priority -4.01304
+At location prog.c:11
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(fin, i, argv, argc)))
+    return 1;
+char c = _IO_getc(fin);
+
+
+[34] CondTester, a patch instance with id 45:
+Spawn 1 instances, dump(0) now Total 115
+The number of explored templates: 205
+build time: 1
+Single building for Tester 0x42e2190 id 45 failed as well!
+Counter: 116
+Batcher Size:28
+[35] Preprocess the following candidate with CondTester:
+Priority -4.01304
+At location prog.c:11
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(fin, i, argv, argc)))
+    return -1;
+char c = _IO_getc(fin);
+
+
+[35] CondTester, a patch instance with id 46:
+Spawn 1 instances, dump(0) now Total 116
+The number of explored templates: 210
+build time: 0
+Single building for Tester 0x42e2190 id 46 failed as well!
+Counter: 117
+Batcher Size:28
+[35] Preprocess the following candidate with CondTester:
+Priority -4.01304
+At location prog.c:11
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(fin, i, argv, argc)))
+    return 60;
+char c = _IO_getc(fin);
+
+
+[35] CondTester, a patch instance with id 47:
+Spawn 1 instances, dump(0) now Total 117
+The number of explored templates: 215
+build time: 0
+Single building for Tester 0x42e2190 id 47 failed as well!
+Counter: 118
+Batcher Size:28
+[35] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+filename[i] = (c);
+filename[i] = c;
+
+
+[35] BasicTester, a patch instance with id 68:
+Spawn 1 instances, dump(0) now Total 118
+Counter: 119
+Batcher Size:29
+[35] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+filename[i] = c;
+filename[i] = c;
+
+
+[35] BasicTester, a patch instance with id 69:
+Spawn 1 instances, dump(0) now Total 119
+Counter: 120
+Batcher Size:30
+[35] Preprocess the following candidate with BasicTester:
+Priority -3.99283
+At location prog.c:12
+--Src File: prog.c
+Fragment 0:
+printf("%d\n", i);
+if (c == (-1)) {
+    filename[i] == '\x00';
+    break;
+}
+
+
+[35] BasicTester, a patch instance with id 70:
+Spawn 1 instances, dump(0) now Total 120
+Counter: 121
+Batcher Size:31
+[35] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+filename[i] = (0);
+filename[i] = c;
+
+
+[35] BasicTester, a patch instance with id 71:
+Spawn 1 instances, dump(0) now Total 121
+Counter: 122
+Batcher Size:32
+[35] Preprocess the following candidate with BasicTester:
+Priority -3.99283
+At location prog.c:12
+--Src File: prog.c
+Fragment 0:
+filename[i] = (-1);
+if (c == (-1)) {
+    filename[i] == '\x00';
+    break;
+}
+
+
+[35] BasicTester, a patch instance with id 72:
+Spawn 1 instances, dump(0) now Total 122
+Counter: 123
+Batcher Size:33
+[35] Preprocess the following candidate with BasicTester:
+Priority -3.99283
+At location prog.c:12
+--Src File: prog.c
+Fragment 0:
+filename[i] = (60);
+if (c == (-1)) {
+    filename[i] == '\x00';
+    break;
+}
+
+
+[35] BasicTester, a patch instance with id 73:
+Spawn 1 instances, dump(0) now Total 123
+Counter: 124
+Batcher Size:34
+[35] Preprocess the following candidate with BasicTester:
+Priority -3.99283
+At location prog.c:12
+--Src File: prog.c
+Fragment 0:
+filename[i] = (1);
+if (c == (-1)) {
+    filename[i] == '\x00';
+    break;
+}
+
+
+[35] BasicTester, a patch instance with id 74:
+Spawn 1 instances, dump(0) now Total 124
+Counter: 125
+Batcher Size:35
+[35] Preprocess the following candidate with BasicTester:
+Priority -4.01304
+At location prog.c:11
+--Src File: prog.c
+Fragment 0:
+filename[i] = (1);
+char c = _IO_getc(fin);
+
+
+[35] BasicTester, a patch instance with id 75:
+Spawn 1 instances, dump(0) now Total 125
+The number of explored templates: 216
+build time: 1
+[36] BasicTester, Testing instance id 75:
+Counter: 126
+Batcher Size:35
+[36] Preprocess the following candidate with BasicTester:
+Priority -4.01304
+At location prog.c:11
+--Src File: prog.c
+Fragment 0:
+filename[i] = (60);
+char c = _IO_getc(fin);
+
+
+[36] BasicTester, a patch instance with id 76:
+Spawn 1 instances, dump(0) now Total 126
+The number of explored templates: 217
+build time: 0
+[36] BasicTester, Testing instance id 76:
+Counter: 127
+Batcher Size:35
+[36] Preprocess the following candidate with BasicTester:
+Priority -4.01304
+At location prog.c:11
+--Src File: prog.c
+Fragment 0:
+filename[i] = (-1);
+char c = _IO_getc(fin);
+
+
+[36] BasicTester, a patch instance with id 77:
+Spawn 1 instances, dump(0) now Total 127
+The number of explored templates: 218
+build time: 1
+[37] BasicTester, Testing instance id 77:
+Counter: 128
+Batcher Size:35
+[37] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location prog.c:10
+--Src File: prog.c
+Fragment 0:
+filename[i] = (1);
+for (i = 0; i <= 60; i++) {
+    char c = _IO_getc(fin);
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+    filename[i] = c;
+}
+
+
+[37] BasicTester, a patch instance with id 78:
+Spawn 1 instances, dump(0) now Total 128
+a batched test job starts!
+The number of explored templates: 219
+The number of explored templates: 220
+The number of explored templates: 225
+The number of explored templates: 230
+The number of explored templates: 231
+The number of explored templates: 232
+The number of explored templates: 237
+The number of explored templates: 242
+The number of explored templates: 247
+The number of explored templates: 248
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 1
+[38] BasicTester, Testing instance id 1:
+Aborted (core dumped)
+build time: 1
+[39] BasicTester, Testing instance id 2:
+Aborted (core dumped)
+build time: 1
+Single building for Tester 0x42e2190 id 8 failed as well!
+build time: 0
+Single building for Tester 0x42e2190 id 11 failed as well!
+build time: 1
+[41] BasicTester, Testing instance id 47:
+build time: 0
+[41] BasicTester, Testing instance id 50:
+build time: 0
+Single building for Tester 0x42e2190 id 27 failed as well!
+build time: 1
+Single building for Tester 0x42e2190 id 28 failed as well!
+build time: 0
+Single building for Tester 0x42e2190 id 29 failed as well!
+build time: 1
+[43] BasicTester, Testing instance id 78:
+Counter: 129
+Batcher Size:26
+[43] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location prog.c:10
+--Src File: prog.c
+Fragment 0:
+filename[i] = (-1);
+for (i = 0; i <= 60; i++) {
+    char c = _IO_getc(fin);
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+    filename[i] = c;
+}
+
+
+[43] BasicTester, a patch instance with id 79:
+Spawn 1 instances, dump(0) now Total 129
+Counter: 130
+Batcher Size:27
+[43] Preprocess the following candidate with BasicTester:
+Priority -3.71202
+At location prog.c:10
+--Src File: prog.c
+Fragment 0:
+filename[i] = (60);
+for (i = 0; i <= 60; i++) {
+    char c = _IO_getc(fin);
+    if (c == (-1)) {
+        filename[i] == '\x00';
+        break;
+    }
+    filename[i] = c;
+}
+
+
+[43] BasicTester, a patch instance with id 80:
+Spawn 1 instances, dump(0) now Total 130
+Counter: 131
+Batcher Size:28
+[43] Preprocess the following candidate with CondTester:
+Priority -3.99283
+At location prog.c:12
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(c, fin, i, argv, argc)))
+    return 60;
+if (c == (-1)) {
+    filename[i] == '\x00';
+    break;
+}
+
+
+[43] CondTester, a patch instance with id 48:
+Spawn 1 instances, dump(0) now Total 131
+Counter: 132
+Batcher Size:29
+[43] Preprocess the following candidate with CondTester:
+Priority -3.99283
+At location prog.c:12
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(c, fin, i, argv, argc)))
+    return -1;
+if (c == (-1)) {
+    filename[i] == '\x00';
+    break;
+}
+
+
+[43] CondTester, a patch instance with id 49:
+Spawn 1 instances, dump(0) now Total 132
+Counter: 133
+Batcher Size:30
+[43] Preprocess the following candidate with CondTester:
+Priority -3.99283
+At location prog.c:12
+--Src File: prog.c
+Fragment 0:
+if ((__abst_hole(c, fin, i, argv, argc)))
+    return 1;
+if (c == (-1)) {
+    filename[i] == '\x00';
+    break;
+}
+
+
+[43] CondTester, a patch instance with id 50:
+Spawn 1 instances, dump(0) now Total 133
+Counter: 134
+Batcher Size:31
+[43] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+filename[i] = (1);
+filename[i] = c;
+
+
+[43] BasicTester, a patch instance with id 81:
+Spawn 1 instances, dump(0) now Total 134
+Counter: 135
+Batcher Size:32
+[43] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+filename[i] = (-1);
+filename[i] = c;
+
+
+[43] BasicTester, a patch instance with id 82:
+Spawn 1 instances, dump(0) now Total 135
+Counter: 136
+Batcher Size:33
+[43] Preprocess the following candidate with BasicTester:
+Priority -3.97263
+At location prog.c:16
+--Src File: prog.c
+Fragment 0:
+filename[i] = (60);
+filename[i] = c;
+
+
+[43] BasicTester, a patch instance with id 83:
+Spawn 1 instances, dump(0) now Total 136
+a batched test job starts!
+The number of explored templates: 254
+The number of explored templates: 255
+The number of explored templates: 256
+The number of explored templates: 257
+The number of explored templates: 258
+The number of explored templates: 259
+The number of explored templates: 260
+The number of explored templates: 261
+The number of explored templates: 262
+The number of explored templates: 263
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 0
+Single building for Tester 0x42e2190 id 32 failed as well!
+build time: 1
+[44] BasicTester, Testing instance id 57:
+build time: 0
+[44] BasicTester, Testing instance id 63:
+Aborted (core dumped)
+build time: 0
+[45] BasicTester, Testing instance id 64:
+Aborted (core dumped)
+build time: 0
+[46] BasicTester, Testing instance id 68:
+build time: 1
+[47] BasicTester, Testing instance id 69:
+build time: 0
+[47] BasicTester, Testing instance id 71:
+build time: 1
+[48] BasicTester, Testing instance id 81:
+build time: 0
+[48] BasicTester, Testing instance id 82:
+build time: 0
+[48] BasicTester, Testing instance id 83:
+a batched test job starts!
+The number of explored templates: 266
+The number of explored templates: 269
+The number of explored templates: 272
+The number of explored templates: 275
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 0
+Single building for Tester 0x42e2190 id 13 failed as well!
+build time: 1
+Single building for Tester 0x42e2190 id 33 failed as well!
+build time: 0
+Single building for Tester 0x42e2190 id 34 failed as well!
+build time: 0
+Single building for Tester 0x42e2190 id 35 failed as well!
+a batched test job starts!
+The number of explored templates: 276
+The number of explored templates: 277
+build time: 1
+Merged code building failed! Going to build saperately!
+build time: 0
+[51] BasicTester, Testing instance id 79:
+build time: 0
+[51] BasicTester, Testing instance id 80:
+a batched test job starts!
+The number of explored templates: 278
+The number of explored templates: 279
+The number of explored templates: 280
+The number of explored templates: 281
+The number of explored templates: 287
+The number of explored templates: 293
+The number of explored templates: 299
+build time: 1
+Merged code building failed! Going to build saperately!
+build time: 0
+[52] BasicTester, Testing instance id 70:
+build time: 0
+[52] BasicTester, Testing instance id 72:
+build time: 0
+[53] BasicTester, Testing instance id 73:
+build time: 0
+[53] BasicTester, Testing instance id 74:
+build time: 0
+Single building for Tester 0x42e2190 id 48 failed as well!
+build time: 1
+Single building for Tester 0x42e2190 id 49 failed as well!
+build time: 0
+Single building for Tester 0x42e2190 id 50 failed as well!
+a batched test job starts!
+The number of explored templates: 304
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 1
+Single building for Tester 0x42e2190 id 38 failed as well!
+a batched test job starts!
+The number of explored templates: 305
+The number of explored templates: 306
+The number of explored templates: 311
+The number of explored templates: 316
+The number of explored templates: 321
+The number of explored templates: 322
+The number of explored templates: 323
+The number of explored templates: 324
+build time: 0
+Merged code building failed! Going to build saperately!
+build time: 0
+[55] BasicTester, Testing instance id 34:
+build time: 0
+[56] BasicTester, Testing instance id 35:
+Segmentation fault (core dumped)
+build time: 0
+Single building for Tester 0x42e2190 id 20 failed as well!
+build time: 1
+Single building for Tester 0x42e2190 id 21 failed as well!
+build time: 0
+Single building for Tester 0x42e2190 id 22 failed as well!
+build time: 1
+[59] BasicTester, Testing instance id 54:
+build time: 0
+[59] BasicTester, Testing instance id 55:
+build time: 0
+[59] BasicTester, Testing instance id 56:
+a batched test job starts!
+The number of explored templates: 329
+The number of explored templates: 334
+build time: 1
+Merged code building failed! Going to build saperately!
+build time: 0
+Single building for Tester 0x42e2190 id 25 failed as well!
+build time: 1
+Single building for Tester 0x42e2190 id 26 failed as well!
+The total number of synthesis runs: 0
+The total number of concrete conds: 0
+The total number of explored concrete patches: 334
+Repair process ends without working fix!!
+Total 136 different repair schemas!!!!
+Total 334 different repair candidate templates for scoring!!!
+Total number of compiles: 151
+Total number of test eval: 88

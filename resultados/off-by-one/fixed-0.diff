@@ -1,0 +1,7 @@
+11,12c11,13
+<         if (c == EOF) {
+<             filename[i] == '\0';
+---
+>         //prophet generated patch
+>         if ((c == (-1)) || (__is_neg(5, &(c), sizeof (c), &(fin), sizeof (fin), &(i), sizeof (i), &(argv), sizeof (argv), &(argc), sizeof (argc)))) {
+>             filename[i] == '\x00';
