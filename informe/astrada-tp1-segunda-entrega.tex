@@ -31,19 +31,65 @@
 
 \title{Reparación Automática de Software\\[2pt]
 \large Prophet: \emph{Automatic Patch Generation by Learning Correct Code} (Long y Rinard, POPL 2016)\\
-Segunda entrega}
+Segunda entrega TP1 - Astrada Camila}
 \author{}
-\date{Diciembre 2026}
-
+\date{}
 \begin{document}
 \maketitle
 
 %======================================================================
-\section{Ejecución de Prophet sobre escenarios}
+\section{Respuesta a la pregunta asignada}
+%======================================================================
+
+\textit{¿Reentrenar el modelo sumando casos con reparaciones nuevas mejoraría el desempeño de Prophet?}
+
+\subsection*{Respuesta}
+
+Sí, aunque una mejora acotada. El modelo de Prophet no genera parches: solo ordena los candidatos de un espacio de búsqueda fijo, con un conjunto fijo de features diseñados a mano. Más datos pueden mejorar la estimación de los pesos y, por lo tanto, el orden en que se validan los candidatos. No pueden agregar al espacio parches correctos que no estén en él, ni hacer que el modelo distinga características que los features no representan.
+
+\subsection*{Justificación}
+
+Prophet aprende un modelo probabilístico log-lineal a partir de 777 parches exitosos escritos por desarrolladores en 8 proyectos open source\footnote{Long y Rinard, \textit{Automatic Patch Generation by Learning Correct Code}, POPL 2016, sección 4.1.}. Cada candidato se representa con un vector de features binarios $\phi$, y su puntaje es $\phi \cdot \theta$, donde $\theta$ son los pesos aprendidos en el entrenamiento\footnote{Long y Rinard, sección 3.}.
+
+Durante la reparación, Prophet genera el espacio de candidatos (las mismas transformaciones que SPR), los ordena por ese puntaje y los valida contra la suite de tests en ese orden. Devuelve el primero que pasa todos los tests. Reentrenar solo cambia $\theta$, es decir, el orden de validación; sería importante además tener en cuenta otros factores que podrían resultar en una cota de mejora para el funcionamiento de Prophet.
+
+Destacaría como puntos a favor:
+
+\begin{itemize}
+  \item Agregar más datos permitiría explorar más combinaciones de features: el modelo tiene 3515 features (455 de modificación y 3060 de valores de programa) y se entrena con 777 parches\footnote{Long y Rinard, secciones 3.4 y 4.1.}. Cada parche activa solo algunos de los features, así que agregar más casos variados permitiría que el modelo conozca más combinaciones.
+  \item Reentrenar es barato: el entrenamiento no compila ni ejecuta los parches, no necesita la suite de tests del proyecto y tarda menos de dos horas en el entrenamiento que se llevó a cabo en el paper\footnote{Long y Rinard, secciones 3.2 y 4.1.}. Se pueden sumar casos nuevos manteniendo la eficiencia de tiempo del entrenamiento.
+  \item Se destaca en el paper que el orden impacta en la rapidez con la que se encuentra el parche: Prophet encuentra el parche correcto como primero en validar en 15 defectos, contra 7 de un orden aleatorio y 8 del orden base sin aprendizaje\footnote{Long y Rinard, figura 11.}. Aunque encuentra parches correctos para 18 defectos, solo en 15 es el primero en validar, y en promedio el primer parche correcto queda dentro del 11,5\,\% superior del ranking. Un mejor $\theta$ podría convertir algunos de esos 18 en correctos-primero.
+\end{itemize}
+
+\subsection*{Por qué la mejora está acotada}
+
+Si bien agregar más datos para entrenamiento ayudaría a mejorar, existen otros factores que limitan las mejoras y no necesariamente tienen que ver con el modelo:
+
+\begin{itemize}
+  \item Solo 19 de los 69 defectos del benchmark tienen algún parche correcto dentro del espacio\footnote{Long y Rinard, secciones 1.3 y 4.2.}. Para solucionar esta limitación se debería ampliar el espacio con nuevas transformaciones. Además, en 5 de esos 19 defectos todos los parches que validan son correctos\footnote{Long y Rinard, figura 12.}, por lo que la ganancia se concentra en los casos con parches plausibles pero incorrectos antes del correcto.
+  \item Los features fueron definidos a mano, por lo que no capturan interacciones entre features que no estén codificadas explícitamente. Si la información que distingue un parche correcto de uno plausible no está en los features para algún caso, más datos no ayudan.
+  \item Tanto el entrenamiento como el benchmark son aplicaciones en C, de Linux y de línea de comandos, y los autores reconocen que la generalización a otros programas es una pregunta abierta\footnote{Long y Rinard, sección 4.5.}. Sumar casos similares probablemente mejore el desempeño, pero sumar casos de dominios distintos podría mejorar la generalización o diluir lo aprendido.
+\end{itemize}
+
+\subsection*{Conclusión}
+
+Reentrenar Prophet con más reparaciones probablemente mejoraría el orden en que se validan los candidatos, porque permitiría que el modelo aprenda de casos donde diferentes combinaciones de features se utilicen, pero hay que notar que esta mejora está limitada por factores externos a los datos:
+
+\begin{itemize}
+  \item \textbf{El espacio de búsqueda}, que fija el máximo de defectos reparables correctamente.
+  \item \textbf{Los features elegidos}, que fijan qué puede aprender el modelo.
+\end{itemize}
+
+Si bien el volumen de datos importa para mejorar el modelo, Prophet se vería también beneficiado posteriormente de trabajar con esas limitaciones.
+
+\clearpage
+%======================================================================
+\section{Actividad extra: ejecución de Prophet sobre escenarios}
 %======================================================================
 
 El material necesario para reproducir lo descrito en esta sección se encuentra en
-el repositorio que acompaña al informe: scripts de ejecución (scripts/), el
+el repositorio (\url{https://github.com/camiastrada/astrada-prophet-escenario}): 
+scripts de ejecución (scripts/), el
 escenario propio (escenarios/inih/) y los logs y parches obtenidos
 (resultados/). El README.md contiene una guía de uso.
 
@@ -248,12 +294,12 @@ preprocesado, por eso aparece \cmd{handler} en lugar de la macro \cmd{HANDLER}:
 
 \paragraph{Análisis.}
 \begin{itemize}
-  \item El parche es un \emph{condition loosening} (§3.3): \cmd{!error} pasa a
+  \item El parche es un \emph{condition loosening}: \cmd{!error} pasa a
         \cmd{!error || C}. Comparando con el arreglo del desarrollador: si no hubo
         error (\cmd{error == 0}), ambos procesan la opción; si hubo un error,
         el desarrollador la procesa siempre y el parche de Prophet solo si $C$ es
         verdadera. El test negativo es justamente ese caso, por lo que exige
-        que $C$ sea verdadera allí. Con $C$ verdadera, el bloque queda
+        que $C$ sea verdadera. Con $C$ verdadera, el bloque queda
         \cmd{else \{ if (true) \{...\} \}}, semánticamente equivalente al
         \cmd{else \{...\}} del desarrollador, por lo que se considera correcto según el
         criterio de los autores: idéntico o semánticamente equivalente al parche
